@@ -10,4 +10,4 @@ AI assistance: Codex inspected local tools and generated this preliminary scaffo
 
 Record actual authors, reviewed commits, test evidence, and AI assistance as work proceeds.
 
-GitHub accounts supplied by Joseph: Tamer Lammam — `Tamlam10`; Joe Dib — `Djoe2490`. Connected Joseph account verified as `JosephGhanem`. Invitations have not been sent.
+GitHub accounts supplied by Joseph: Tamer Lammam — `Tamlam10`; Joe Dib — `Djoe2490`. Connected Joseph account verified as `JosephGhanem`. Write-access invitations were sent; acceptance is pending.

@@ -31,6 +31,6 @@ Dependencies have not yet been installed. Set local secrets in `.env`; never com
 
 ## Team workflow
 
-Use `main`, `joseph-services`, `tamer-services`, and `joe-services`. Joseph works on `joseph-services`. Teammates own their respective branches. Submit small pull requests to `main`, request teammate review, resolve conflicts together, and never force-push or commit secrets. Remote branch protection must be configured and verified separately; this document does not enforce it.
+Use `main`, `joseph-services`, `tamer-services`, and `joe-services`. Joseph works on `joseph-services`. Teammates own their respective branches. Submit small pull requests to `main`, request teammate review, resolve conflicts together, and never force-push or commit secrets. See `docs/team-workflow.md` for team steps and the GitHub plan limitation that prevents enforcing branch protection on this private repository.
 
 Milestones require showing changes, running available checks, and asking Joseph to review before committing and pushing. See the actual local and remote Git history for completed milestones.

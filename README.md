@@ -1,36 +1,74 @@
-# Security Incident Detection and Response Management System
+# Security Incident Detection and Response Management
 
-EECE 435L Software Tools Lab — Sprint 1
+A personal group project by Joseph Ghanem, Tamer Lammam, and Joe Dib. The supplied Sprint 1 document is the functional reference. The existing repository name is retained.
 
-Team: Joseph Ghanem, Tamer Lammam, Joe Dib.
+Joseph's Users and Identity, Assets, and Incidents services are implemented as three independent FastAPI processes. The other six service directories are teammate placeholders. This is a local development backend with PostgreSQL, SQLAlchemy, Pydantic, Argon2 password hashing, JWT authentication, role and ownership checks, migrations, tests, and an integration outbox.
 
-## Current status
+## Run on macOS
 
-Initial learning scaffold only. No service endpoints, database tables, or application tests are implemented. The official assignment has been read; requirements and unresolved design decisions are recorded in `docs/requirements.md`. The repository name intentionally follows the requested `430L` spelling.
-
-## Local environment
-
-A Python 3.13 virtual environment has been created in `.venv`.
+From this repository directory:
 
 ```sh
 source .venv/bin/activate
-python --version
-# After reviewing the proposed dependencies:
-python -m pip install -r requirements.txt
-cp .env.example .env
+# Fresh clones: create .venv first with python3.13 -m venv .venv
+python -m pip install -r requirements.lock.txt
+
+# Fresh setups only: PostgreSQL must already be running and the local
+# macOS database account must have permission to create roles/databases.
+python scripts/setup_local_database.py
+python -m alembic upgrade head
+
+# Choose ONE account setup:
+python -m scripts.create_admin  # interactive, hidden password input
+# Or create synthetic demo accounts with generated credentials:
+python -m scripts.seed_demo
+
+python -m scripts.run_services
 ```
 
-Dependencies have not yet been installed. Set local secrets in `.env`; never commit it. PostgreSQL client tools are installed, but the default local connection did not respond during inspection. Database setup remains pending.
+This workspace already has its virtual environment, migrated project database, and demo accounts. Start the services if they are not running; do not run a second copy on the same ports.
 
-## Layout
+| Service | Port | Interactive API documentation |
+| --- | --- | --- |
+| Users and Identity | 8001 | http://127.0.0.1:8001/Joseph-Ghanem/docs |
+| Assets | 8002 | http://127.0.0.1:8002/Joseph-Ghanem/docs |
+| Incidents | 8003 | http://127.0.0.1:8003/Joseph-Ghanem/docs |
 
-- `services/`: nine assignment-named independent FastAPI service placeholders.
-- `shared/`: shared conventions and narrowly scoped utilities, pending design review.
-- `tests/`: future behavioral and integration tests.
-- `docs/`: requirements, architecture, contributions, and verification records.
+Every public route uses `/Joseph-Ghanem`. Sign in with `POST /Joseph-Ghanem/users/login` using JSON `identifier` (username or email) and `password`; send the returned token as `Authorization: Bearer <token>`. Passwords need at least 12 characters, uppercase, lowercase, a digit, and a symbol.
 
-## Team workflow
+Generated demo credentials and a ready-to-import Postman environment are in `_local/demo-credentials.json` and `_local/postman.environment.json`. These files are ignored by Git. `.env` holds the generated database and service credentials, also ignored. Do not share these files or the full Newman report publicly.
 
-Use `main`, `joseph-services`, `tamer-services`, and `joe-services`. Joseph works on `joseph-services`. Teammates own their respective branches. Submit small pull requests to `main`, request teammate review, resolve conflicts together, and never force-push or commit secrets. See `docs/team-workflow.md` for team steps and the GitHub plan limitation that prevents enforcing branch protection on this private repository.
+## Verify
 
-Milestones require showing changes, running available checks, and asking Joseph to review before committing and pushing. See the actual local and remote Git history for completed milestones.
+```sh
+python -m pip check
+python -m scripts.run_tests       # disposable PostgreSQL database; development records untouched
+python -m scripts.smoke_test      # requires running services and demo accounts; adds synthetic records
+python -m scripts.deliver_events  # pending integrations stay queued while URLs are blank
+```
+
+Import `postman/Joseph-Ghanem.postman_collection.json` and the private local environment into Postman; select the environment and run folders in order. The collection includes 63 requests with expected-status assertions. It creates synthetic data and deliberately exercises errors. The Postman desktop application is not installed in this workspace; the collection was executed with Postman's Newman runner.
+
+For a fresh Newman setup without a global installation:
+
+```sh
+npm install --prefix _local/newman --no-audit --no-fund newman
+_local/newman/node_modules/.bin/newman run postman/Joseph-Ghanem.postman_collection.json \
+  -e _local/postman.environment.json
+```
+
+## Design and handoff
+
+- [API reference](docs/api-reference.md), with field definitions in the exported OpenAPI JSON files.
+- [Architecture and database design](docs/architecture.md).
+- [Team integration contracts](docs/integration-contracts.md).
+- [Implementation report and actual verification](docs/implementation-report.md).
+- [Team workflow](docs/team-workflow.md) and [contribution attribution](docs/contributions.md).
+
+Services interact through HTTP APIs. Their tables share one PostgreSQL database to preserve physical foreign keys. Each service owns its writes; shared models support migrations and common conventions. Users, asset ownership, reporters, analyst assignments, notes, and history are persisted. Audit and notification payloads are stored transactionally and delivered separately to external services once configured; those services are not implemented here.
+
+## Scope and operational limits
+
+The development server binds to localhost. Public deployment still needs deployment-specific HTTPS, secret provisioning, rate limiting, monitoring, backups, and infrastructure configuration. Shared service credentials assume a trusted local deployment. There are no refresh tokens or logout endpoint; account suspension/deletion and role changes take effect on the next identity check. Access tokens expire after 30 minutes by default. External audit/notification delivery remains pending until Tamer/Joe supply compatible running services.
+
+GitHub CI runs the PostgreSQL suite for Joseph's branch and PRs to `main`. Private branch protection was unavailable on the account's current GitHub plan; follow the documented manual review workflow. Do not force-push teammate branches.

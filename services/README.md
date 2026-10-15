@@ -1,3 +1,3 @@
 # Services
 
-Nine independent service directories are named from the official assignment. Each will run its own FastAPI application and communicate through API calls. Joseph owns services 1–3; services 4–9 remain unimplemented teammate placeholders.
+Users and Identity, Assets, and Incidents are implemented as independent FastAPI applications. The other six folders remain teammate-owned placeholders. See `docs/integration-contracts.md` for handoff contracts.

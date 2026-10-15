@@ -1,4 +1,4 @@
-# Proposed dependencies; not installed or version-locked yet.
+# Direct dependencies. Verified development versions are in requirements.lock.txt.
 fastapi
 uvicorn[standard]
 SQLAlchemy
@@ -8,3 +8,6 @@ pydantic-settings
 PyJWT
 pwdlib[argon2]
 alembic
+email-validator
+httpx
+pytest

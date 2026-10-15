@@ -1,13 +1,13 @@
-# Team contributions and AI disclosure
+# Team ownership and AI assistance
 
-| Student | Responsibility | Verified implementation / commits |
-| --- | --- | --- |
-| Joseph Ghanem | Users, Assets, Incidents | Pending |
-| Tamer Lammam | Await assignment and team allocation | Pending |
-| Joe Dib | Await assignment and team allocation | Pending |
+This is a personal group project. The provided Sprint 1 document supplies the functional baseline; the current work is not represented as a university submission.
 
-AI assistance: Codex inspected local tools and generated this preliminary scaffold and documentation. Students must review, understand, and adapt it in accordance with the course policy. No completed backend, test results, screenshots, or student implementation contributions are claimed.
+| Member | GitHub | Branch | Ownership / implementation status |
+| --- | --- | --- | --- |
+| Joseph Ghanem | JosephGhanem | joseph-services | Users and Identity, Assets, Incidents; implementation generated with Codex assistance and verified locally |
+| Tamer Lammam | Tamlam10 | tamer-services | Three of the other six services; exact allocation to be agreed with the team |
+| Joe Dib | Djoe2490 | joe-services | Three of the other six services; exact allocation to be agreed with the team |
 
-Record actual authors, reviewed commits, test evidence, and AI assistance as work proceeds.
+Codex authored the scaffold, Joseph's three service implementations, tests, migrations, scripts, and technical documentation at Joseph's request. Commits use the configured Joseph account; they do not claim unaided authorship. No teammate implementation or contribution history has been fabricated. Teammates must push their own work on their branches.
 
-GitHub accounts supplied by Joseph: Tamer Lammam — `Tamlam10`; Joe Dib — `Djoe2490`. Connected Joseph account verified as `JosephGhanem`. Write-access invitations were sent; acceptance is pending.
+Write-access invitations were sent to both teammates. Their current acceptance state should be verified on GitHub. No completed teammate service or external integration delivery is claimed.

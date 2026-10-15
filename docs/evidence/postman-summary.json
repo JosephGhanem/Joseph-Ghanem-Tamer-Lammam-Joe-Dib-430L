@@ -1,0 +1,762 @@
+{
+  "source": "Actual Newman execution against three local HTTP services",
+  "timings": {
+    "responseAverage": 16.984126984126988,
+    "responseMin": 3,
+    "responseMax": 68,
+    "responseSd": 14.29673296400938,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1792055406375,
+    "completed": 1792055408110
+  },
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 63,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 64,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 63,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 63,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 63,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 63,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 63,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": 0,
+  "requests": [
+    {
+      "name": "Register public employee",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "Expected status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject duplicate username",
+      "method": "POST",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "Expected status 409",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid email",
+      "method": "POST",
+      "status": 422,
+      "assertions": [
+        {
+          "name": "Expected status 422",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject privileged public registration",
+      "method": "POST",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "Expected status 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login admin",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login analyst",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login employee",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login auditor",
+      "method": "POST",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject wrong password",
+      "method": "POST",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "Expected status 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject missing token",
+      "method": "GET",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "Expected status 401",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List users as admin",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List users as auditor",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get own user profile",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject access to another profile",
+      "method": "GET",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "Expected status 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "User not found",
+      "method": "GET",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "Expected status 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update own profile",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "View role and permissions",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Administrator creates analyst",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "Expected status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Assign auditor role",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Remove privileged role",
+      "method": "DELETE",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set account Inactive",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set account Suspended",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set account Active",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject employee user deletion",
+      "method": "DELETE",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "Expected status 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete managed demo user",
+      "method": "DELETE",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "Expected status 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete public demo user",
+      "method": "DELETE",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "Expected status 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid IP",
+      "method": "POST",
+      "status": 422,
+      "assertions": [
+        {
+          "name": "Expected status 422",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create asset",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "Expected status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List assets",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get specific asset",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Asset not found",
+      "method": "GET",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "Expected status 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject employee assets access",
+      "method": "GET",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "Expected status 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Search assets by name",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Search assets by asset_type",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Search assets by ip_address",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Search assets by department",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Search assets by criticality",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update asset status",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject unauthorized asset deletion",
+      "method": "DELETE",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "Expected status 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create removable asset",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "Expected status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete unreferenced asset",
+      "method": "DELETE",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "Expected status 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get asset history",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create incident as reporter",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "Expected status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid severity",
+      "method": "POST",
+      "status": 422,
+      "assertions": [
+        {
+          "name": "Expected status 422",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List submitted incidents",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List all incidents",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get incident",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Incident not found",
+      "method": "GET",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "Expected status 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject employee assignment",
+      "method": "PUT",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "Expected status 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject nonanalyst assignee",
+      "method": "PUT",
+      "status": 422,
+      "assertions": [
+        {
+          "name": "Expected status 422",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Assign incident",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List assigned incidents",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Read related asset",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject skipped lifecycle step",
+      "method": "PUT",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "Expected status 409",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject employee status change",
+      "method": "PUT",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "Expected status 403",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Add investigation note",
+      "method": "POST",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "Expected status 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Advance to Under Investigation",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Advance to Mitigated",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Advance to Resolved",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Advance to Closed",
+      "method": "PUT",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Retrieve final incident and notes",
+      "method": "GET",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "Expected status 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject referenced asset deletion",
+      "method": "DELETE",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "Expected status 409",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject note on closed incident",
+      "method": "POST",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "Expected status 409",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

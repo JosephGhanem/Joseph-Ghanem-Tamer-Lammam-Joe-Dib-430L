@@ -1,0 +1,465 @@
+{
+  "executed_at": "2026-10-15T09:10:05.589213+00:00",
+  "requests": [
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/health",
+      "actor": null,
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "service": "users"
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/health",
+      "actor": null,
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "service": "assets"
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/health",
+      "actor": null,
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "service": "incidents"
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/users/login",
+      "actor": null,
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires_in": 1800
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/users/login",
+      "actor": null,
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires_in": 1800
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/users/login",
+      "actor": null,
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires_in": 1800
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/users/login",
+      "actor": null,
+      "status": 200,
+      "response": {
+        "token_type": "bearer",
+        "expires_in": 1800
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/users/login",
+      "actor": null,
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Invalid credentials or unavailable account"
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/users",
+      "actor": "auditor",
+      "status": 200,
+      "response": [
+        {
+          "id": 1,
+          "full_name": "Demo Admin",
+          "username": "demo_admin",
+          "email": "demo_admin@example.com",
+          "department": "Demo",
+          "role": "Security Administrator",
+          "account_status": "Active",
+          "created_at": "2026-10-15T12:00:17.660222+03:00",
+          "last_login_at": "2026-10-15T12:10:05.044551+03:00"
+        },
+        {
+          "id": 2,
+          "full_name": "Demo Analyst",
+          "username": "demo_analyst",
+          "email": "demo_analyst@example.com",
+          "department": "Demo",
+          "role": "Security Analyst",
+          "account_status": "Active",
+          "created_at": "2026-10-15T12:00:17.708262+03:00",
+          "last_login_at": "2026-10-15T12:10:05.096892+03:00"
+        },
+        {
+          "id": 3,
+          "full_name": "Demo Employee",
+          "username": "demo_employee",
+          "email": "demo_employee@example.com",
+          "department": "Demo",
+          "role": "Regular Employee/User",
+          "account_status": "Active",
+          "created_at": "2026-10-15T12:00:17.751145+03:00",
+          "last_login_at": "2026-10-15T12:10:05.141158+03:00"
+        },
+        {
+          "id": 4,
+          "full_name": "Demo Auditor",
+          "username": "demo_auditor",
+          "email": "demo_auditor@example.com",
+          "department": "Demo",
+          "role": "Auditor",
+          "account_status": "Active",
+          "created_at": "2026-10-15T12:00:17.793383+03:00",
+          "last_login_at": "2026-10-15T12:10:05.185410+03:00"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/assets",
+      "actor": "employee",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/assets",
+      "actor": "admin",
+      "status": 201,
+      "response": {
+        "name": "Smoke server d0210687",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.10",
+        "operating_system": null,
+        "department": "Demo",
+        "owner_id": 3,
+        "location": null,
+        "criticality": "High",
+        "status": "Active",
+        "id": 6
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/assets/search?name=Smoke",
+      "actor": "auditor",
+      "status": 200,
+      "response": [
+        {
+          "name": "Smoke server 2e9aecb3",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.10",
+          "operating_system": null,
+          "department": "Demo",
+          "owner_id": 3,
+          "location": null,
+          "criticality": "High",
+          "status": "Under Maintenance",
+          "id": 1
+        },
+        {
+          "name": "Smoke server d0210687",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.10",
+          "operating_system": null,
+          "department": "Demo",
+          "owner_id": 3,
+          "location": null,
+          "criticality": "High",
+          "status": "Active",
+          "id": 6
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/assets/6",
+      "actor": "admin",
+      "status": 200,
+      "response": {
+        "name": "Smoke server d0210687",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.10",
+        "operating_system": null,
+        "department": "Demo",
+        "owner_id": 3,
+        "location": null,
+        "criticality": "High",
+        "status": "Under Maintenance",
+        "id": 6
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/incidents",
+      "actor": "employee",
+      "status": 201,
+      "response": {
+        "title": "Smoke incident d0210687",
+        "description": "Synthetic local verification",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 6,
+        "id": 4,
+        "assigned_analyst_id": null,
+        "status": "Open",
+        "created_at": "2026-10-15T09:10:05.382470Z",
+        "resolved_at": null
+      }
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/incidents/4/assign",
+      "actor": "employee",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      }
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/incidents/4/assign",
+      "actor": "admin",
+      "status": 200,
+      "response": {
+        "title": "Smoke incident d0210687",
+        "description": "Synthetic local verification",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 6,
+        "id": 4,
+        "assigned_analyst_id": 2,
+        "status": "Open",
+        "created_at": "2026-10-15T12:10:05.382470+03:00",
+        "resolved_at": null
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/assets/6",
+      "actor": "analyst",
+      "status": 200,
+      "response": {
+        "name": "Smoke server d0210687",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.10",
+        "operating_system": null,
+        "department": "Demo",
+        "owner_id": 3,
+        "location": null,
+        "criticality": "High",
+        "status": "Under Maintenance",
+        "id": 6
+      }
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/incidents/4/status",
+      "actor": "analyst",
+      "status": 409,
+      "response": {
+        "status": "error",
+        "message": "Allowed lifecycle: Open \u2192 Under Investigation \u2192 Mitigated \u2192 Resolved \u2192 Closed"
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/Joseph-Ghanem/incidents/4/notes",
+      "actor": "analyst",
+      "status": 201,
+      "response": {
+        "content": "Reviewed synthetic evidence; no real incident.",
+        "id": 4,
+        "incident_id": 4,
+        "analyst_id": 2,
+        "created_at": "2026-10-15T09:10:05.479042Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/incidents/4/status",
+      "actor": "analyst",
+      "status": 200,
+      "response": {
+        "title": "Smoke incident d0210687",
+        "description": "Synthetic local verification",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 6,
+        "id": 4,
+        "assigned_analyst_id": 2,
+        "status": "Under Investigation",
+        "created_at": "2026-10-15T12:10:05.382470+03:00",
+        "resolved_at": null
+      }
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/incidents/4/status",
+      "actor": "analyst",
+      "status": 200,
+      "response": {
+        "title": "Smoke incident d0210687",
+        "description": "Synthetic local verification",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 6,
+        "id": 4,
+        "assigned_analyst_id": 2,
+        "status": "Mitigated",
+        "created_at": "2026-10-15T12:10:05.382470+03:00",
+        "resolved_at": null
+      }
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/incidents/4/status",
+      "actor": "analyst",
+      "status": 200,
+      "response": {
+        "title": "Smoke incident d0210687",
+        "description": "Synthetic local verification",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 6,
+        "id": 4,
+        "assigned_analyst_id": 2,
+        "status": "Resolved",
+        "created_at": "2026-10-15T12:10:05.382470+03:00",
+        "resolved_at": "2026-10-15T09:10:05.521771Z"
+      }
+    },
+    {
+      "method": "PUT",
+      "route": "/Joseph-Ghanem/incidents/4/status",
+      "actor": "analyst",
+      "status": 200,
+      "response": {
+        "title": "Smoke incident d0210687",
+        "description": "Synthetic local verification",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 6,
+        "id": 4,
+        "assigned_analyst_id": 2,
+        "status": "Closed",
+        "created_at": "2026-10-15T12:10:05.382470+03:00",
+        "resolved_at": "2026-10-15T12:10:05.521771+03:00"
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/incidents/4",
+      "actor": "employee",
+      "status": 200,
+      "response": {
+        "title": "Smoke incident d0210687",
+        "description": "Synthetic local verification",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 6,
+        "id": 4,
+        "assigned_analyst_id": 2,
+        "status": "Closed",
+        "created_at": "2026-10-15T12:10:05.382470+03:00",
+        "resolved_at": "2026-10-15T12:10:05.521771+03:00",
+        "notes": [
+          {
+            "content": "Reviewed synthetic evidence; no real incident.",
+            "id": 4,
+            "incident_id": 4,
+            "analyst_id": 2,
+            "created_at": "2026-10-15T12:10:05.479042+03:00"
+          }
+        ]
+      }
+    },
+    {
+      "method": "DELETE",
+      "route": "/Joseph-Ghanem/assets/6",
+      "actor": "admin",
+      "status": 409,
+      "response": {
+        "status": "error",
+        "message": "Conflicting or referenced record; check uniqueness and relationships"
+      }
+    },
+    {
+      "method": "GET",
+      "route": "/Joseph-Ghanem/assets/6/history",
+      "actor": "admin",
+      "status": 200,
+      "response": [
+        {
+          "id": 14,
+          "asset_id": 6,
+          "actor_id": 1,
+          "action": "created",
+          "snapshot": {
+            "name": "Smoke server d0210687",
+            "asset_type": "Server",
+            "ip_address": "192.0.2.10",
+            "operating_system": null,
+            "department": "Demo",
+            "owner_id": 3,
+            "location": null,
+            "criticality": "High",
+            "status": "Active",
+            "id": 6
+          },
+          "created_at": "2026-10-15T12:10:05.298629+03:00"
+        },
+        {
+          "id": 15,
+          "asset_id": 6,
+          "actor_id": 1,
+          "action": "updated",
+          "snapshot": {
+            "name": "Smoke server d0210687",
+            "asset_type": "Server",
+            "ip_address": "192.0.2.10",
+            "operating_system": null,
+            "department": "Demo",
+            "owner_id": 3,
+            "location": null,
+            "criticality": "High",
+            "status": "Under Maintenance",
+            "id": 6
+          },
+          "created_at": "2026-10-15T12:10:05.331304+03:00"
+        }
+      ]
+    }
+  ],
+  "result": "passed"
+}

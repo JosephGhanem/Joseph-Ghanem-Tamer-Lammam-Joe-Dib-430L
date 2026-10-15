@@ -63,6 +63,7 @@ _local/newman/node_modules/.bin/newman run postman/Joseph-Ghanem.postman_collect
 - [Architecture and database design](docs/architecture.md).
 - [Team integration contracts](docs/integration-contracts.md).
 - [Implementation report and actual verification](docs/implementation-report.md).
+- [33 genuine application screenshots](docs/evidence/screenshots/README.md), captured from the running Swagger UI.
 - [Team workflow](docs/team-workflow.md) and [contribution attribution](docs/contributions.md).
 
 Services interact through HTTP APIs. Their tables share one PostgreSQL database to preserve physical foreign keys. Each service owns its writes; shared models support migrations and common conventions. Users, asset ownership, reporters, analyst assignments, notes, and history are persisted. Audit and notification payloads are stored transactionally and delivered separately to external services once configured; those services are not implemented here.
@@ -72,3 +73,14 @@ Services interact through HTTP APIs. Their tables share one PostgreSQL database 
 The development server binds to localhost. Public deployment still needs deployment-specific HTTPS, secret provisioning, rate limiting, monitoring, backups, and infrastructure configuration. Shared service credentials assume a trusted local deployment. There are no refresh tokens or logout endpoint; account suspension/deletion and role changes take effect on the next identity check. Access tokens expire after 30 minutes by default. External audit/notification delivery remains pending until Tamer/Joe supply compatible running services.
 
 GitHub CI runs the PostgreSQL suite for Joseph's branch and PRs to `main`. Private branch protection was unavailable on the account's current GitHub plan; follow the documented manual review workflow. Do not force-push teammate branches.
+
+## Capture application screenshots from VS Code
+
+The built-in ChatGPT browser is unavailable in the VS Code extension. The optional capture script uses an isolated headless instance of installed Chrome, separate from your normal browser profile:
+
+```sh
+npm install --prefix _local/browser --no-audit --no-fund playwright@1.64.1
+node scripts/capture_screenshots.cjs
+```
+
+Start the three services and seed demo accounts first. On other installations, set CHROME_PATH to the Chrome executable. The script executes real Swagger requests and saves 33 PNGs, captions, and a JSON manifest under `docs/evidence/screenshots/`. Crops include Request URL and Server response; authorization curl commands and the successful-login token body are outside the captured region. These are application screenshots, not Postman desktop screenshots. Running the script creates synthetic local records.

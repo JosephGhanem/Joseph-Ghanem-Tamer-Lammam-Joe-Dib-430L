@@ -73,13 +73,14 @@ Local verification completed on 15 October 2026:
 | Automated service/integration suite | 34 passed; one Starlette TestClient deprecation warning |
 | Live HTTP smoke | 26 requests passed across three processes |
 | Postman collection via Newman | 63 requests, 63 expected-status assertions, zero failures |
+| Live Swagger screenshot sequence | 33 requests passed and 33 genuine response screenshots captured |
 | External audit/notification delivery | Not configured; events retained pending |
 
 The automated suite covers hashed registration, duplicate usernames/email, invalid fields, privileged-registration rejection, login by username/email, invalid/expired/wrong-audience/wrong-issuer tokens, inactive/suspended accounts, immediate role revocation, last-admin protection, profile ownership, asset validation/search/history, related-asset scope, foreign-key deletion conflicts, incident ownership, active-analyst assignment, full lifecycle, notes, service outages, outbox retries/idempotency, and an unconfigured target not starving a configured target.
 
 Tests use a disposable PostgreSQL database, not SQLite. Selected service-to-service client and external delivery tests explicitly mock transport; they do not claim real external audit/notification execution. The smoke and Newman runs use actual localhost HTTP between all three running services. Synthetic records remain in the local development database. Sanitized execution summaries are under `docs/evidence/`; full Newman output and generated credentials remain ignored under `_local/` because full output includes tokens/passwords.
 
-Postman desktop is not installed and no desktop screenshots are claimed. The in-app browser connection was unavailable in this session, so browser screenshots could not be captured. No fabricated screenshots are supplied. CI configuration is included; its remote status must be checked after pushing, separately from these local results.
+Postman desktop is not installed; the screenshot gallery instead contains 33 genuine Swagger UI execution captures. VS Code does not expose the built-in ChatGPT browser, so the capture script uses a separate temporary Chrome profile. The screenshots crop the actual Request URL and Server response areas without editing the rendered content; curl authorization headers and the successful-login token body stay outside the crop. Captions and manifest metadata identify Joseph Ghanem, the operation, role, route, status, and capture time. See `evidence/screenshots/README.md`. PostgreSQL CI passed for backend commit `9b60d6e`; subsequent PR check status is available on GitHub.
 
 ## GitHub handoff (Joseph Ghanem)
 

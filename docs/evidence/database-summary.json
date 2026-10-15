@@ -381,13 +381,13 @@
     }
   },
   "record_counts": {
-    "users": 4,
-    "assets": 5,
-    "incidents": 5,
-    "investigation_notes": 5,
-    "integration_outbox": 140
+    "users": 5,
+    "assets": 7,
+    "incidents": 7,
+    "investigation_notes": 7,
+    "integration_outbox": 191
   },
-  "pending_outbox_events": 140,
+  "pending_outbox_events": 191,
   "synthetic_incidents": [
     {
       "id": 1,
@@ -418,6 +418,18 @@
       "status": "Closed",
       "assigned_analyst_id": 2,
       "resolved_at": "2026-10-15T12:10:08.002166+03:00"
+    },
+    {
+      "id": 6,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:52:32.412932+03:00"
+    },
+    {
+      "id": 7,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:54:33.675234+03:00"
     }
   ]
 }

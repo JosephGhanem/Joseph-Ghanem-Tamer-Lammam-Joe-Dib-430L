@@ -1,0 +1,10 @@
+# Proposed dependencies; not installed or version-locked yet.
+fastapi
+uvicorn[standard]
+SQLAlchemy
+psycopg[binary]
+pydantic
+pydantic-settings
+PyJWT
+pwdlib[argon2]
+alembic

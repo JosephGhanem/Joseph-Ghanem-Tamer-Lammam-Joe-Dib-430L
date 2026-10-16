@@ -38,6 +38,8 @@ The verification run passed 113 PostgreSQL tests and 10 subtests, including the 
 
 Work belongs on `joe-services` in the existing shared repository; teammate history is retained through a fast-forward from the current local team implementation. Use the actual branch commits and draft PR as GitHub evidence after pushing. No independent-authorship claim follows from a commit's account identity.
 
+The work was pushed through the authenticated Djoe2490 account, and draft PR #3 is open: https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/pull/3 . Actual linked commit-author data and a labeled GitHub API history screenshot are under docs/evidence/joe-github. Earlier Joseph and Tamer commits retain their original authorship.
+
 ## References and AI Assistance (Joe Dib)
 
 - Supplied Sprint 1 assignment document, reviewed October 16, 2026.

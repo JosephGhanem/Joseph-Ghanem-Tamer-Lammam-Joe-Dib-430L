@@ -1,0 +1,97 @@
+{
+  "captured_at": "2026-10-16T11:27:40.129140+00:00",
+  "source": "Authenticated GitHub API, rendered in a simple local Chrome viewer; not a GitHub website screenshot.",
+  "repository": "JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L",
+  "branch": "joe-services",
+  "authenticated_account": "Djoe2490",
+  "commits": [
+    {
+      "sha": "0fe31a948ac09f1f5f7679bd9e72dd5576607c1e",
+      "github_author": "Djoe2490",
+      "git_author": "Joe Dib",
+      "date": "2026-10-16T11:26:21Z",
+      "message": "Document Joe APIs and capture genuine execution evidence",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/0fe31a948ac09f1f5f7679bd9e72dd5576607c1e"
+    },
+    {
+      "sha": "e301bae6acd7377b40f868bca1b4cf7dea5c37d4",
+      "github_author": "Djoe2490",
+      "git_author": "Joe Dib",
+      "date": "2026-10-16T11:26:21Z",
+      "message": "Implement Joe vulnerability notification and playbook services",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/e301bae6acd7377b40f868bca1b4cf7dea5c37d4"
+    },
+    {
+      "sha": "4f27eb8fbed73981f51bf0d42c6b40be4eca852d",
+      "github_author": "tamlam10",
+      "git_author": "tamlam10",
+      "date": "2026-10-16T09:08:18Z",
+      "message": "Document and verify Tamer services with Postman results and real screenshots",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/4f27eb8fbed73981f51bf0d42c6b40be4eca852d"
+    },
+    {
+      "sha": "a6a0072d17b5f43eab8c4e00ad99a86c6f0749b1",
+      "github_author": "tamlam10",
+      "git_author": "tamlam10",
+      "date": "2026-10-16T09:07:54Z",
+      "message": "Implement Tamer threat intelligence audit logging and report services",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/a6a0072d17b5f43eab8c4e00ad99a86c6f0749b1"
+    },
+    {
+      "sha": "1651c64b8e099b3b4c74f68642564d992ed9520b",
+      "github_author": "tamlam10",
+      "git_author": "tamlam10",
+      "date": "2026-10-16T08:34:44Z",
+      "message": "Capture genuine Tamer learning API screenshots and execution manifest",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/1651c64b8e099b3b4c74f68642564d992ed9520b"
+    },
+    {
+      "sha": "59a7e49723e3669dd5329f097dd310cf66f1efcb",
+      "github_author": "tamlam10",
+      "git_author": "tamlam10",
+      "date": "2026-10-16T08:25:48Z",
+      "message": "Prepare Tamer environment and guided IP validation milestone",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/59a7e49723e3669dd5329f097dd310cf66f1efcb"
+    },
+    {
+      "sha": "44160f588d10ab6256ebaace56e452c897665139",
+      "github_author": "JosephGhanem",
+      "git_author": "Joseph Ghanem",
+      "date": "2026-10-15T09:55:43Z",
+      "message": "Capture genuine Swagger API screenshots and document VS Code workflow",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/44160f588d10ab6256ebaace56e452c897665139"
+    },
+    {
+      "sha": "9b60d6ecbd4afafa6156d5b2a65bb130f6b557f7",
+      "github_author": "JosephGhanem",
+      "git_author": "Joseph Ghanem",
+      "date": "2026-10-15T09:11:34Z",
+      "message": "Implement Joseph users assets and incident management services",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/9b60d6ecbd4afafa6156d5b2a65bb130f6b557f7"
+    },
+    {
+      "sha": "64b831dec2bf4f182f762cb62cf829dcc29f1a64",
+      "github_author": "JosephGhanem",
+      "git_author": "Joseph Ghanem",
+      "date": "2026-10-15T08:46:22Z",
+      "message": "Document team GitHub workflow and repository setup",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/64b831dec2bf4f182f762cb62cf829dcc29f1a64"
+    },
+    {
+      "sha": "ba7efa593657845f82784d797c42e87a952afdd0",
+      "github_author": "JosephGhanem",
+      "git_author": "Joseph Ghanem",
+      "date": "2026-10-15T08:41:56Z",
+      "message": "Initialize Sprint 1 scaffold and assignment requirements",
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commit/ba7efa593657845f82784d797c42e87a952afdd0"
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 3,
+      "url": "https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/pull/3",
+      "draft": true,
+      "author": "Djoe2490"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Learning milestone verification (Tamer Lammam)
 
+Historical evidence for the early exercise. Current verification is in [the implementation notes](tamer-implementation.md) and [runtime evidence](evidence/tamer-runtime.json).
+
 Verified on October 16, 2026, in Tamer's local workspace. These results cover setup and the IP-validation teaching example. They do not demonstrate completed assignment APIs or establish student understanding.
 
 ## Actual results

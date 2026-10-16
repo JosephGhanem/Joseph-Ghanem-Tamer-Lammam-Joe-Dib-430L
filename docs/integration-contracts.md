@@ -1,6 +1,6 @@
 # Integration contracts for the group
 
-These are proposed handoff contracts for Tamer and Joe. No teammate service is implemented here. Exact allocation and student/member prefixes must be agreed together.
+Tamer now implements Threat Intelligence, Security Audit Logging, and Reports under `/Tamer-Lammam`. The audit payload contract below has been verified against actual running services, including empty descriptions and unknown actors. Set `AUDIT_URL=http://127.0.0.1:8005/Tamer-Lammam/logs` for local delivery. Reports use the existing public list APIs with an authorized token and full pagination. Joe's vulnerability/notification/playbook interfaces remain pending; see [Tamer's implementation notes](tamer-implementation.md) for the required vulnerability handoff and remaining role-policy questions.
 
 ## Identity and internal requests
 

@@ -2,6 +2,8 @@
 
 Source: `Final Project Fall 2026-2027-Sprint 1.docx`, provided by Tamer and reviewed on October 16, 2026. This is a requirements and learning guide, not a completed implementation or execution record. Tamer selected services 4–6 and explicitly confirmed guided implementation.
 
+Current status is in [implementation and review notes](tamer-implementation.md): all 18 handlers exist, 17 have successful live execution, and the vulnerability source awaits Joe. This plan remains a requirements reference. Tamer selected bare domains, MD5/SHA-1/SHA-256 hashes, and the service-specific matrices during the guided work.
+
 ## Working conventions
 
 - Work on `tamer-services` in the existing shared repository.

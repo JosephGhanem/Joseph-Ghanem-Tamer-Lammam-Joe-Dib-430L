@@ -1,3 +1,3 @@
 # Services
 
-Users and Identity, Assets, and Incidents are implemented as independent FastAPI applications. The other six folders remain teammate-owned placeholders. See `docs/integration-contracts.md` for handoff contracts.
+Joseph owns Users and Identity, Assets, and Incidents. Tamer owns Threat Intelligence, Audit Logging, and Reports; these are implemented as independent FastAPI applications in an AI-assisted draft for student review. Joe's Vulnerabilities, Notifications, and Playbooks remain placeholders on this branch. The vulnerability report awaits Joe's live API. See `docs/integration-contracts.md` and `docs/tamer-implementation.md` for handoff contracts and actual verification scope.

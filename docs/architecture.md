@@ -1,5 +1,7 @@
 # Architecture and database design
 
+Current Tamer integration: Threat Intelligence (8004), Security Audit Logging (8005), and Reports (8006) now run as separate applications. Revisions `tamer01`/`tamer02` add service-owned Threats, Logs, and delivery receipts to the shared PostgreSQL schema. The audit worker delivers Joseph's and Tamer's transactional events to the real Logs API. Reports collect authorized paginated API responses; Joe's vulnerability source remains pending. See [Tamer's design, diagrams, and verification](tamer-implementation.md). The Joseph-specific descriptions below retain their original scope.
+
 Three FastAPI applications run independently and communicate over HTTP. A shared PostgreSQL database supplies the required foreign keys. Applications share common infrastructure code and metadata; each service writes only its own domain tables. This is deliberate shared storage, not database-per-service isolation.
 
 ```mermaid

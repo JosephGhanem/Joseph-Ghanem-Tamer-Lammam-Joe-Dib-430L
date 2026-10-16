@@ -2,11 +2,11 @@
 
 A personal group project by Joseph Ghanem, Tamer Lammam, and Joe Dib. The supplied Sprint 1 document is the functional reference. The existing repository name is retained.
 
-Joseph's Users and Identity, Assets, and Incidents services are implemented as three independent FastAPI processes. The other six service directories are teammate placeholders. This is a local development backend with PostgreSQL, SQLAlchemy, Pydantic, Argon2 password hashing, JWT authentication, role and ownership checks, migrations, tests, and an integration outbox.
+Joseph's Users and Identity, Assets, and Incidents services are implemented as three independent FastAPI processes. Tamer's Threat Intelligence, Audit Logging, and Reports implementation is an AI-assisted draft for student review, with all 18 route handlers, PostgreSQL persistence, automatic audit delivery, and live API verification. The vulnerability report awaits Joe's actual source and returns 503 until configured. Joe's three service directories remain placeholders. This local development backend uses PostgreSQL, SQLAlchemy, Pydantic, JWTs, role checks, migrations, tests, and an integration outbox.
 
 ## Run on macOS
 
-Tamer's guided setup uses an isolated Docker PostgreSQL database on port 55435. Start with [Tamer's learning milestone](docs/tamer-learning-milestone.md) instead of Joseph's host-PostgreSQL setup below. Tamer owns Threat Intelligence, Audit Logging, and Security Reports; their required APIs are still pending. The IP-validation example is a teaching exercise.
+Tamer's setup uses an isolated Docker PostgreSQL database on port 55435. Start with [Tamer's implementation and review notes](docs/tamer-implementation.md) instead of Joseph's host-PostgreSQL setup below. Run `.venv/bin/python -m scripts.run_tamer_services` for the six local services plus automatic audit delivery; run `.venv/bin/python -m scripts.run_tamer_tests` for the disposable-database suite. See [Tamer's API reference](docs/tamer-api-reference.md), [actual service screenshots](docs/evidence/tamer-services/README.md), and [Postman collection](postman/Tamer-Lammam.postman_collection.json). The earlier [IP-validation learning milestone](docs/tamer-learning-milestone.md) remains a separate historical exercise.
 
 From this repository directory:
 
@@ -35,8 +35,11 @@ This workspace already has its virtual environment, migrated project database, a
 | Users and Identity | 8001 | http://127.0.0.1:8001/Joseph-Ghanem/docs |
 | Assets | 8002 | http://127.0.0.1:8002/Joseph-Ghanem/docs |
 | Incidents | 8003 | http://127.0.0.1:8003/Joseph-Ghanem/docs |
+| Threat Intelligence | 8004 | http://127.0.0.1:8004/Tamer-Lammam/docs |
+| Security Audit Logging | 8005 | http://127.0.0.1:8005/Tamer-Lammam/docs |
+| Security Reports | 8006 | http://127.0.0.1:8006/Tamer-Lammam/docs |
 
-Every public route uses `/Joseph-Ghanem`. Sign in with `POST /Joseph-Ghanem/users/login` using JSON `identifier` (username or email) and `password`; send the returned token as `Authorization: Bearer <token>`. Passwords need at least 12 characters, uppercase, lowercase, a digit, and a symbol.
+Joseph's routes use `/Joseph-Ghanem`; Tamer's use `/Tamer-Lammam`. Sign in with `POST /Joseph-Ghanem/users/login` using JSON `identifier` (username or email) and `password`; send the returned token as `Authorization: Bearer <token>`. Passwords need at least 12 characters, uppercase, lowercase, a digit, and a symbol.
 
 Generated demo credentials and a ready-to-import Postman environment are in `_local/demo-credentials.json` and `_local/postman.environment.json`. These files are ignored by Git. `.env` holds the generated database and service credentials, also ignored. Do not share these files or the full Newman report publicly.
 
@@ -68,11 +71,11 @@ _local/newman/node_modules/.bin/newman run postman/Joseph-Ghanem.postman_collect
 - [33 genuine application screenshots](docs/evidence/screenshots/README.md), captured from the running Swagger UI.
 - [Team workflow](docs/team-workflow.md) and [contribution attribution](docs/contributions.md).
 
-Services interact through HTTP APIs. Their tables share one PostgreSQL database to preserve physical foreign keys. Each service owns its writes; shared models support migrations and common conventions. Users, asset ownership, reporters, analyst assignments, notes, and history are persisted. Audit and notification payloads are stored transactionally and delivered separately to external services once configured; those services are not implemented here.
+Services interact through HTTP APIs. Their tables share one PostgreSQL database to preserve physical foreign keys. Each service owns its writes. Users, assets, incidents, notes, history, threats, and audit logs are persisted. Audit and notification payloads are stored transactionally. Tamer's launcher delivers audit events to his Logs service when `AUDIT_URL` is configured; Joe's notification service remains pending.
 
 ## Scope and operational limits
 
-The development server binds to localhost. Public deployment still needs deployment-specific HTTPS, secret provisioning, rate limiting, monitoring, backups, and infrastructure configuration. Shared service credentials assume a trusted local deployment. There are no refresh tokens or logout endpoint; account suspension/deletion and role changes take effect on the next identity check. Access tokens expire after 30 minutes by default. External audit/notification delivery remains pending until Tamer/Joe supply compatible running services.
+The development server binds to localhost. Public deployment still needs deployment-specific HTTPS, secret provisioning, rate limiting, monitoring, backups, and infrastructure configuration. Shared service credentials assume a trusted local deployment. There are no refresh tokens or logout endpoint; account suspension/deletion and role changes take effect on the next identity check. Access tokens expire after 30 minutes by default. Audit delivery is verified locally; Joe's notification and vulnerability integrations remain pending.
 
 GitHub CI runs the PostgreSQL suite for Joseph's branch and PRs to `main`. Private branch protection was unavailable on the account's current GitHub plan; follow the documented manual review workflow. Do not force-push teammate branches.
 

@@ -1,0 +1,2383 @@
+{
+  "info": {
+    "name": "Tamer Lammam \u2014 Threats Audit Reports",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "AI-assisted implementation for student review. Run folders/requests in order against six local services. Requires private demo environment, including service_key. Set a fresh run_id for each run. The vulnerability success case is pending Joe\u2019s real service; the collection explicitly tests 503 instead."
+  },
+  "variable": [
+    {
+      "key": "users_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "assets_url",
+      "value": "http://127.0.0.1:8002"
+    },
+    {
+      "key": "incidents_url",
+      "value": "http://127.0.0.1:8003"
+    },
+    {
+      "key": "threats_url",
+      "value": "http://127.0.0.1:8004"
+    },
+    {
+      "key": "logs_url",
+      "value": "http://127.0.0.1:8005"
+    },
+    {
+      "key": "reports_url",
+      "value": "http://127.0.0.1:8006"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.environment.get(\"run_id\")) pm.environment.set(\"run_id\", Date.now().toString());",
+          "if (!pm.environment.get(\"event_time\")) pm.environment.set(\"event_time\", new Date().toISOString());",
+          "if (!pm.environment.get(\"hash_indicator\")) pm.environment.set(\"hash_indicator\", pm.variables.replaceIn(\"{{$randomUUID}}\").replace(/-/g,\"\"));",
+          "if (!pm.environment.get(\"ip_indicator\")) pm.environment.set(\"ip_indicator\", \"2001:db8:\"+pm.environment.get(\"hash_indicator\").substring(0,24).match(/.{1,4}/g).join(\":\"));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Login admin",
+      "request": {
+        "method": "POST",
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login admin. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) pm.environment.set(\"admin_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login analyst",
+      "request": {
+        "method": "POST",
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login analyst. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{analyst_username}}\",\n  \"password\": \"{{analyst_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) pm.environment.set(\"analyst_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login employee",
+      "request": {
+        "method": "POST",
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login employee. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{employee_username}}\",\n  \"password\": \"{{employee_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) pm.environment.set(\"employee_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login auditor",
+      "request": {
+        "method": "POST",
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login auditor. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{auditor_username}}\",\n  \"password\": \"{{auditor_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) pm.environment.set(\"auditor_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject failed login",
+      "request": {
+        "method": "POST",
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Reject failed login. Expected HTTP 401. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{employee_username}}\",\n  \"password\": \"Deliberately-Incorrect-123!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create synthetic reporting asset",
+      "request": {
+        "method": "POST",
+        "url": "{{assets_url}}/Joseph-Ghanem/assets",
+        "description": "Create synthetic reporting asset. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tamer report asset {{run_id}}\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"192.0.2.25\",\n  \"department\": \"Demo\",\n  \"owner_id\": \"{{employee_id}}\",\n  \"criticality\": \"Critical\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"report_asset_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create synthetic reporting incident",
+      "request": {
+        "method": "POST",
+        "url": "{{incidents_url}}/Joseph-Ghanem/incidents",
+        "description": "Create synthetic reporting incident. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Tamer verification incident {{run_id}}\",\n  \"description\": \"Synthetic local report verification.\",\n  \"category\": \"Verification\",\n  \"severity\": \"High\",\n  \"reporter_id\": \"{{admin_id}}\",\n  \"asset_id\": \"{{report_asset_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create domain threat",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Create domain threat. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"{{run_id}}.example\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Critical\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"threat_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject duplicate indicator",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject duplicate indicator. Expected HTTP 409. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"{{run_id}}.example\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Critical\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create IPv6 threat",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Create IPv6 threat. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"{{ip_indicator}}\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"High\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create file hash threat",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Create file hash threat. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"File Hash\",\n  \"threat_value\": \"{{hash_indicator}}\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Medium\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid IP",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject invalid IP. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"IP Address\",\n  \"threat_value\": \"999.1.1.1\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Critical\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject URL as domain",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject URL as domain. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"https://example.com/path\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Critical\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid hash",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject invalid hash. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"File Hash\",\n  \"threat_value\": \"invalid\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Critical\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid severity",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject invalid severity. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"{{run_id}}.example\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Urgent\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject missing required fields",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject missing required fields. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject analyst threat creation",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject analyst threat creation. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"{{run_id}}.example\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Critical\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject missing authentication",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Reject missing authentication. Expected HTTP 401. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List threats",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats?limit=200",
+        "description": "List threats. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auditor can list threats",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Auditor can list threats. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employee cannot read threats",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Employee cannot read threats. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retrieve threat",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/{{threat_id}}",
+        "description": "Retrieve threat. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing threat",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/2147483647",
+        "description": "Missing threat. Expected HTTP 404. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search threats by type value severity source",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/search?threat_type=Domain&threat_value={{run_id}}.example&severity=Critical&source=Tamer",
+        "description": "Search threats by type value severity source. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auditor search denied by selected matrix",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/search",
+        "description": "Auditor search denied by selected matrix. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update threat",
+      "request": {
+        "method": "PUT",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/{{threat_id}}",
+        "description": "Update threat. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Synthetic indicator reviewed during local testing.\",\n  \"severity\": \"High\",\n  \"source\": \"Tamer reviewed lab\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject analyst update",
+      "request": {
+        "method": "PUT",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/{{threat_id}}",
+        "description": "Reject analyst update. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"severity\": \"Low\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject empty update",
+      "request": {
+        "method": "PUT",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/{{threat_id}}",
+        "description": "Reject empty update. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create removable threat",
+      "request": {
+        "method": "POST",
+        "url": "{{threats_url}}/Tamer-Lammam/threats",
+        "description": "Create removable threat. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"threat_type\": \"Domain\",\n  \"threat_value\": \"delete-{{run_id}}.example\",\n  \"description\": \"Synthetic lab indicator; no real malicious domain is asserted.\",\n  \"severity\": \"Critical\",\n  \"source\": \"Tamer local verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"delete_threat_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject analyst deletion",
+      "request": {
+        "method": "DELETE",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/{{delete_threat_id}}",
+        "description": "Reject analyst deletion. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete threat",
+      "request": {
+        "method": "DELETE",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/{{delete_threat_id}}",
+        "description": "Delete threat. Expected HTTP 204. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deleted threat is missing",
+      "request": {
+        "method": "GET",
+        "url": "{{threats_url}}/Tamer-Lammam/threats/{{delete_threat_id}}",
+        "description": "Deleted threat is missing. Expected HTTP 404. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create administrator log",
+      "request": {
+        "method": "POST",
+        "url": "{{logs_url}}/Tamer-Lammam/logs",
+        "description": "Create administrator log. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"action\": \"manual_review\",\n  \"description\": \"Synthetic audit record created through the administrator API.\",\n  \"severity\": \"Information\",\n  \"related_service\": \"tamer_verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"log_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject analyst log creation",
+      "request": {
+        "method": "POST",
+        "url": "{{logs_url}}/Tamer-Lammam/logs",
+        "description": "Reject analyst log creation. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"action\": \"manual_review\",\n  \"description\": \"Synthetic audit record created through the administrator API.\",\n  \"severity\": \"Information\",\n  \"related_service\": \"tamer_verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid log severity",
+      "request": {
+        "method": "POST",
+        "url": "{{logs_url}}/Tamer-Lammam/logs",
+        "description": "Reject invalid log severity. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"action\": \"manual_review\",\n  \"description\": \"Synthetic audit record created through the administrator API.\",\n  \"severity\": \"High\",\n  \"related_service\": \"tamer_verification\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List logs",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs?limit=200",
+        "description": "List logs. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analyst cannot list all logs",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs",
+        "description": "Analyst cannot list all logs. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retrieve log",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/{{log_id}}",
+        "description": "Retrieve log. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing log",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/2147483647",
+        "description": "Missing log. Expected HTTP 404. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search logs by combined filters",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/search?user_id={{employee_id}}&action=manual_review&severity=Information&related_service=tamer_verification",
+        "description": "Search logs by combined filters. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analyst can search logs",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/search?action=login_failed",
+        "description": "Analyst can search logs. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid search date",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/search?date=invalid",
+        "description": "Reject invalid search date. Expected HTTP 422. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retrieve logs by user",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/user/{{employee_id}}",
+        "description": "Retrieve logs by user. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create existing user with no personal activity",
+      "request": {
+        "method": "POST",
+        "url": "{{users_url}}/Joseph-Ghanem/users/register",
+        "description": "Create existing user with no personal activity. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Synthetic empty-log user\",\n  \"username\": \"empty_{{run_id}}\",\n  \"email\": \"empty_{{run_id}}@example.com\",\n  \"password\": \"Synthetic-Only-123!\",\n  \"department\": \"Demo\",\n  \"role\": \"Regular Employee/User\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"empty_user_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Existing user with no logs",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/user/{{empty_user_id}}",
+        "description": "Existing user with no logs. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Empty user history\", function () { pm.expect(pm.response.json()).to.eql([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing log user",
+      "request": {
+        "method": "GET",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/user/2147483647",
+        "description": "Missing log user. Expected HTTP 404. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logs have no update API",
+      "request": {
+        "method": "PUT",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/{{log_id}}",
+        "description": "Logs have no update API. Expected HTTP 405. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"tampering attempt\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 405\", function () { pm.response.to.have.status(405); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject auditor log deletion",
+      "request": {
+        "method": "DELETE",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/{{log_id}}",
+        "description": "Reject auditor log deletion. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete log as administrator",
+      "request": {
+        "method": "DELETE",
+        "url": "{{logs_url}}/Tamer-Lammam/logs/{{log_id}}",
+        "description": "Delete log as administrator. Expected HTTP 204. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service audit delivery",
+      "request": {
+        "method": "POST",
+        "url": "{{logs_url}}/Tamer-Lammam/logs",
+        "description": "Service audit delivery. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Service-Key",
+            "value": "{{service_key}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "tamer-collection-{{run_id}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"action\": \"verified_delivery\",\n  \"description\": \"Synthetic audit record created through the administrator API.\",\n  \"severity\": \"Information\",\n  \"related_service\": \"tamer_verification\",\n  \"timestamp\": \"{{event_time}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"delivery_log_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Service retry is deduplicated",
+      "request": {
+        "method": "POST",
+        "url": "{{logs_url}}/Tamer-Lammam/logs",
+        "description": "Service retry is deduplicated. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Service-Key",
+            "value": "{{service_key}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "tamer-collection-{{run_id}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"action\": \"verified_delivery\",\n  \"description\": \"Synthetic audit record created through the administrator API.\",\n  \"severity\": \"Information\",\n  \"related_service\": \"tamer_verification\",\n  \"timestamp\": \"{{event_time}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conflicting retry key rejected",
+      "request": {
+        "method": "POST",
+        "url": "{{logs_url}}/Tamer-Lammam/logs",
+        "description": "Conflicting retry key rejected. Expected HTTP 409. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Service-Key",
+            "value": "{{service_key}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "tamer-collection-{{run_id}}"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"action\": \"changed_action\",\n  \"description\": \"Synthetic audit record created through the administrator API.\",\n  \"severity\": \"Information\",\n  \"related_service\": \"tamer_verification\",\n  \"timestamp\": \"{{event_time}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Generate summary report",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/summary",
+        "description": "Generate summary report. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Generate incidents report",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/incidents",
+        "description": "Generate incidents report. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Generate assets report",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/assets",
+        "description": "Generate assets report. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Generate threats report",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/threats",
+        "description": "Generate threats report. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Generate activity report",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/activity",
+        "description": "Generate activity report. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability source pending Joe integration",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/vulnerabilities",
+        "description": "Vulnerability source pending Joe integration. Expected HTTP 503. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 503\", function () { pm.response.to.have.status(503); });",
+              "pm.test(\"Unavailable source is explicit\", function () { pm.expect(pm.response.json().status).to.eql(\"error\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject analyst report access",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/summary",
+        "description": "Reject analyst report access. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject employee report access",
+      "request": {
+        "method": "GET",
+        "url": "{{reports_url}}/Tamer-Lammam/reports/activity",
+        "description": "Reject employee report access. Expected HTTP 403. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

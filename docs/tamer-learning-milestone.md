@@ -1,5 +1,7 @@
 # Guided setup and first validation exercise (Tamer Lammam)
 
+Historical learning milestone. For the current required service implementation, use [the implementation notes](tamer-implementation.md); the practice application and real threat service share port 8004 and must run separately.
+
 This milestone prepares the environment and demonstrates one small input-validation example. It does not complete the required Threat Intelligence, Audit Logging, or Reports services. Tamer confirmed that implementation must remain guided. Read [the requirements plan](tamer-service-plan.md) before adding assignment endpoints.
 
 ## Environment commands

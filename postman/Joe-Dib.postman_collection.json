@@ -1,0 +1,2247 @@
+{
+  "info": {
+    "name": "Joe Dib \u2014 Services 7\u20139",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "AI-assisted review draft. Real execution only; credentials supplied in a private environment. Run requests in order. See docs/joe-implementation.md."
+  },
+  "item": [
+    {
+      "name": "Joe Dib \u2014 Login admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login admin. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) pm.environment.set(\"admin_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Login analyst",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login analyst. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{analyst_username}}\",\n  \"password\": \"{{analyst_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) pm.environment.set(\"analyst_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Login employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login employee. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{employee_username}}\",\n  \"password\": \"{{employee_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) pm.environment.set(\"employee_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Login auditor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Login auditor. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{auditor_username}}\",\n  \"password\": \"{{auditor_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) pm.environment.set(\"auditor_token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject incorrect password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{users_url}}/Joseph-Ghanem/users/login",
+        "description": "Reject incorrect password. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"identifier\": \"{{employee_username}}\",\n  \"password\": \"Deliberately-Incorrect-123!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create affected asset",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{assets_url}}/Joseph-Ghanem/assets",
+        "description": "Create affected asset. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Joe Postman synthetic host\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"192.0.2.77\",\n  \"department\": \"Lab\",\n  \"owner_id\": \"{{employee_id}}\",\n  \"criticality\": \"High\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"asset_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create vulnerability",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities",
+        "description": "Create vulnerability. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Synthetic scanner finding\",\n  \"description\": \"Demonstration record, not a real finding.\",\n  \"cve_identifier\": \"CVE-2026-10001\",\n  \"cvss_score\": 9.1,\n  \"severity\": \"Critical\",\n  \"asset_id\": \"{{asset_id}}\",\n  \"discovery_source\": \"Joe lab scanner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"vulnerability_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create second vulnerability",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities",
+        "description": "Create second vulnerability. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Second synthetic finding\",\n  \"description\": \"Demonstration record, not a real finding.\",\n  \"cve_identifier\": \"CVE-2026-10001\",\n  \"cvss_score\": 2.1,\n  \"severity\": \"Low\",\n  \"asset_id\": \"{{asset_id}}\",\n  \"discovery_source\": \"Joe lab scanner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"second_vulnerability_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 List vulnerabilities",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities?limit=2",
+        "description": "List vulnerabilities. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve vulnerability",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{vulnerability_id}}",
+        "description": "Retrieve vulnerability. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search by CVE",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/search?cve_identifier=CVE-2026-10001",
+        "description": "Search by CVE. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search by severity and asset",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/search?severity=Critical&asset_id={{asset_id}}",
+        "description": "Search by severity and asset. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search open vulnerabilities",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/search?status=Open",
+        "description": "Search open vulnerabilities. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Missing vulnerability",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/2147483647",
+        "description": "Missing vulnerability. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee vulnerability access",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities",
+        "description": "Reject employee vulnerability access. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject unauthenticated access",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities",
+        "description": "Reject unauthenticated access. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject CVSS outside range",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities",
+        "description": "Reject CVSS outside range. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Synthetic scanner finding\",\n  \"description\": \"Demonstration record, not a real finding.\",\n  \"cve_identifier\": \"CVE-2026-10001\",\n  \"cvss_score\": 11,\n  \"severity\": \"Critical\",\n  \"asset_id\": \"{{asset_id}}\",\n  \"discovery_source\": \"Joe lab scanner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject skipped vulnerability transition",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{vulnerability_id}}",
+        "description": "Reject skipped vulnerability transition. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Closed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Update vulnerability details",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{vulnerability_id}}",
+        "description": "Update vulnerability details. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Reviewed synthetic finding\",\n  \"severity\": \"High\",\n  \"cvss_score\": 8.1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to Under Investigation",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{vulnerability_id}}",
+        "description": "Advance vulnerability to Under Investigation. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Under Investigation\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to In Progress",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{vulnerability_id}}",
+        "description": "Advance vulnerability to In Progress. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to Resolved",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{vulnerability_id}}",
+        "description": "Advance vulnerability to Resolved. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to Closed",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{vulnerability_id}}",
+        "description": "Advance vulnerability to Closed. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Closed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject analyst vulnerability deletion",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{second_vulnerability_id}}",
+        "description": "Reject analyst vulnerability deletion. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Delete second vulnerability",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{second_vulnerability_id}}",
+        "description": "Delete second vulnerability. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Security Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{notifications_url}}/Joe-Dib/notifications",
+        "description": "Create Security Alert. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"title\": \"Security Alert demonstration\",\n  \"message\": \"Synthetic local API execution.\",\n  \"notification_type\": \"Security Alert\",\n  \"severity\": \"Medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"notification_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create System Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{notifications_url}}/Joe-Dib/notifications",
+        "description": "Create System Notification. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"title\": \"System Notification demonstration\",\n  \"message\": \"Synthetic local API execution.\",\n  \"notification_type\": \"System Notification\",\n  \"severity\": \"Medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"notification_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Threat Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{notifications_url}}/Joe-Dib/notifications",
+        "description": "Create Threat Alert. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"title\": \"Threat Alert demonstration\",\n  \"message\": \"Synthetic local API execution.\",\n  \"notification_type\": \"Threat Alert\",\n  \"severity\": \"Medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"notification_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Vulnerability Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{notifications_url}}/Joe-Dib/notifications",
+        "description": "Create Vulnerability Alert. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"title\": \"Vulnerability Alert demonstration\",\n  \"message\": \"Synthetic local API execution.\",\n  \"notification_type\": \"Vulnerability Alert\",\n  \"severity\": \"Medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"notification_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Incident Assignment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{notifications_url}}/Joe-Dib/notifications",
+        "description": "Create Incident Assignment. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{employee_id}}\",\n  \"title\": \"Incident Assignment demonstration\",\n  \"message\": \"Synthetic local API execution.\",\n  \"notification_type\": \"Incident Assignment\",\n  \"severity\": \"Medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"notification_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve user notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/user/{{employee_id}}",
+        "description": "Retrieve user notifications. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve notification",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/{{notification_id}}",
+        "description": "Retrieve notification. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Missing notification",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/2147483647",
+        "description": "Missing notification. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Mark notification read",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/{{notification_id}}/read",
+        "description": "Mark notification read. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Repeat mark-read preserves timestamp",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/{{notification_id}}/read",
+        "description": "Repeat mark-read preserves timestamp. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search read notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/search?status=Read",
+        "description": "Search read notifications. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search type and severity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/search?notification_type=Security%20Alert&severity=Medium",
+        "description": "Search type and severity. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search user",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/search?user_id={{employee_id}}",
+        "description": "Search user. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject another user\u2019s notification access",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/{{notification_id}}",
+        "description": "Reject another user\u2019s notification access. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject auditor mark-read",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/{{notification_id}}/read",
+        "description": "Reject auditor mark-read. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/search",
+        "description": "Reject employee search. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee notification deletion",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/{{notification_id}}",
+        "description": "Reject employee notification deletion. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Delete notification",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{notifications_url}}/Joe-Dib/notifications/{{notification_id}}",
+        "description": "Delete notification. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create playbook",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks",
+        "description": "Create playbook. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Joe synthetic response\",\n  \"description\": \"Manual response tracking demonstration\",\n  \"incident_category\": \"Malware\",\n  \"severity\": \"High\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"playbook_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create second playbook",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks",
+        "description": "Create second playbook. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Joe secondary procedure\",\n  \"description\": \"Manual response tracking demonstration\",\n  \"incident_category\": \"Malware\",\n  \"severity\": \"High\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"second_playbook_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 List playbooks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks?limit=2",
+        "description": "List playbooks. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Missing playbook",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks/2147483647",
+        "description": "Missing playbook. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Add response step 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks/{{playbook_id}}/actions",
+        "description": "Add response step 1. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Synthetic response step 1\",\n  \"step_number\": 1,\n  \"assigned_user_id\": \"{{analyst_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"action_1_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Add response step 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks/{{playbook_id}}/actions",
+        "description": "Add response step 2. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Synthetic response step 2\",\n  \"step_number\": 2,\n  \"assigned_user_id\": \"{{analyst_id}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.environment.set(\"action_2_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject duplicate action step",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks/{{playbook_id}}/actions",
+        "description": "Reject duplicate action step. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Duplicate\",\n  \"step_number\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject out-of-order execution",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/actions/{{action_2_id}}/status",
+        "description": "Reject out-of-order execution. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject skipped action lifecycle",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/actions/{{action_1_id}}/status",
+        "description": "Reject skipped action lifecycle. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 1 In Progress",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/actions/{{action_1_id}}/status",
+        "description": "Step 1 In Progress. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 1 Completed",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/actions/{{action_1_id}}/status",
+        "description": "Step 1 Completed. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 2 In Progress",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/actions/{{action_2_id}}/status",
+        "description": "Step 2 In Progress. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 2 Completed",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{playbooks_url}}/Joe-Dib/actions/{{action_2_id}}/status",
+        "description": "Step 2 Completed. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve playbook with history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks/{{playbook_id}}",
+        "description": "Retrieve playbook with history. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee playbook access",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks",
+        "description": "Reject employee playbook access. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{employee_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject analyst playbook deletion",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks/{{second_playbook_id}}",
+        "description": "Reject analyst playbook deletion. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{analyst_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Delete second playbook",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{playbooks_url}}/Joe-Dib/playbooks/{{second_playbook_id}}",
+        "description": "Delete second playbook. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Generate integrated vulnerability report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{reports_url}}/Tamer-Lammam/reports/vulnerabilities",
+        "description": "Generate integrated vulnerability report. Synthetic local verification; see Joe\u2019s API reference for validation and errors.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{auditor_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

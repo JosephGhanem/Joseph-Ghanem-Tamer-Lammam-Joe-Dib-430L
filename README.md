@@ -2,7 +2,9 @@
 
 A personal group project by Joseph Ghanem, Tamer Lammam, and Joe Dib. The supplied Sprint 1 document is the functional reference. The existing repository name is retained.
 
-Joseph's Users and Identity, Assets, and Incidents services are implemented as three independent FastAPI processes. Tamer's Threat Intelligence, Audit Logging, and Reports implementation is an AI-assisted draft for student review, with all 18 route handlers, PostgreSQL persistence, automatic audit delivery, and live API verification. The vulnerability report awaits Joe's actual source and returns 503 until configured. Joe's three service directories remain placeholders. This local development backend uses PostgreSQL, SQLAlchemy, Pydantic, JWTs, role checks, migrations, tests, and an integration outbox.
+All nine independent FastAPI services are implemented. Joe's Vulnerabilities, Notifications, and Playbooks extend Joseph's identity/assets/incidents and Tamer's threats/audit/reports. Joe's work is an AI-assisted draft for student review, adaptation, and demonstration, with all 18 required endpoints, PostgreSQL persistence, event delivery, and a working vulnerability-report source. See [Joe's implementation notes](docs/joe-implementation.md), [API reference](docs/joe-api-reference.md), [61-request Postman collection](postman/Joe-Dib.postman_collection.json), [56 Swagger cases](docs/evidence/joe-services/README.md), and [database/integration evidence](docs/evidence/joe-runtime/README.md).
+
+Run `.venv/bin/python -m scripts.run_joe_services` for all nine APIs and the outbox worker, or add `--joe-only` when the other six already run. Apply migrations first. The complete PostgreSQL suite passed 113 tests and 10 subtests; Joe's Newman run passed all 61 status assertions. See [Joe's report contribution draft](docs/joe-report-contribution.md) for material to review and incorporate into the common team report.
 
 ## Run on macOS
 
@@ -38,8 +40,11 @@ This workspace already has its virtual environment, migrated project database, a
 | Threat Intelligence | 8004 | http://127.0.0.1:8004/Tamer-Lammam/docs |
 | Security Audit Logging | 8005 | http://127.0.0.1:8005/Tamer-Lammam/docs |
 | Security Reports | 8006 | http://127.0.0.1:8006/Tamer-Lammam/docs |
+| Vulnerabilities | 8007 | http://127.0.0.1:8007/Joe-Dib/docs |
+| Notifications | 8008 | http://127.0.0.1:8008/Joe-Dib/docs |
+| Playbooks | 8009 | http://127.0.0.1:8009/Joe-Dib/docs |
 
-Joseph's routes use `/Joseph-Ghanem`; Tamer's use `/Tamer-Lammam`. Sign in with `POST /Joseph-Ghanem/users/login` using JSON `identifier` (username or email) and `password`; send the returned token as `Authorization: Bearer <token>`. Passwords need at least 12 characters, uppercase, lowercase, a digit, and a symbol.
+Joseph's routes use `/Joseph-Ghanem`; Tamer's use `/Tamer-Lammam`; Joe's use `/Joe-Dib`. Sign in with `POST /Joseph-Ghanem/users/login` using JSON `identifier` (username or email) and `password`; send the returned token as `Authorization: Bearer <token>`. Passwords need at least 12 characters, uppercase, lowercase, a digit, and a symbol.
 
 Generated demo credentials and a ready-to-import Postman environment are in `_local/demo-credentials.json` and `_local/postman.environment.json`. These files are ignored by Git. `.env` holds the generated database and service credentials, also ignored. Do not share these files or the full Newman report publicly.
 
@@ -71,11 +76,11 @@ _local/newman/node_modules/.bin/newman run postman/Joseph-Ghanem.postman_collect
 - [33 genuine application screenshots](docs/evidence/screenshots/README.md), captured from the running Swagger UI.
 - [Team workflow](docs/team-workflow.md) and [contribution attribution](docs/contributions.md).
 
-Services interact through HTTP APIs. Their tables share one PostgreSQL database to preserve physical foreign keys. Each service owns its writes. Users, assets, incidents, notes, history, threats, and audit logs are persisted. Audit and notification payloads are stored transactionally. Tamer's launcher delivers audit events to his Logs service when `AUDIT_URL` is configured; Joe's notification service remains pending.
+Services interact through HTTP APIs. Their tables share one PostgreSQL database to preserve physical foreign keys. Each service owns its writes. Users, assets, incidents, notes, history, threats, and audit logs are persisted. Audit and notification payloads are stored transactionally. Tamer's launcher delivers audit events to his Logs service when `AUDIT_URL` is configured; Joe's Notifications service now accepts authenticated, idempotent deliveries when `NOTIFICATION_URL` is configured.
 
 ## Scope and operational limits
 
-The development server binds to localhost. Public deployment still needs deployment-specific HTTPS, secret provisioning, rate limiting, monitoring, backups, and infrastructure configuration. Shared service credentials assume a trusted local deployment. There are no refresh tokens or logout endpoint; account suspension/deletion and role changes take effect on the next identity check. Access tokens expire after 30 minutes by default. Audit delivery is verified locally; Joe's notification and vulnerability integrations remain pending.
+The development server binds to localhost. Public deployment still needs deployment-specific HTTPS, secret provisioning, rate limiting, monitoring, backups, and infrastructure configuration. Shared service credentials assume a trusted local deployment. There are no refresh tokens or logout endpoint; account suspension/deletion and role changes take effect on the next identity check. Access tokens expire after 30 minutes by default. Audit delivery is verified locally; Joe's notification and vulnerability-report integrations are verified locally. Notification delivery stores in-app records; playbooks track manual response actions.
 
 GitHub CI runs the PostgreSQL suite for Joseph's branch and PRs to `main`. Private branch protection was unavailable on the account's current GitHub plan; follow the documented manual review workflow. Do not force-push teammate branches.
 

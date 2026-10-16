@@ -6,7 +6,7 @@ This is a personal group project. The provided Sprint 1 document supplies the fu
 | --- | --- | --- | --- |
 | Joseph Ghanem | JosephGhanem | joseph-services | Users and Identity, Assets, Incidents; implementation generated with Codex assistance and verified locally |
 | Tamer Lammam | Tamlam10 | tamer-services | Threat Intelligence, Audit Logging, Security Reports: AI-assisted draft, all 18 handlers; 17 successful live endpoints, vulnerability source pending Joe; student review/adaptation and demonstration pending |
-| Joe Dib | Djoe2490 | joe-services | Three of the other six services; exact allocation to be agreed with the team |
+| Joe Dib | djoe2490 | joe-services | Vulnerabilities, Notifications, Playbooks: AI-assisted draft with 18 endpoints, tests, migration, Postman collection, report contribution, and real local evidence; student review/adaptation pending |
 
 Codex authored the scaffold, Joseph's three service implementations, tests, migrations, scripts, and technical documentation at Joseph's request. Commits use the configured Joseph account; they do not claim unaided authorship. No teammate implementation or contribution history has been fabricated. Teammates must push their own work on their branches.
 
@@ -17,3 +17,9 @@ Tamer explicitly selected guided implementation on October 16, 2026. Codex draft
 At Tamer's request, Codex also captured four real Swagger executions of the learning example in his running local environment. The capture script, screenshots, captions, and response manifest are under `scripts/capture_tamer_practice.py` and `docs/evidence/tamer-learning/`. These show only the teaching example, not completed assignment APIs or Postman desktop execution.
 
 Tamer subsequently requested implementation of his assigned part and selected bare-domain plus MD5/SHA-1/SHA-256 indicator validation and the service-specific search permission matrices. Codex authored the three service implementations, three migrations, tests, API/Postman exports, automatic delivery launcher, report-review sections, and execution tooling. Verification includes 97 tests, 60 live Newman requests, 25 real Swagger cases, database/report reconciliation, and actual mandatory event delivery. The vulnerability source remains unavailable and is reported as 503. These are AI-assisted changes for Tamer to review, adapt, and demonstrate under the assignment rules; no independent student authorship or submission readiness is claimed.
+
+## Joe Dib — October 16, 2026
+
+At the user’s request, Codex authored Joe’s services 7–9, additive migration, role/scope rules, lifecycle validation, action history, idempotent notification ingestion, shared event integration, tests, OpenAPI exports, Postman collection, capture tooling, and report contribution draft. Joe’s branch fast-forwards the existing local teammate implementation without rewriting history. This is AI-assisted work for Joe to review, adapt, and demonstrate under the supplied assignment rules. No independent student authorship, Postman desktop execution, or final submission readiness is claimed.
+
+Verification: 113 PostgreSQL tests and 10 subtests passed; 61 Newman requests and 61 status assertions passed; 56 actual Swagger execution cases and eight labeled database-query screenshots were captured. Real incident assignment, threat, vulnerability, security, and system notifications were delivered. Tamer’s vulnerability report source is now configured and reconciled with actual PostgreSQL counts; earlier unavailable-source captures remain historical. See [Joe’s implementation notes](joe-implementation.md) and [report contribution draft](joe-report-contribution.md).

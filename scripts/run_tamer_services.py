@@ -1,4 +1,4 @@
-"""Start Tamer's services, optional Joseph dependencies, and audit delivery."""
+"""Start Tamer's services and their full team dependencies, plus event delivery."""
 import argparse
 import subprocess
 import sys
@@ -10,11 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--tamer-only', action='store_true', help='Use separately running Joseph services')
+    parser.add_argument('--tamer-only', action='store_true', help='Use separately running Joseph and Joe services')
+    parser.add_argument('--without-joe', action='store_true', help='Use separately running Joe services')
     options = parser.parse_args()
     services = [('threat_intelligence',8004),('audit_logging',8005),('security_reports',8006)]
     if not options.tamer_only:
         services = [('users_identity',8001),('assets',8002),('incidents',8003)] + services
+        if not options.without_joe:
+            services += [('vulnerabilities',8007),('notifications',8008),('playbooks',8009)]
     processes = []
     try:
         for service,port in services:

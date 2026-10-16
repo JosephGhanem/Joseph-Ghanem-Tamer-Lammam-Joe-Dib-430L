@@ -25,7 +25,9 @@ def main():
         'TAMER_POSTGRES_PORT': str(port),
         'TAMER_POSTGRES_PASSWORD': password,
         'AUDIT_URL': 'http://127.0.0.1:8005/Tamer-Lammam/logs',
-        'NOTIFICATION_URL': '',
+        'NOTIFICATION_URL': 'http://127.0.0.1:8008/Joe-Dib/notifications',
+        'VULNERABILITIES_URL': 'http://127.0.0.1:8007',
+        'VULNERABILITIES_PATH': '/Joe-Dib/vulnerabilities',
     }
     descriptor = os.open(env_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(descriptor, 'w') as handle:

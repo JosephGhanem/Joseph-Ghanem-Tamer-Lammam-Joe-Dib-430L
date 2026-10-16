@@ -19,7 +19,7 @@ def main():
                 values.append(value)
         values.extend([{'key':'service_key','value':settings().service_secret,'type':'secret','enabled':True},
                        {'key':'run_id','value':'','enabled':True}])
-        for source,port in [('users',8001),('assets',8002),('incidents',8003),('threats',8004),('logs',8005),('reports',8006)]:
+        for source,port in [('users',8001),('assets',8002),('incidents',8003),('threats',8004),('logs',8005),('reports',8006),('vulnerabilities',8007)]:
             host='host.docker.internal' if docker else '127.0.0.1'
             values.append({'key':source+'_url','value':f'http://{host}:{port}','enabled':True})
         suffix='.docker' if docker else ''

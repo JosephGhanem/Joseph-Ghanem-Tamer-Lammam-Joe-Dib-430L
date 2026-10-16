@@ -41,6 +41,14 @@ def main():
     request('Create synthetic reporting incident','incidents','POST','/Joseph-Ghanem/incidents',201,
             body={'title':'Tamer verification incident {{run_id}}','description':'Synthetic local report verification.',
                   'category':'Verification','severity':'High','reporter_id':'{{admin_id}}','asset_id':'{{report_asset_id}}'})
+    finding={'title':'Tamer report finding {{run_id}}','description':'Synthetic finding for actual report-source verification.',
+             'cve_identifier':'CVE-2026-10001','cvss_score':9.5,'severity':'Critical',
+             'asset_id':'{{report_asset_id}}','discovery_source':'Tamer verification lab'}
+    request('Create critical vulnerability through Joe API','vulnerabilities','POST','/Joe-Dib/vulnerabilities',201,body=finding,save='critical_vulnerability_id')
+    request('Create medium vulnerability through Joe API','vulnerabilities','POST','/Joe-Dib/vulnerabilities',201,
+            body={**finding,'title':'Second synthetic finding {{run_id}}','severity':'Medium','cvss_score':5.0},save='medium_vulnerability_id')
+    request('Advance second vulnerability for status grouping','vulnerabilities','PUT','/Joe-Dib/vulnerabilities/{{medium_vulnerability_id}}',200,
+            body={'status':'Under Investigation'})
     base={'threat_type':'Domain','threat_value':'{{run_id}}.example','description':'Synthetic lab indicator; no real malicious domain is asserted.','severity':'Critical','source':'Tamer local verification'}
     request('Create domain threat','threats','POST',P+'/threats',201,body=base,save='threat_id')
     request('Reject duplicate indicator','threats','POST',P+'/threats',409,body=base)
@@ -95,8 +103,8 @@ def main():
     request('Conflicting retry key rejected','logs','POST',P+'/logs',409,role=None,body={**event,'action':'changed_action'},headers=service_headers)
     for name in ['summary','incidents','assets','threats','activity']:
         request('Generate '+name+' report','reports','GET',P+'/reports/'+name,200,role='auditor')
-    request('Vulnerability source pending Joe integration','reports','GET',P+'/reports/vulnerabilities',503,
-            checks=['pm.test("Unavailable source is explicit", function () { pm.expect(pm.response.json().status).to.eql("error"); });'])
+    request('Generate vulnerabilities report from Joe API','reports','GET',P+'/reports/vulnerabilities',200,role='auditor',
+            checks=['pm.test("Actual findings are counted", function () { const r=pm.response.json(); pm.expect(r.total_vulnerabilities).to.be.at.least(2); pm.expect(r.critical_vulnerabilities).to.be.at.least(1); pm.expect(r.by_severity.Medium).to.be.at.least(1); pm.expect(r.by_status["Under Investigation"]).to.be.at.least(1); });'])
     request('Reject analyst report access','reports','GET',P+'/reports/summary',403,role='analyst')
     request('Reject employee report access','reports','GET',P+'/reports/activity',403,role='employee')
     pre=[
@@ -106,8 +114,8 @@ def main():
         'if (!pm.environment.get("ip_indicator")) pm.environment.set("ip_indicator", "2001:db8:"+pm.environment.get("hash_indicator").substring(0,24).match(/.{1,4}/g).join(":"));',
     ]
     collection={'info':{'name':'Tamer Lammam — Threats Audit Reports','schema':'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
-                       'description':'AI-assisted implementation for student review. Run folders/requests in order against six local services. Requires private demo environment, including service_key. Set a fresh run_id for each run. The vulnerability success case is pending Joe’s real service; the collection explicitly tests 503 instead.'},
-                'variable':[{'key':key+'_url','value':f'http://127.0.0.1:{port}'} for key,port in [('users',8001),('assets',8002),('incidents',8003),('threats',8004),('logs',8005),('reports',8006)]],
+                       'description':'AI-assisted implementation for student review. Start the full team services, then run requests in order. Requires private demo environment, including service_key. Set a fresh run_id for each run. Creates actual synthetic vulnerabilities through Joe’s API and verifies the successful report.'},
+                'variable':[{'key':key+'_url','value':f'http://127.0.0.1:{port}'} for key,port in [('users',8001),('assets',8002),('incidents',8003),('threats',8004),('logs',8005),('reports',8006),('vulnerabilities',8007)]],
                 'event':[{'listen':'prerequest','script':{'type':'text/javascript','exec':pre}}], 'item':items}
     (ROOT/'postman/Tamer-Lammam.postman_collection.json').write_text(json.dumps(collection,indent=2)+'\n')
     docs=['# API reference (Tamer Lammam)', '', 'Generated from the actual applications. Every protected operation authenticates through Joseph’s identity service. See [implementation and review notes](tamer-implementation.md) for role matrices, fields, decisions, evidence, and remaining integration work.', '']

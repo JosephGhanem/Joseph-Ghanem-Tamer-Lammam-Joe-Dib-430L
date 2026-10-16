@@ -10,6 +10,7 @@ from sqlalchemy.exc import IntegrityError
 
 from services.audit_logging.models import AuditLog
 from services.threat_intelligence.models import Threat
+from services.vulnerabilities.models import Vulnerability
 from shared.config import settings
 from shared.db import SessionLocal
 from shared.models import Asset, Incident, OutboxEvent, User, now
@@ -54,17 +55,22 @@ def main():
         reports={}
         for name in ['summary','incidents','assets','threats','activity','vulnerabilities']:
             response=client.get('http://127.0.0.1:8006'+P+'/reports/'+name,headers=headers)
-            expected=503 if name=='vulnerabilities' else 200
+            expected=200
             if response.status_code!=expected:
                 raise RuntimeError(f'{name}: expected {expected}, got {response.status_code}')
             reports[name]={'status':response.status_code,'body':response.json()}
     with SessionLocal() as db:
-        counts={name:db.scalar(select(func.count()).select_from(model)) for name,model in [('users',User),('assets',Asset),('incidents',Incident),('threats',Threat),('logs',AuditLog)]}
+        counts={name:db.scalar(select(func.count()).select_from(model)) for name,model in [('users',User),('assets',Asset),('incidents',Incident),('threats',Threat),('logs',AuditLog),('vulnerabilities',Vulnerability)]}
         assert reports['summary']['body']['users']==counts['users']
         assert reports['assets']['body']['total_assets']==counts['assets']
         assert reports['incidents']['body']['total_incidents']==counts['incidents']
         assert reports['threats']['body']['total_threats']==counts['threats']
         assert reports['activity']['body']['total_activities']==counts['logs']
+        vulnerability_report=reports['vulnerabilities']['body']
+        assert vulnerability_report['total_vulnerabilities']==counts['vulnerabilities']
+        assert vulnerability_report['by_severity']==dict(db.execute(select(Vulnerability.severity,func.count()).group_by(Vulnerability.severity)).all())
+        assert vulnerability_report['by_status']==dict(db.execute(select(Vulnerability.status,func.count()).group_by(Vulnerability.status)).all())
+        assert vulnerability_report['critical_vulnerabilities']==db.scalar(select(func.count()).select_from(Vulnerability).where(Vulnerability.severity=='Critical'))
         actions=dict(db.execute(select(AuditLog.action,func.count()).group_by(AuditLog.action)).all())
         for action in ['login_succeeded','login_failed','user_registered','user_deleted','role_updated','permission_denied','asset_created','incident_created','threat_created','threat_updated','threat_deleted']:
             assert actions.get(action,0)>0,action+' was not delivered'
@@ -86,7 +92,7 @@ def main():
              'database_counts':counts,'database_schema':schema,'database_samples':samples,'audit_actions':actions,
              'pending_audit_events':pending,'database_update_rejected':blocked,'reports':reports,
              'delayed_actor_event':historical.json(),
-             'vulnerability_integration':'Live source missing. 503 is verified; positive aggregation is contract-tested with an explicit test fixture only.'}
+             'vulnerability_integration':'Live HTTP integration with Joe-Dib/vulnerabilities verified; totals, severity groups, status groups, and critical count match PostgreSQL.'}
     output=ROOT/'docs/evidence/tamer-runtime.json'
     output.write_text(json.dumps(summary,indent=2)+'\n')
     print('Verified actual report counts against PostgreSQL, mandatory event delivery, and immutable audit records.')

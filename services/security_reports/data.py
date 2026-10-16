@@ -12,8 +12,8 @@ class ReportSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / '.env', extra='ignore')
     threats_url: str = 'http://127.0.0.1:8004'
     logs_url: str = 'http://127.0.0.1:8005'
-    vulnerabilities_url: str = ''
-    vulnerabilities_path: str = ''
+    vulnerabilities_url: str = 'http://127.0.0.1:8007'
+    vulnerabilities_path: str = '/Joe-Dib/vulnerabilities'
 
 
 @lru_cache

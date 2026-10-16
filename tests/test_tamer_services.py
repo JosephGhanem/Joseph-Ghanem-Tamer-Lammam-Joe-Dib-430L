@@ -14,6 +14,7 @@ from services.security_reports import data as report_data
 from services.security_reports.main import app as reports_app
 from services.threat_intelligence.main import app as threats_app
 from services.threat_intelligence.models import Threat
+from services.vulnerabilities.main import app as vulnerabilities_app
 from shared.config import settings
 from shared.db import SessionLocal
 from shared.models import OutboxEvent, User
@@ -24,8 +25,8 @@ THREAT = {'threat_type': 'Domain', 'threat_value': 'EXAMPLE.COM.', 'description'
 
 @pytest.fixture
 def tamer(system):
-    with TestClient(threats_app) as threats, TestClient(logs_app) as logs, TestClient(reports_app) as reports:
-        yield {**system, 'threats': threats, 'logs': logs, 'reports': reports}
+    with TestClient(threats_app) as threats, TestClient(logs_app) as logs, TestClient(reports_app) as reports, TestClient(vulnerabilities_app) as vulnerabilities:
+        yield {**system, 'threats': threats, 'logs': logs, 'reports': reports, 'vulnerabilities': vulnerabilities}
 
 
 def event(s, action='login_failed'):
@@ -231,7 +232,7 @@ def test_log_filters_empty_unknown_actor_and_creation_rules(tamer):
 @pytest.fixture
 def report_transport(tamer,monkeypatch):
     s=tamer; cfg=settings(); report_cfg=report_data.report_settings()
-    mapping={cfg.users_url:s['users'],cfg.assets_url:s['assets'],cfg.incidents_url:s['incidents'],report_cfg.threats_url:s['threats'],report_cfg.logs_url:s['logs']}
+    mapping={cfg.users_url:s['users'],cfg.assets_url:s['assets'],cfg.incidents_url:s['incidents'],report_cfg.threats_url:s['threats'],report_cfg.logs_url:s['logs'],report_cfg.vulnerabilities_url:s['vulnerabilities']}
     original=httpx.Client
     def handler(request):
         base=str(request.url).split(request.url.path)[0]
@@ -264,6 +265,26 @@ def test_reports_aggregate_actual_service_responses(report_transport):
     assert summary.json()['users']==6 and summary.json()['critical_threats']==1 and summary.json()['open_incidents']==1
     activity=s['reports'].get(P+'/reports/activity',headers=auditor).json()
     assert activity['total_activities']==2 and activity['login_attempts']==2 and activity['failed_login_attempts']==1
+
+
+@pytest.mark.parametrize('role',['admin','auditor'])
+def test_vulnerability_report_uses_joe_service_records(report_transport,role):
+    s=report_transport; admin=s['headers']['admin']
+    asset=s['assets'].post('/Joseph-Ghanem/assets',headers=admin,json={'name':'Report source','asset_type':'Server',
+        'ip_address':'192.0.2.70','department':'Lab','owner_id':s['ids']['employee'],'criticality':'High'}).json()
+    body={'title':'Synthetic finding','description':'Integration test','cve_identifier':'CVE-2026-10001',
+          'cvss_score':9.5,'severity':'Critical','asset_id':asset['id'],'discovery_source':'Test lab'}
+    first=s['vulnerabilities'].post('/Joe-Dib/vulnerabilities',headers=admin,json=body)
+    second=s['vulnerabilities'].post('/Joe-Dib/vulnerabilities',headers=admin,json={**body,'severity':'Medium','cvss_score':5.0})
+    assert first.status_code==201 and second.status_code==201
+    changed=s['vulnerabilities'].put('/Joe-Dib/vulnerabilities/'+str(second.json()['id']),headers=admin,json={'status':'Under Investigation'})
+    assert changed.status_code==200
+    response=s['reports'].get(P+'/reports/vulnerabilities',headers=s['headers'][role])
+    assert response.status_code==200,response.text
+    result=response.json()
+    assert result['total_vulnerabilities']==2 and result['critical_vulnerabilities']==1
+    assert result['by_severity']=={'Critical':1,'Medium':1}
+    assert result['by_status']=={'Open':1,'Under Investigation':1}
 
 
 @pytest.mark.parametrize('name',['summary','incidents','assets','threats','vulnerabilities','activity'])

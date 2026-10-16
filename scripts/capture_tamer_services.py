@@ -18,6 +18,8 @@ BASES={'threats':'http://127.0.0.1:8004','logs':'http://127.0.0.1:8005','reports
 def main():
     credentials=json.loads((ROOT/'_local/demo-credentials.json').read_text())
     captures=[]; DIRECTORY.mkdir(parents=True,exist_ok=True)
+    previous_manifest=DIRECTORY/'manifest.json'
+    previous=json.loads(previous_manifest.read_text()).get('captures',[]) if previous_manifest.exists() else []
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(executable_path=os.environ.get('CHROME_PATH','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),headless=True)
         try:
@@ -65,7 +67,14 @@ def main():
                 operation.locator('.request-url').evaluate('(el) => el.scrollIntoView({block:"start"})')
                 start=operation.locator('.request-url').bounding_box(); end=table.bounding_box()
                 scroll=page.evaluate('window.scrollY')
-                top=max(0,scroll+start['y']-28)
+                # Start at the URL element itself: GET curl commands can end
+                # with a bearer header immediately above it. Never pad upward.
+                top=max(0,scroll+start['y'])
+                curl=operation.locator('.curl-command')
+                if curl.count():
+                    curl_box=curl.bounding_box()
+                    if curl_box and top < scroll+curl_box['y']+curl_box['height']-1:
+                        raise RuntimeError('Refusing a screenshot crop that intersects the curl command')
                 response_file=slug+'-response.png'
                 page.screenshot(path=str(DIRECTORY/response_file),full_page=True,clip={
                     'x':min(start['x'],end['x']),'y':top,'width':max(start['width'],end['width']),
@@ -99,13 +108,21 @@ def main():
             capture('Delete audit record','logs','DELETE','/logs/{log_id}',204,params={'log_id':log['id']})
             for name in ['summary','incidents','assets','threats','activity']:
                 capture('Generate '+name+' report','reports','GET','/reports/'+name,200,role='auditor')
-            capture('Vulnerability source unavailable','reports','GET','/reports/vulnerabilities',503,role='auditor')
+            capture('Generate vulnerabilities report','reports','GET','/reports/vulnerabilities',200,role='auditor')
             capture('Reject analyst report access','reports','GET','/reports/summary',403,role='analyst')
         finally:
             browser.close()
     (DIRECTORY/'manifest.json').write_text(json.dumps({'source':'Unmodified pixel crops from real Swagger UI executions. Bearer credentials and curl commands are outside all response crops. Request-body images are separate.','captures':captures},indent=2)+'\n')
+    current_files={r[field] for r in captures for field in ['request_file','response_file'] if r.get(field)}
+    for record in previous:
+        for field in ['request_file','response_file']:
+            filename=record.get(field)
+            if filename and Path(filename).name==filename and filename not in current_files:
+                path=DIRECTORY/filename
+                if path.exists():
+                    path.unlink()
     gallery=['# Actual service execution screenshots (Tamer Lammam)','',
-             'Real local Swagger executions, captured in isolated Chrome. These are application screenshots, not Postman desktop screenshots. Bearer tokens stay outside the response crops; request bodies have separate unmodified captures. The vulnerability report capture deliberately shows its actual 503 error because Joe’s source is not available. The successful vulnerability response is not claimed.','',
+             'Real local Swagger executions, captured in isolated Chrome. These are application screenshots, not Postman desktop screenshots. Bearer tokens stay outside the response crops; request bodies have separate unmodified captures. All 18 required endpoint handlers have successful execution evidence, including the vulnerability report sourced from Joe’s running API.','',
              'Reproduce with `.venv/bin/python -m scripts.capture_tamer_services` after starting services and installing the optional Playwright tooling described in the learning gallery.','']
     for entry in captures:
         gallery.extend(['## '+entry['caption'],'',f'`{entry["method"]} {entry["route"]}` — {entry["role"]}; HTTP {entry["status"]}.',''])

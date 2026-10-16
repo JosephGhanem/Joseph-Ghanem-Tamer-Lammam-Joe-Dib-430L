@@ -13,3 +13,5 @@ Codex authored the scaffold, Joseph's three service implementations, tests, migr
 Write-access invitations were sent to both teammates. Their current acceptance state should be verified on GitHub. No completed teammate service or external integration delivery is claimed.
 
 Tamer explicitly selected guided implementation on October 16, 2026. Codex drafted his service requirements guide, isolated Docker development setup, IP-validation teaching example and checks, learning Postman collection, and handoff notes. These are AI-assisted learning materials, not a claim that Tamer independently implemented three completed services. Joseph's existing commits and evidence retain their original authorship and are not Tamer's execution evidence.
+
+At Tamer's request, Codex also captured four real Swagger executions of the learning example in his running local environment. The capture script, screenshots, captions, and response manifest are under `scripts/capture_tamer_practice.py` and `docs/evidence/tamer-learning/`. These show only the teaching example, not completed assignment APIs or Postman desktop execution.

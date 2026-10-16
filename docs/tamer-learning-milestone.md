@@ -41,6 +41,8 @@ Run the example checks without touching any database:
 
 The shared `tests/` directory has Joseph's separate disposable-database safety checks. Do not bypass them to run direct pytest against the development database.
 
+Four real Swagger execution screenshots of this exercise are in [Tamer's learning gallery](evidence/tamer-learning/README.md). They show successful and rejected requests; they do not establish completion of the required service APIs. The gallery includes reproduction instructions.
+
 ## Understand this example before extending it
 
 Read `services/threat_intelligence/practice.py` and explain:

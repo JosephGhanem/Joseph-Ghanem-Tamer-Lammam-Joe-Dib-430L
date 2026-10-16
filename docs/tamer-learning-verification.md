@@ -14,6 +14,7 @@ Verified on October 16, 2026, in Tamer's local workspace. These results cover se
 | IP practice checks | `python -m unittest services.threat_intelligence.test_practice -v`: 2 tests passed, covering valid/canonicalized addresses and eight invalid-input cases |
 | Shared regression suite | Joseph's `scripts.run_tests`, pointed at the isolated Docker server through private PG environment variables: 36 passed, 10 subtests passed; disposable test database removed by the runner |
 | Real HTTP / Postman collection | Postman's Newman Docker runner: 4 requests and 8 assertions passed, 0 failures |
+| Real browser execution / screenshots | Four Swagger UI requests executed in isolated Chrome: two HTTP 200 and two HTTP 422; real screenshots and response manifest in [the learning gallery](evidence/tamer-learning/README.md) |
 
 Newman executed the exported `postman/Tamer-Lammam-learning.postman_collection.json` against the live practice server. The Docker runner used `base_url=http://host.docker.internal:8004` to reach the host; Postman desktop uses the collection's default `http://127.0.0.1:8004`.
 
@@ -40,9 +41,9 @@ The runner image resolved to digest `sha256:d9b5e780ead0026bbb37f3759cd7b10fc8a8
 - No required threat CRUD/search, audit storage, or reporting APIs have been implemented in this milestone.
 - Authentication, roles, automatic audit ingestion, immutable log storage, and report aggregation remain future guided milestones.
 - The database contains Joseph's base schema; Tamer's Threats and Logs migrations are not created yet. No required service sample records are claimed.
-- No Postman desktop screenshots or final submission evidence have been captured. Existing Joseph screenshots retain their original provenance.
+- Four real Swagger application screenshots of the learning example are captured in [Tamer's gallery](evidence/tamer-learning/README.md). They are not Postman desktop screenshots or evidence of completed assignment services. Existing Joseph screenshots retain their original provenance.
 - The regression suite emitted one upstream Starlette TestClient deprecation warning about `httpx`; tests passed. Joseph's dependency lock was preserved.
-- Browser interaction was not automated. The OpenAPI endpoint was fetched over HTTP, and Newman exercised the real requests. Open the local Swagger page and capture your own request/response screenshots as you work through the exercise.
+- Browser interaction was automated with Playwright and installed Chrome, using a fresh isolated profile. The capture script submits actual JSON in Swagger, verifies the live response status and body, and saves unmodified screenshot pixels. Captions identify Tamer and the API purpose; no private accounts, passwords, or tokens are used. Reproduce with `python -m scripts.capture_tamer_practice` after installing its optional tooling.
 - Local `.env`, generated secrets, virtual environment, and Docker database contents are excluded from Git.
 
 AI assistance: Codex prepared and executed this learning milestone. Tamer selected the service allocation and guided mode. These checks do not claim that Tamer independently authored or demonstrated the required services.

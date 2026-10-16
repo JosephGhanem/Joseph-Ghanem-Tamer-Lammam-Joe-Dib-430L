@@ -1,0 +1,77 @@
+{
+  "source": "Actual Swagger UI executions in an isolated local Chrome session; unmodified screenshot pixels",
+  "screenshots": [
+    {
+      "file": "Tamer-Lammam-valid-ipv4.png",
+      "caption": "Tamer Lammam \u2014 Validate a valid IPv4 indicator",
+      "method": "POST",
+      "route": "/Tamer-Lammam/practice/ip-indicators/validate",
+      "request": {
+        "value": "192.0.2.10"
+      },
+      "status": 200,
+      "response": {
+        "value": "192.0.2.10"
+      },
+      "captured_at": "2026-10-16T08:34:04.168614+00:00",
+      "scope": "IP-validation learning example; required service APIs pending"
+    },
+    {
+      "file": "Tamer-Lammam-canonical-ipv6.png",
+      "caption": "Tamer Lammam \u2014 Normalize a valid IPv6 indicator",
+      "method": "POST",
+      "route": "/Tamer-Lammam/practice/ip-indicators/validate",
+      "request": {
+        "value": "2001:0db8:0000:0000:0000:0000:0000:0001"
+      },
+      "status": 200,
+      "response": {
+        "value": "2001:db8::1"
+      },
+      "captured_at": "2026-10-16T08:34:05.178104+00:00",
+      "scope": "IP-validation learning example; required service APIs pending"
+    },
+    {
+      "file": "Tamer-Lammam-invalid-ipv4.png",
+      "caption": "Tamer Lammam \u2014 Reject an invalid IPv4 indicator",
+      "method": "POST",
+      "route": "/Tamer-Lammam/practice/ip-indicators/validate",
+      "request": {
+        "value": "999.1.1.1"
+      },
+      "status": 422,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.value",
+            "message": "Value error, '999.1.1.1' does not appear to be an IPv4 or IPv6 address"
+          }
+        ]
+      },
+      "captured_at": "2026-10-16T08:34:06.138300+00:00",
+      "scope": "IP-validation learning example; required service APIs pending"
+    },
+    {
+      "file": "Tamer-Lammam-missing-value.png",
+      "caption": "Tamer Lammam \u2014 Reject a missing required value",
+      "method": "POST",
+      "route": "/Tamer-Lammam/practice/ip-indicators/validate",
+      "request": {},
+      "status": 422,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.value",
+            "message": "Field required"
+          }
+        ]
+      },
+      "captured_at": "2026-10-16T08:34:07.107200+00:00",
+      "scope": "IP-validation learning example; required service APIs pending"
+    }
+  ]
+}

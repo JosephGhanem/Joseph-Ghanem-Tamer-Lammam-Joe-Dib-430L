@@ -11,3 +11,4 @@ alembic
 email-validator
 httpx
 pytest
+idna

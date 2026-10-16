@@ -2,6 +2,8 @@ from alembic import context
 from sqlalchemy import create_engine
 from shared.config import settings
 from shared.models import Base
+from services.threat_intelligence import models as threat_models
+from services.audit_logging import models as audit_models
 
 
 def run_migrations_offline():

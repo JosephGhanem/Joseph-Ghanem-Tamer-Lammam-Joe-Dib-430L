@@ -24,7 +24,7 @@ def main():
         'TAMER_POSTGRES_DB': database,
         'TAMER_POSTGRES_PORT': str(port),
         'TAMER_POSTGRES_PASSWORD': password,
-        'AUDIT_URL': '',
+        'AUDIT_URL': 'http://127.0.0.1:8005/Tamer-Lammam/logs',
         'NOTIFICATION_URL': '',
     }
     descriptor = os.open(env_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)

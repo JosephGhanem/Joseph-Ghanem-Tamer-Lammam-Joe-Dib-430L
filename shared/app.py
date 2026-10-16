@@ -6,12 +6,12 @@ from shared.db import SessionLocal
 from shared.errors import install_errors
 
 
-def application(service, title):
-    app = FastAPI(title=title, version='1.0.0', docs_url=PREFIX+'/docs', redoc_url=None, openapi_url=PREFIX+'/openapi.json')
+def application(service, title, prefix=PREFIX):
+    app = FastAPI(title=title, version='1.0.0', docs_url=prefix+'/docs', redoc_url=None, openapi_url=prefix+'/openapi.json')
     app.state.service = service
     install_errors(app)
 
-    @app.get(PREFIX+'/health', tags=['Operations'])
+    @app.get(prefix+'/health', tags=['Operations'])
     def health():
         try:
             with SessionLocal() as db:

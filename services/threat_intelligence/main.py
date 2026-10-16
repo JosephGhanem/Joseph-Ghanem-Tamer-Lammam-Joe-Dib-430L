@@ -7,7 +7,7 @@ from services.threat_intelligence.models import Threat, ThreatType
 from services.threat_intelligence.schemas import ThreatCreate, ThreatUpdate, ThreatView, canonical_value
 from shared.auth import require
 from shared.db import get_db
-from shared.events import audit
+from shared.events import audit, alert
 from shared.models import Criticality, Role
 
 app = application('threats', 'Threat Intelligence')
@@ -31,6 +31,8 @@ def create(body: ThreatCreate, actor=Depends(require(Role.ADMIN)), db=Depends(ge
         db.rollback()
         raise HTTPException(409, 'A threat with this type and normalized value already exists')
     audit(db, 'threats', 'threat_created', actor['id'], f'Threat {threat.id}')
+    alert(db, 'threats', actor['id'], 'Threat Alert', threat.severity,
+          'Threat indicator registered', f'Threat {threat.id} was added to threat intelligence.')
     db.commit()
     return threat
 

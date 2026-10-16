@@ -1,5 +1,5 @@
 # Service 9: Playbooks
 
-Owner: Pending team allocation (Tamer Lammam or Joe Dib).
+Owner: Joe Dib. AI-assisted draft for student review.
 
-Assignment-confirmed service placeholder. No implementation yet.
+Six endpoints at `/Joe-Dib/playbooks` and `/Joe-Dib/actions`, port 8009. See [implementation notes](../../docs/joe-implementation.md) and [API reference](../../docs/joe-api-reference.md).

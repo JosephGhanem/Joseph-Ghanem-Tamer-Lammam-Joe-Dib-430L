@@ -90,7 +90,7 @@ def test_threat_crud_uniqueness_filters_and_audit(tamer):
     assert client.delete(route,headers=headers).status_code==204
     assert client.get(route,headers=headers).status_code==404
     with SessionLocal() as db:
-        actions=[e.payload['action'] for e in db.scalars(select(OutboxEvent)).all()]
+        actions=[e.payload['action'] for e in db.scalars(select(OutboxEvent).where(OutboxEvent.target == 'audit')).all()]
         assert {'threat_created','threat_updated','threat_deleted','permission_denied'}.issubset(actions)
 
 

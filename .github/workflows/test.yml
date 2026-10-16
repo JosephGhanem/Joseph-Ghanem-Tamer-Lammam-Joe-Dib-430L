@@ -1,7 +1,7 @@
 name: Backend checks
 on:
   push:
-    branches: [main, joseph-services]
+    branches: [main, joseph-services, joe-services]
   pull_request:
     branches: [main]
 permissions:

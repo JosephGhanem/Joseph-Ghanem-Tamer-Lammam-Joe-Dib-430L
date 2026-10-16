@@ -4,6 +4,9 @@ from shared.config import settings
 from shared.models import Base
 from services.threat_intelligence import models as threat_models
 from services.audit_logging import models as audit_models
+from services.vulnerabilities import models as vulnerability_models
+from services.notifications import models as notification_models
+from services.playbooks import models as playbook_models
 
 
 def run_migrations_offline():

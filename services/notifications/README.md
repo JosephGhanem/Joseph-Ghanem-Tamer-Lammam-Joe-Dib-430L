@@ -1,5 +1,5 @@
 # Service 8: Notifications
 
-Owner: Pending team allocation (Tamer Lammam or Joe Dib).
+Owner: Joe Dib. AI-assisted draft for student review.
 
-Assignment-confirmed service placeholder. No implementation yet.
+Six endpoints at `/Joe-Dib/notifications`, port 8008, with authenticated idempotent service delivery. See [implementation notes](../../docs/joe-implementation.md) and [API reference](../../docs/joe-api-reference.md).

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Yh2ALXedfQuoJI7b0qMN1CMzRIaKP2MlGCa0wUs8L6FvEr9QPMXbwWz2AIdbHi5
+\restrict EBUaGyfN843Q5CxzSR1cAgpxdgW7kwwPGCSTyZ9QqY0TaKyMcscKkJOgK0Zz9HK
 
 -- Dumped from database version 17.11 (Debian 17.11-1.pgdg13+2)
 -- Dumped by pg_dump version 17.11 (Debian 17.11-1.pgdg13+2)
@@ -33,6 +33,44 @@ CREATE FUNCTION public.tamer_reject_log_update() RETURNS trigger
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
+
+--
+-- Name: action_history; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.action_history (
+    id integer NOT NULL,
+    action_id integer NOT NULL,
+    playbook_id integer NOT NULL,
+    actor_id integer,
+    previous_status character varying(15),
+    status character varying(15) NOT NULL,
+    assigned_user_id integer,
+    description text NOT NULL,
+    step_number integer NOT NULL,
+    changed_at timestamp with time zone NOT NULL
+);
+
+
+--
+-- Name: action_history_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.action_history_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: action_history_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.action_history_id_seq OWNED BY public.action_history.id;
+
 
 --
 -- Name: alembic_version; Type: TABLE; Schema: public; Owner: -
@@ -277,6 +315,132 @@ ALTER SEQUENCE public.logs_id_seq OWNED BY public.logs.id;
 
 
 --
+-- Name: notification_receipts; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.notification_receipts (
+    key character varying(200) NOT NULL,
+    payload_hash character varying(64) NOT NULL,
+    notification_id integer NOT NULL
+);
+
+
+--
+-- Name: notifications; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.notifications (
+    id integer NOT NULL,
+    user_id integer NOT NULL,
+    title character varying(200) NOT NULL,
+    message text NOT NULL,
+    notification_type character varying(30) NOT NULL,
+    severity character varying(15) NOT NULL,
+    status character varying(10) NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    read_at timestamp with time zone,
+    CONSTRAINT notification_read_date CHECK ((((status)::text = 'Read'::text) = (read_at IS NOT NULL))),
+    CONSTRAINT notification_severity CHECK (((severity)::text = ANY ((ARRAY['Low'::character varying, 'Medium'::character varying, 'High'::character varying, 'Critical'::character varying])::text[]))),
+    CONSTRAINT notification_status CHECK (((status)::text = ANY ((ARRAY['Unread'::character varying, 'Read'::character varying])::text[]))),
+    CONSTRAINT notification_type CHECK (((notification_type)::text = ANY ((ARRAY['Incident Assignment'::character varying, 'Security Alert'::character varying, 'System Notification'::character varying, 'Threat Alert'::character varying, 'Vulnerability Alert'::character varying])::text[])))
+);
+
+
+--
+-- Name: notifications_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.notifications_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: notifications_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.notifications_id_seq OWNED BY public.notifications.id;
+
+
+--
+-- Name: playbooks; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.playbooks (
+    id integer NOT NULL,
+    name character varying(200) NOT NULL,
+    description text NOT NULL,
+    incident_category character varying(100) NOT NULL,
+    severity character varying(15) NOT NULL,
+    created_by integer NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    CONSTRAINT playbook_severity CHECK (((severity)::text = ANY ((ARRAY['Low'::character varying, 'Medium'::character varying, 'High'::character varying, 'Critical'::character varying])::text[])))
+);
+
+
+--
+-- Name: playbooks_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.playbooks_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: playbooks_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.playbooks_id_seq OWNED BY public.playbooks.id;
+
+
+--
+-- Name: response_actions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.response_actions (
+    id integer NOT NULL,
+    playbook_id integer NOT NULL,
+    description text NOT NULL,
+    step_number integer NOT NULL,
+    status character varying(15) NOT NULL,
+    assigned_user_id integer,
+    completed_at timestamp with time zone,
+    CONSTRAINT action_completion CHECK ((((status)::text = 'Completed'::text) = (completed_at IS NOT NULL))),
+    CONSTRAINT action_status CHECK (((status)::text = ANY ((ARRAY['Pending'::character varying, 'In Progress'::character varying, 'Completed'::character varying])::text[]))),
+    CONSTRAINT action_step CHECK ((step_number > 0))
+);
+
+
+--
+-- Name: response_actions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.response_actions_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: response_actions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.response_actions_id_seq OWNED BY public.response_actions.id;
+
+
+--
 -- Name: threats; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -354,6 +518,56 @@ ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 
 
 --
+-- Name: vulnerabilities; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.vulnerabilities (
+    id integer NOT NULL,
+    title character varying(200) NOT NULL,
+    description text NOT NULL,
+    cve_identifier character varying(40) NOT NULL,
+    cvss_score numeric(3,1) NOT NULL,
+    severity character varying(15) NOT NULL,
+    asset_id integer NOT NULL,
+    discovery_source character varying(255) NOT NULL,
+    status character varying(25) NOT NULL,
+    created_at timestamp with time zone NOT NULL,
+    resolved_at timestamp with time zone,
+    CONSTRAINT vulnerability_cvss CHECK (((cvss_score >= (0)::numeric) AND (cvss_score <= (10)::numeric))),
+    CONSTRAINT vulnerability_resolution CHECK ((((status)::text = ANY ((ARRAY['Resolved'::character varying, 'Closed'::character varying])::text[])) = (resolved_at IS NOT NULL))),
+    CONSTRAINT vulnerability_severity CHECK (((severity)::text = ANY ((ARRAY['Low'::character varying, 'Medium'::character varying, 'High'::character varying, 'Critical'::character varying])::text[]))),
+    CONSTRAINT vulnerability_status CHECK (((status)::text = ANY ((ARRAY['Open'::character varying, 'Under Investigation'::character varying, 'In Progress'::character varying, 'Resolved'::character varying, 'Closed'::character varying])::text[])))
+);
+
+
+--
+-- Name: vulnerabilities_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.vulnerabilities_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: vulnerabilities_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.vulnerabilities_id_seq OWNED BY public.vulnerabilities.id;
+
+
+--
+-- Name: action_history id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.action_history ALTER COLUMN id SET DEFAULT nextval('public.action_history_id_seq'::regclass);
+
+
+--
 -- Name: asset_history id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -396,6 +610,27 @@ ALTER TABLE ONLY public.logs ALTER COLUMN id SET DEFAULT nextval('public.logs_id
 
 
 --
+-- Name: notifications id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.notifications ALTER COLUMN id SET DEFAULT nextval('public.notifications_id_seq'::regclass);
+
+
+--
+-- Name: playbooks id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.playbooks ALTER COLUMN id SET DEFAULT nextval('public.playbooks_id_seq'::regclass);
+
+
+--
+-- Name: response_actions id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.response_actions ALTER COLUMN id SET DEFAULT nextval('public.response_actions_id_seq'::regclass);
+
+
+--
 -- Name: threats id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -407,6 +642,21 @@ ALTER TABLE ONLY public.threats ALTER COLUMN id SET DEFAULT nextval('public.thre
 --
 
 ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
+
+
+--
+-- Name: vulnerabilities id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.vulnerabilities ALTER COLUMN id SET DEFAULT nextval('public.vulnerabilities_id_seq'::regclass);
+
+
+--
+-- Name: action_history action_history_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.action_history
+    ADD CONSTRAINT action_history_pkey PRIMARY KEY (id);
 
 
 --
@@ -474,11 +724,51 @@ ALTER TABLE ONLY public.logs
 
 
 --
+-- Name: notification_receipts notification_receipts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.notification_receipts
+    ADD CONSTRAINT notification_receipts_pkey PRIMARY KEY (key);
+
+
+--
+-- Name: notifications notifications_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT notifications_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: playbooks playbooks_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.playbooks
+    ADD CONSTRAINT playbooks_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: response_actions response_actions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.response_actions
+    ADD CONSTRAINT response_actions_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: threats threats_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.threats
     ADD CONSTRAINT threats_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: response_actions uq_playbook_step; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.response_actions
+    ADD CONSTRAINT uq_playbook_step UNIQUE (playbook_id, step_number);
 
 
 --
@@ -511,6 +801,28 @@ ALTER TABLE ONLY public.users
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_username_key UNIQUE (username);
+
+
+--
+-- Name: vulnerabilities vulnerabilities_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.vulnerabilities
+    ADD CONSTRAINT vulnerabilities_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: ix_action_history_action_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_action_history_action_id ON public.action_history USING btree (action_id);
+
+
+--
+-- Name: ix_action_history_playbook_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_action_history_playbook_id ON public.action_history USING btree (playbook_id);
 
 
 --
@@ -626,6 +938,41 @@ CREATE INDEX ix_logs_user_id ON public.logs USING btree (user_id);
 
 
 --
+-- Name: ix_notifications_notification_type; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_notifications_notification_type ON public.notifications USING btree (notification_type);
+
+
+--
+-- Name: ix_notifications_severity; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_notifications_severity ON public.notifications USING btree (severity);
+
+
+--
+-- Name: ix_notifications_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_notifications_status ON public.notifications USING btree (status);
+
+
+--
+-- Name: ix_notifications_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_notifications_user_id ON public.notifications USING btree (user_id);
+
+
+--
+-- Name: ix_response_actions_playbook_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_response_actions_playbook_id ON public.response_actions USING btree (playbook_id);
+
+
+--
 -- Name: ix_threats_date_added; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -640,6 +987,34 @@ CREATE INDEX ix_threats_severity ON public.threats USING btree (severity);
 
 
 --
+-- Name: ix_vulnerabilities_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_vulnerabilities_asset_id ON public.vulnerabilities USING btree (asset_id);
+
+
+--
+-- Name: ix_vulnerabilities_cve_identifier; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_vulnerabilities_cve_identifier ON public.vulnerabilities USING btree (cve_identifier);
+
+
+--
+-- Name: ix_vulnerabilities_severity; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_vulnerabilities_severity ON public.vulnerabilities USING btree (severity);
+
+
+--
+-- Name: ix_vulnerabilities_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_vulnerabilities_status ON public.vulnerabilities USING btree (status);
+
+
+--
 -- Name: outbox_pending; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -651,6 +1026,14 @@ CREATE INDEX outbox_pending ON public.integration_outbox USING btree (delivered_
 --
 
 CREATE TRIGGER logs_no_update BEFORE UPDATE ON public.logs FOR EACH ROW EXECUTE FUNCTION public.tamer_reject_log_update();
+
+
+--
+-- Name: action_history action_history_actor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.action_history
+    ADD CONSTRAINT action_history_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES public.users(id) ON DELETE RESTRICT;
 
 
 --
@@ -718,7 +1101,47 @@ ALTER TABLE ONLY public.logs
 
 
 --
+-- Name: notifications notifications_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT notifications_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: playbooks playbooks_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.playbooks
+    ADD CONSTRAINT playbooks_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: response_actions response_actions_assigned_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.response_actions
+    ADD CONSTRAINT response_actions_assigned_user_id_fkey FOREIGN KEY (assigned_user_id) REFERENCES public.users(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: response_actions response_actions_playbook_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.response_actions
+    ADD CONSTRAINT response_actions_playbook_id_fkey FOREIGN KEY (playbook_id) REFERENCES public.playbooks(id) ON DELETE CASCADE;
+
+
+--
+-- Name: vulnerabilities vulnerabilities_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.vulnerabilities
+    ADD CONSTRAINT vulnerabilities_asset_id_fkey FOREIGN KEY (asset_id) REFERENCES public.assets(id) ON DELETE RESTRICT;
+
+
+--
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Yh2ALXedfQuoJI7b0qMN1CMzRIaKP2MlGCa0wUs8L6FvEr9QPMXbwWz2AIdbHi5
+\unrestrict EBUaGyfN843Q5CxzSR1cAgpxdgW7kwwPGCSTyZ9QqY0TaKyMcscKkJOgK0Zz9HK

@@ -4,7 +4,7 @@ AI-assisted implementation draft for student review and adaptation. Tamer chose 
 
 ## Current functionality (Tamer Lammam)
 
-All 18 required routes have handlers under `/Tamer-Lammam`. Threats and Audit Logging have persisted, protected APIs. Five reports aggregate real running service data. The vulnerability report returns an explicit 503 until Joe supplies a running API and its URL/path. Its positive aggregation has a clearly labeled contract test using a test fixture, not live project evidence.
+All 18 required routes have handlers under `/Tamer-Lammam`. Threats and Audit Logging have persisted, protected APIs. All six reports aggregate real running service data. The vulnerability report reads Joe’s authenticated API at http://127.0.0.1:8007/Joe-Dib/vulnerabilities. All 18 required endpoints have successful live execution evidence, with vulnerability totals and groups independently compared against PostgreSQL.
 
 | Service | Port | Swagger |
 | --- | --- | --- |
@@ -31,9 +31,9 @@ docker compose -f compose.tamer.yaml up -d --wait
 .venv/bin/python -m scripts.run_tamer_services
 ```
 
-The setup generates private random credentials in ignored `.env`; demo credentials stay in ignored `_local/`. Do not publish either directory or the full Newman report. The default launcher starts Joseph's three dependencies, Tamer's three services, and an audit delivery worker. Use `--tamer-only` when Joseph's services run separately, with matching private development configuration. Ctrl-C stops the group. The old practice application also uses port 8004, so stop it before starting the actual services.
+The setup generates private random credentials in ignored `.env`; demo credentials stay in ignored `_local/`. Do not publish either directory or the full Newman report. The default launcher starts all nine team services and the event-delivery worker. Use `--tamer-only` when Joseph’s and Joe’s dependencies run separately, or `--without-joe` when only Joe’s three services run separately, with matching private development configuration. Ctrl-C stops the group. The old practice application also uses port 8004, so stop it before starting the actual services.
 
-The worker polls once per second and sends committed outbox events to the configured audit API. Invalid delivery or an unavailable endpoint retains events for retry. Delivery is at least once, so ingestion deduplicates the stable `Idempotency-Key`. Notifications remain Joe's responsibility and are not fabricated by this launcher. The shared development service key must be exchanged privately, never in a commit.
+The worker polls once per second and sends committed outbox events to the configured audit API. Invalid delivery or an unavailable endpoint retains events for retry. Delivery is at least once, so ingestion deduplicates the stable `Idempotency-Key`. Joe’s real notification service receives notification outbox deliveries when `NOTIFICATION_URL` is configured; the setup now provides its confirmed local endpoint. The shared development service key must be exchanged privately, never in a commit.
 
 Generate private Postman environments with `.venv/bin/python -m scripts.prepare_tamer_postman`. Import `_local/tamer-postman.environment.json` into Postman desktop and select it before running the collection. It is a private development/test environment, including the internal service key for delivery tests, and must not be distributed to public clients. The Docker variant is `_local/tamer-postman.docker.environment.json`. Reset `run_id`, `event_time`, `hash_indicator`, and `ip_indicator` before repeating a desktop run; regenerating these private environments resets the run too.
 
@@ -50,7 +50,7 @@ docker run --rm \
 
 The collection creates synthetic records and deliberately exercises rejected operations. The full report stays private; `scripts.verify_tamer_runtime` exports sanitized actual statistics and reconciles reports with the database. `scripts.capture_tamer_services` captures real Swagger requests/responses with bearer headers outside the crops. Export the current public API artifacts with `scripts.export_tamer_artifacts`.
 
-For report sources, set `THREATS_URL` and `LOGS_URL` if they run elsewhere. Joe must supply both `VULNERABILITIES_URL` and `VULNERABILITIES_PATH`; leave them blank until the actual contract exists. The report requires a JSON array with positive integer `id`, string `severity`, string `status`, and `limit`/`offset` pagination capped at 200 records per page. Joe's API must accept the forwarded authorized user token, or the team must explicitly revise that contract. No guessed source is treated as operational.
+For report sources, set `THREATS_URL` and `LOGS_URL` if they run elsewhere. The confirmed local vulnerability defaults are `VULNERABILITIES_URL=http://127.0.0.1:8007` and `VULNERABILITIES_PATH=/Joe-Dib/vulnerabilities`. Joe’s list API accepts the forwarded authorized token and returns a JSON array with integer `id`, string `severity`, string `status`, and `limit`/`offset` pagination up to 200 records per page. Explicitly blank or unavailable sources still produce a meaningful 503, covered by negative tests.
 
 ## Threat Intelligence design (Tamer Lammam)
 
@@ -82,7 +82,7 @@ Administrator and Auditor may generate all reports; Analyst and Employee are den
 - Incidents: total and distributions by severity/status.
 - Assets: total, critical assets, distribution by type.
 - Threats: total, distributions by severity/type, ten most recently added indicators ordered by timestamp then ID.
-- Vulnerabilities: total, distributions by severity/status, critical vulnerabilities; pending Joe's live source.
+- Vulnerabilities: total, distributions by severity/status, critical vulnerabilities collected from Joe’s live API.
 - Activity: total audit activities, successful/failed login counts, combined login attempts, and the ten most frequent actions with deterministic ordering.
 
 `GET /reports/activity` demonstrates aggregation: fetch all log pages, count `login_succeeded` and `login_failed`, and group actual actions. A source error produces 503 rather than a fabricated empty dataset. Empty successful responses legitimately produce zero totals. Each report includes its UTC generation time; cross-service reads are not an atomic distributed snapshot.
@@ -122,7 +122,7 @@ Uniqueness applies to the pair of threat type and value, not to either column se
 
 ## Verification and evidence (Tamer Lammam)
 
-The local suite passed 97 tests and 10 subtests after adding a regression test for Joseph's empty-description events. Postman's Newman runner executed 60 actual requests and 62 assertions with zero failures. The live vulnerability request deliberately expects 503, so those green assertions do not prove a connected vulnerability source. The test suite uses an explicitly simulated vulnerability source only for contract/aggregation tests. One upstream TestClient deprecation warning remains; Joseph's dependency lock is preserved.
+The integrated local suite passed 115 tests and 10 subtests. Postman’s Newman runner executed 63 actual requests and 65 assertions with zero failures. It creates real synthetic findings through Joe’s API and verifies a successful vulnerability report. All 18 required endpoints now have successful live executions. Unit tests retain explicit source-failure cases and simulated transport tests, while separate live checks compare actual report totals, severity groups, status groups, and critical counts against PostgreSQL. One upstream TestClient deprecation warning remains; the team dependency lock is preserved.
 
 The suite covers normalization, duplicate concurrency, SQL constraint enforcement, role matrices, suspended/invalid authentication, immutable log updates, concurrent retry deduplication, deletion receipts, filters, unknown actors, report pagination, and source failures. Optional browser dependencies in `_local/` are excluded from test discovery.
 
@@ -130,7 +130,7 @@ Runtime evidence records actual database counts/schema/sample records, report re
 
 ## Review and remaining team work (Tamer Lammam)
 
-Tamer selected the service-specific matrices: auditors cannot search threats; analysts may search logs. This resolves implementation policy for this branch, but the assignment's conflicting general descriptions still merit instructor confirmation. Joseph should review the migration chain, identity integration, null-actor behavior, outbox delivery, and the current role-policy assumptions. Joe must provide the vulnerability source and participate in event delivery integration for his services. Tamer confirmed that no running vulnerability API is currently available, so successful live vulnerability reporting cannot be demonstrated yet.
+Tamer selected the service-specific matrices: auditors cannot search threats; analysts may search logs. This resolves implementation policy for this branch, but the assignment's conflicting general descriptions still merit instructor confirmation. Joseph should review the migration chain, identity integration, null-actor behavior, outbox delivery, and the current role-policy assumptions. Joe’s completed commits through 53e5e68 are integrated into this branch with their authorship preserved. His real vulnerability API is connected and verified; there is no remaining implementation dependency on that source.
 
 Before submission, Tamer needs to explain the three worked API examples above, review/adapt the AI-authored implementation, execute the collection personally, capture the required Postman/database evidence, and integrate these assigned sections into the common report with actual contribution history and AI disclosure. Team CREATES attendance and the final submission remain student/team tasks. No completed student demonstration or course-policy approval is asserted here.
 
@@ -143,4 +143,8 @@ Before submission, Tamer needs to explain the three worked API examples above, r
 - [FastAPI documentation](https://fastapi.tiangolo.com/).
 - Joseph's existing shared architecture, identity service, event outbox, and integration contracts in this repository.
 
-Codex authored these implementation changes and verification tooling with Tamer's direction on validation and permissions. The screenshots and runtime data come from actual execution in Tamer's environment. Authorship, simulated unit-test sources, live results, and pending integrations are distinguished explicitly.
+Codex authored these implementation changes and verification tooling with Tamer's direction on validation and permissions. The screenshots and runtime data come from actual execution in Tamer's environment. Authorship, simulated unit-test sources, and live results are distinguished explicitly.
+
+## Common report contribution (Tamer Lammam)
+
+An editable [Word contribution draft](Tamer-Lammam-report-contribution-draft.docx) includes these assigned sections, the model-based schema diagram, and actual request/response figures. Integrate it with Joseph’s and Joe’s contributions into the one common report, update its table of contents in Word, and review/adapt the AI-authored content before submission. Generate it again with `.venv/bin/python -m scripts.export_tamer_report`; optional tooling is installed privately in `_local/report-python` and `_local/browser-python`.

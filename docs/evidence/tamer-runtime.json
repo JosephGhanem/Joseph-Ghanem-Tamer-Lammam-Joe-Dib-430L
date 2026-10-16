@@ -1,14 +1,14 @@
 {
-  "captured_at": "2026-10-16T09:05:20.142364+00:00",
+  "captured_at": "2026-10-16T11:41:44.803403+00:00",
   "scope": "Actual running local services and PostgreSQL; source secrets omitted",
   "newman": {
     "requests": {
-      "total": 60,
+      "total": 63,
       "pending": 0,
       "failed": 0
     },
     "assertions": {
-      "total": 62,
+      "total": 65,
       "pending": 0,
       "failed": 0
     },
@@ -47,6 +47,21 @@
         "name": "Create synthetic reporting incident",
         "method": "POST",
         "status": 201
+      },
+      {
+        "name": "Create critical vulnerability through Joe API",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Create medium vulnerability through Joe API",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Advance second vulnerability for status grouping",
+        "method": "PUT",
+        "status": 200
       },
       {
         "name": "Create domain threat",
@@ -299,9 +314,9 @@
         "status": 200
       },
       {
-        "name": "Vulnerability source pending Joe integration",
+        "name": "Generate vulnerabilities report from Joe API",
         "method": "GET",
-        "status": 503
+        "status": 200
       },
       {
         "name": "Reject analyst report access",
@@ -316,11 +331,12 @@
     ]
   },
   "database_counts": {
-    "users": 6,
-    "assets": 2,
-    "incidents": 2,
-    "threats": 6,
-    "logs": 78
+    "users": 7,
+    "assets": 6,
+    "incidents": 4,
+    "threats": 10,
+    "logs": 252,
+    "vulnerabilities": 5
   },
   "database_schema": [
     {
@@ -504,22 +520,33 @@
     ]
   },
   "audit_actions": {
-    "role_updated": 2,
-    "incident_created": 2,
-    "threat_deleted": 3,
-    "threat_created": 9,
-    "login_failed": 2,
-    "user_registered": 4,
-    "permission_denied": 23,
-    "asset_created": 2,
-    "delayed_actor_event": 1,
-    "audit_record_deleted": 3,
-    "demo_account_created": 4,
-    "user_deleted": 2,
-    "authentication_rejected": 2,
-    "verified_delivery": 2,
-    "threat_updated": 3,
-    "login_succeeded": 14
+    "notification_created": 35,
+    "playbook_deleted": 2,
+    "user_deleted": 4,
+    "authentication_rejected": 3,
+    "response_action_updated": 8,
+    "notification_read": 2,
+    "verified_delivery": 3,
+    "threat_updated": 6,
+    "playbook_created": 4,
+    "login_succeeded": 40,
+    "vulnerability_updated": 11,
+    "response_action_added": 4,
+    "notification_deleted": 2,
+    "role_updated": 5,
+    "incident_created": 4,
+    "vulnerability_deleted": 2,
+    "threat_deleted": 6,
+    "threat_created": 16,
+    "vulnerability_created": 7,
+    "login_failed": 6,
+    "user_registered": 7,
+    "permission_denied": 55,
+    "asset_created": 6,
+    "incident_assigned": 1,
+    "delayed_actor_event": 3,
+    "audit_record_deleted": 6,
+    "demo_account_created": 4
   },
   "pending_audit_events": 0,
   "database_update_rejected": true,
@@ -527,113 +554,113 @@
     "summary": {
       "status": 200,
       "body": {
-        "generated_at": "2026-10-16T09:05:19.860957Z",
-        "users": 6,
-        "assets": 2,
-        "incidents": 2,
-        "open_incidents": 2,
-        "threats": 6,
+        "generated_at": "2026-10-16T11:41:44.443892Z",
+        "users": 7,
+        "assets": 6,
+        "incidents": 4,
+        "open_incidents": 4,
+        "threats": 10,
         "critical_threats": 0,
         "recent_activities": [
           {
-            "id": 77,
+            "id": 258,
             "user_id": null,
-            "original_user_id": 8,
+            "original_user_id": null,
+            "action": "notification_created",
+            "description": "Notification 35",
+            "timestamp": "2026-10-16T11:41:42.867592Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 257,
+            "user_id": null,
+            "original_user_id": null,
+            "action": "notification_created",
+            "description": "Notification 34",
+            "timestamp": "2026-10-16T11:41:42.770278Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 252,
+            "user_id": null,
+            "original_user_id": 11,
             "action": "delayed_actor_event",
             "description": "  Original queued event after actor deletion.  ",
-            "timestamp": "2026-10-16T09:05:18.289550Z",
+            "timestamp": "2026-10-16T11:41:41.993653Z",
             "severity": "Information",
             "related_service": "users"
           },
           {
-            "id": 81,
+            "id": 256,
             "user_id": 1,
             "original_user_id": 1,
             "action": "user_deleted",
-            "description": "User 8",
-            "timestamp": "2026-10-16T09:05:18.282834Z",
+            "description": "User 11",
+            "timestamp": "2026-10-16T11:41:41.985187Z",
             "severity": "Information",
             "related_service": "users"
           },
           {
-            "id": 80,
+            "id": 255,
             "user_id": 1,
             "original_user_id": 1,
             "action": "role_updated",
-            "description": "User 8: Security Analyst",
-            "timestamp": "2026-10-16T09:05:18.275057Z",
+            "description": "User 11: Security Analyst",
+            "timestamp": "2026-10-16T11:41:41.972492Z",
             "severity": "Information",
             "related_service": "users"
           },
           {
-            "id": 79,
+            "id": 254,
             "user_id": 1,
             "original_user_id": 1,
             "action": "user_registered",
-            "description": "User 8",
-            "timestamp": "2026-10-16T09:05:18.267024Z",
+            "description": "User 11",
+            "timestamp": "2026-10-16T11:41:41.957247Z",
             "severity": "Information",
             "related_service": "users"
           },
           {
-            "id": 78,
+            "id": 253,
             "user_id": 1,
             "original_user_id": 1,
             "action": "login_succeeded",
             "description": "",
-            "timestamp": "2026-10-16T09:05:18.215314Z",
+            "timestamp": "2026-10-16T11:41:41.881641Z",
             "severity": "Information",
             "related_service": "users"
           },
           {
-            "id": 76,
-            "user_id": 3,
-            "original_user_id": 3,
-            "action": "permission_denied",
-            "description": "Permission denied",
-            "timestamp": "2026-10-16T09:00:36.226794Z",
-            "severity": "Warning",
-            "related_service": "reports"
-          },
-          {
-            "id": 75,
+            "id": 251,
             "user_id": 2,
             "original_user_id": 2,
             "action": "permission_denied",
             "description": "Permission denied",
-            "timestamp": "2026-10-16T09:00:36.004919Z",
+            "timestamp": "2026-10-16T11:41:10.249055Z",
             "severity": "Warning",
             "related_service": "reports"
           },
           {
-            "id": 74,
+            "id": 250,
             "user_id": 1,
             "original_user_id": 1,
             "action": "audit_record_deleted",
-            "description": "Administrator deleted audit record 65",
-            "timestamp": "2026-10-16T09:00:33.916806Z",
+            "description": "Administrator deleted audit record 248",
+            "timestamp": "2026-10-16T11:40:59.636275Z",
             "severity": "Warning",
             "related_service": "logs"
           },
           {
-            "id": 73,
-            "user_id": 4,
-            "original_user_id": 4,
+            "id": 249,
+            "user_id": 2,
+            "original_user_id": 2,
             "action": "permission_denied",
             "description": "Permission denied",
-            "timestamp": "2026-10-16T09:00:33.727777Z",
+            "timestamp": "2026-10-16T11:40:58.203483Z",
             "severity": "Warning",
             "related_service": "logs"
-          },
-          {
-            "id": 71,
-            "user_id": 1,
-            "original_user_id": 1,
-            "action": "user_registered",
-            "description": "User 7",
-            "timestamp": "2026-10-16T09:00:33.051388Z",
-            "severity": "Information",
-            "related_service": "users"
           }
         ]
       }
@@ -641,42 +668,78 @@
     "incidents": {
       "status": 200,
       "body": {
-        "generated_at": "2026-10-16T09:05:19.929032Z",
-        "total_incidents": 2,
+        "generated_at": "2026-10-16T11:41:44.510665Z",
+        "total_incidents": 4,
         "by_severity": {
-          "High": 2
+          "High": 4
         },
         "by_status": {
-          "Open": 2
+          "Open": 4
         }
       }
     },
     "assets": {
       "status": 200,
       "body": {
-        "generated_at": "2026-10-16T09:05:19.978466Z",
-        "total_assets": 2,
-        "critical_assets": 2,
+        "generated_at": "2026-10-16T11:41:44.568695Z",
+        "total_assets": 6,
+        "critical_assets": 3,
         "by_type": {
-          "Server": 2
+          "Server": 6
         }
       }
     },
     "threats": {
       "status": 200,
       "body": {
-        "generated_at": "2026-10-16T09:05:20.029561Z",
-        "total_threats": 6,
+        "generated_at": "2026-10-16T11:41:44.619467Z",
+        "total_threats": 10,
         "by_severity": {
-          "High": 4,
-          "Medium": 2
+          "High": 7,
+          "Medium": 3
         },
         "by_type": {
-          "Domain": 2,
-          "File Hash": 2,
-          "IP Address": 2
+          "Domain": 4,
+          "File Hash": 3,
+          "IP Address": 3
         },
         "recent_threats": [
+          {
+            "id": 17,
+            "threat_type": "File Hash",
+            "threat_value": "25b8489eec974f4db7336531b0e04585",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "Medium",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T11:36:04.103208Z"
+          },
+          {
+            "id": 16,
+            "threat_type": "IP Address",
+            "threat_value": "2001:db8:25b8:489e:ec97:4f4d:b733:6531",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "High",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T11:36:03.893301Z"
+          },
+          {
+            "id": 14,
+            "threat_type": "Domain",
+            "threat_value": "1792150560887.example",
+            "description": "Synthetic indicator reviewed during local testing.",
+            "severity": "High",
+            "source": "Tamer reviewed lab",
+            "date_added": "2026-10-16T11:36:03.529193Z"
+          },
+          {
+            "id": 13,
+            "threat_type": "Domain",
+            "threat_value": "joe-f1a9b725fc.example",
+            "description": "Synthetic local indicator",
+            "severity": "High",
+            "source": "Joe runtime verification",
+            "date_added": "2026-10-16T11:19:54.627534Z"
+          },
           {
             "id": 11,
             "threat_type": "File Hash",
@@ -737,72 +800,83 @@
     "activity": {
       "status": 200,
       "body": {
-        "generated_at": "2026-10-16T09:05:20.084563Z",
-        "total_activities": 78,
-        "login_attempts": 16,
-        "successful_login_attempts": 14,
-        "failed_login_attempts": 2,
+        "generated_at": "2026-10-16T11:41:44.693360Z",
+        "total_activities": 252,
+        "login_attempts": 46,
+        "successful_login_attempts": 40,
+        "failed_login_attempts": 6,
         "most_performed_actions": [
           {
             "action": "permission_denied",
-            "count": 23
+            "count": 55
           },
           {
             "action": "login_succeeded",
-            "count": 14
+            "count": 40
+          },
+          {
+            "action": "notification_created",
+            "count": 35
           },
           {
             "action": "threat_created",
-            "count": 9
+            "count": 16
           },
           {
-            "action": "demo_account_created",
-            "count": 4
+            "action": "vulnerability_updated",
+            "count": 11
+          },
+          {
+            "action": "response_action_updated",
+            "count": 8
           },
           {
             "action": "user_registered",
-            "count": 4
+            "count": 7
           },
           {
-            "action": "audit_record_deleted",
-            "count": 3
-          },
-          {
-            "action": "threat_deleted",
-            "count": 3
-          },
-          {
-            "action": "threat_updated",
-            "count": 3
+            "action": "vulnerability_created",
+            "count": 7
           },
           {
             "action": "asset_created",
-            "count": 2
+            "count": 6
           },
           {
-            "action": "authentication_rejected",
-            "count": 2
+            "action": "audit_record_deleted",
+            "count": 6
           }
         ]
       }
     },
     "vulnerabilities": {
-      "status": 503,
+      "status": 200,
       "body": {
-        "status": "error",
-        "message": "Vulnerabilities report source is not configured"
+        "generated_at": "2026-10-16T11:41:44.762467Z",
+        "total_vulnerabilities": 5,
+        "by_severity": {
+          "Critical": 2,
+          "High": 2,
+          "Medium": 1
+        },
+        "by_status": {
+          "Closed": 2,
+          "Open": 2,
+          "Under Investigation": 1
+        },
+        "critical_vulnerabilities": 2
       }
     }
   },
   "delayed_actor_event": {
-    "id": 77,
+    "id": 252,
     "user_id": null,
-    "original_user_id": 8,
+    "original_user_id": 11,
     "action": "delayed_actor_event",
     "description": "  Original queued event after actor deletion.  ",
-    "timestamp": "2026-10-16T09:05:18.289550Z",
+    "timestamp": "2026-10-16T11:41:41.993653Z",
     "severity": "Information",
     "related_service": "users"
   },
-  "vulnerability_integration": "Live source missing. 503 is verified; positive aggregation is contract-tested with an explicit test fixture only."
+  "vulnerability_integration": "Live HTTP integration with Joe-Dib/vulnerabilities verified; totals, severity groups, status groups, and critical count match PostgreSQL."
 }

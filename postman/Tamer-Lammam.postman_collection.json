@@ -2,7 +2,7 @@
   "info": {
     "name": "Tamer Lammam \u2014 Threats Audit Reports",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "AI-assisted implementation for student review. Run folders/requests in order against six local services. Requires private demo environment, including service_key. Set a fresh run_id for each run. The vulnerability success case is pending Joe\u2019s real service; the collection explicitly tests 503 instead."
+    "description": "AI-assisted implementation for student review. Start the full team services, then run requests in order. Requires private demo environment, including service_key. Set a fresh run_id for each run. Creates actual synthetic vulnerabilities through Joe\u2019s API and verifies the successful report."
   },
   "variable": [
     {
@@ -28,6 +28,10 @@
     {
       "key": "reports_url",
       "value": "http://127.0.0.1:8006"
+    },
+    {
+      "key": "vulnerabilities_url",
+      "value": "http://127.0.0.1:8007"
     }
   ],
   "event": [
@@ -318,6 +322,140 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create critical vulnerability through Joe API",
+      "request": {
+        "method": "POST",
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities",
+        "description": "Create critical vulnerability through Joe API. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Tamer report finding {{run_id}}\",\n  \"description\": \"Synthetic finding for actual report-source verification.\",\n  \"cve_identifier\": \"CVE-2026-10001\",\n  \"cvss_score\": 9.5,\n  \"severity\": \"Critical\",\n  \"asset_id\": \"{{report_asset_id}}\",\n  \"discovery_source\": \"Tamer verification lab\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"critical_vulnerability_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create medium vulnerability through Joe API",
+      "request": {
+        "method": "POST",
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities",
+        "description": "Create medium vulnerability through Joe API. Expected HTTP 201. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Second synthetic finding {{run_id}}\",\n  \"description\": \"Synthetic finding for actual report-source verification.\",\n  \"cve_identifier\": \"CVE-2026-10001\",\n  \"cvss_score\": 5.0,\n  \"severity\": \"Medium\",\n  \"asset_id\": \"{{report_asset_id}}\",\n  \"discovery_source\": \"Tamer verification lab\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) pm.environment.set(\"medium_vulnerability_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Advance second vulnerability for status grouping",
+      "request": {
+        "method": "PUT",
+        "url": "{{vulnerabilities_url}}/Joe-Dib/vulnerabilities/{{medium_vulnerability_id}}",
+        "description": "Advance second vulnerability for status grouping. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{admin_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Under Investigation\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
             ]
           }
         }
@@ -2274,11 +2412,11 @@
       ]
     },
     {
-      "name": "Vulnerability source pending Joe integration",
+      "name": "Generate vulnerabilities report from Joe API",
       "request": {
         "method": "GET",
         "url": "{{reports_url}}/Tamer-Lammam/reports/vulnerabilities",
-        "description": "Vulnerability source pending Joe integration. Expected HTTP 503. Executes against running services; synthetic data is labeled and created by this collection.",
+        "description": "Generate vulnerabilities report from Joe API. Expected HTTP 200. Executes against running services; synthetic data is labeled and created by this collection.",
         "header": [
           {
             "key": "Content-Type",
@@ -2290,7 +2428,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "{{admin_token}}",
+              "value": "{{auditor_token}}",
               "type": "string"
             }
           ]
@@ -2302,8 +2440,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 503\", function () { pm.response.to.have.status(503); });",
-              "pm.test(\"Unavailable source is explicit\", function () { pm.expect(pm.response.json().status).to.eql(\"error\"); });"
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Actual findings are counted\", function () { const r=pm.response.json(); pm.expect(r.total_vulnerabilities).to.be.at.least(2); pm.expect(r.critical_vulnerabilities).to.be.at.least(1); pm.expect(r.by_severity.Medium).to.be.at.least(1); pm.expect(r.by_status[\"Under Investigation\"]).to.be.at.least(1); });"
             ]
           }
         }

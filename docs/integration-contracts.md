@@ -1,6 +1,6 @@
 # Integration contracts for the group
 
-Tamer now implements Threat Intelligence, Security Audit Logging, and Reports under `/Tamer-Lammam`. The audit payload contract below has been verified against actual running services, including empty descriptions and unknown actors. Set `AUDIT_URL=http://127.0.0.1:8005/Tamer-Lammam/logs` for local delivery. Reports use the existing public list APIs with an authorized token and full pagination. Joe's vulnerability/notification/playbook interfaces remain pending; see [Tamer's implementation notes](tamer-implementation.md) for the required vulnerability handoff and remaining role-policy questions.
+Tamer now implements Threat Intelligence, Security Audit Logging, and Reports under `/Tamer-Lammam`. The audit payload contract below has been verified against actual running services, including empty descriptions and unknown actors. Set `AUDIT_URL=http://127.0.0.1:8005/Tamer-Lammam/logs` for local delivery. Reports use the existing public list APIs with an authorized token and full pagination. Joe’s vulnerability, notification, and playbook APIs are implemented. Reports read `GET /Joe-Dib/vulnerabilities` at port 8007 with the authorized bearer token and `limit`/`offset` pagination. See [Tamer’s implementation notes](tamer-implementation.md) for integration verification and the remaining instructor role-policy question.
 
 ## Identity and internal requests
 
@@ -60,11 +60,11 @@ A changed analyst assignment produces an audit event and one notification in the
 
 ## Delivery and failure behavior
 
-Run `python -m scripts.deliver_events` periodically. Blank URLs keep events queued and are counted as unconfigured. Configured targets receive JSON POST requests; any non-2xx response or network failure keeps the event pending with attempt count and a safe error summary. A configured target is not blocked by a different unconfigured target. Successful delivery sets delivered_at. A crash after external acceptance but before local commit may retry: consumers must implement idempotency. The worker does not yet implement automatic scheduling, exponential backoff, dead-letter queues, or credential rotation.
+Run `python -m scripts.deliver_events` periodically. Blank URLs keep events queued and are counted as unconfigured. Configured targets receive JSON POST requests; any non-2xx response or network failure keeps the event pending with attempt count and a safe error summary. A configured target is not blocked by a different unconfigured target. Successful delivery sets delivered_at. A crash after external acceptance but before local commit may retry: consumers must implement idempotency. `scripts.tamer_audit_worker` schedules delivery once per second when launched; the one-shot delivery function has no exponential backoff, dead-letter queues, or credential rotation.
 
 ## Other interfaces to agree
 
-- Vulnerabilities: teammate records reference assets.id; asset details can be validated through the internal asset API. A future agreed endpoint must retrieve related vulnerabilities; none is fabricated here.
+- Vulnerabilities: teammate records reference assets.id; asset details can be validated through the internal asset API. The actual paginated endpoint is GET `/Joe-Dib/vulnerabilities`; reports consume its id, severity, and status fields.
 - Reports: use authorized APIs for users/assets/incidents and paginate. Large exports need a separate agreed contract.
 - Threat intelligence: categories/indicators remain owned by that service; no unrequested threat APIs are created.
 - Playbooks: reference users through identity lookup and agree incident-to-action links before adding cross-service writes.

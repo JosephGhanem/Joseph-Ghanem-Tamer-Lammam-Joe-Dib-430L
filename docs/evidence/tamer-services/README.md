@@ -1,6 +1,6 @@
 # Actual service execution screenshots (Tamer Lammam)
 
-Real local Swagger executions, captured in isolated Chrome. These are application screenshots, not Postman desktop screenshots. Bearer tokens stay outside the response crops; request bodies have separate unmodified captures. The vulnerability report capture deliberately shows its actual 503 error because Joe’s source is not available. The successful vulnerability response is not claimed.
+Real local Swagger executions, captured in isolated Chrome. These are application screenshots, not Postman desktop screenshots. Bearer tokens stay outside the response crops; request bodies have separate unmodified captures. All 18 required endpoint handlers have successful execution evidence, including the vulnerability report sourced from Joe’s running API.
 
 Reproduce with `.venv/bin/python -m scripts.capture_tamer_services` after starting services and installing the optional Playwright tooling described in the learning gallery.
 
@@ -152,11 +152,11 @@ Reproduce with `.venv/bin/python -m scripts.capture_tamer_services` after starti
 
 ![Tamer Lammam — Generate activity report — actual server response](23-generate-activity-report-response.png)
 
-## Tamer Lammam — Vulnerability source unavailable
+## Tamer Lammam — Generate vulnerabilities report
 
-`GET /Tamer-Lammam/reports/vulnerabilities` — auditor; HTTP 503.
+`GET /Tamer-Lammam/reports/vulnerabilities` — auditor; HTTP 200.
 
-![Tamer Lammam — Vulnerability source unavailable — actual server response](24-vulnerability-source-unavailable-response.png)
+![Tamer Lammam — Generate vulnerabilities report — actual server response](24-generate-vulnerabilities-report-response.png)
 
 ## Tamer Lammam — Reject analyst report access
 

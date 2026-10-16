@@ -6,6 +6,8 @@ Joseph's Users and Identity, Assets, and Incidents services are implemented as t
 
 ## Run on macOS
 
+Tamer's guided setup uses an isolated Docker PostgreSQL database on port 55435. Start with [Tamer's learning milestone](docs/tamer-learning-milestone.md) instead of Joseph's host-PostgreSQL setup below. Tamer owns Threat Intelligence, Audit Logging, and Security Reports; their required APIs are still pending. The IP-validation example is a teaching exercise.
+
 From this repository directory:
 
 ```sh

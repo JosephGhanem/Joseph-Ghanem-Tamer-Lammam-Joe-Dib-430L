@@ -1,0 +1,322 @@
+{
+  "result": "passed",
+  "executed_at": "2026-10-17T09:17:08.405209+00:00",
+  "database_timezone": "Asia/Beirut",
+  "services": [
+    "users",
+    "assets",
+    "incidents",
+    "threats",
+    "logs",
+    "reports",
+    "vulnerabilities",
+    "notifications",
+    "playbooks"
+  ],
+  "checks": [
+    {
+      "name": "users: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "assets: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "incidents: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "threats: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "logs: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "reports: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "vulnerabilities: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "notifications: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "playbooks: GET /health",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "users: POST /users/login",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "users: POST /users/login",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "users: POST /users/login",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "users: POST /users/login",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "users: POST /users/login",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "users: PUT /users/2/role",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "assets: GET /assets",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "name": "logs: GET /logs",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "name": "assets: POST /assets",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "assets: GET /assets/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "incidents: POST /incidents",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "incidents: PUT /incidents/1/assign",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "name": "incidents: PUT /incidents/1/assign",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "assets: GET /assets/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "incidents: PUT /incidents/1/status",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "name": "incidents: POST /incidents/1/notes",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "incidents: PUT /incidents/1/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "incidents: PUT /incidents/1/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "incidents: PUT /incidents/1/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "incidents: PUT /incidents/1/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "threats: POST /threats",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "threats: GET /threats/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "vulnerabilities: POST /vulnerabilities",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "vulnerabilities: PUT /vulnerabilities/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "vulnerabilities: PUT /vulnerabilities/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "vulnerabilities: PUT /vulnerabilities/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "vulnerabilities: PUT /vulnerabilities/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "playbooks: POST /playbooks",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "playbooks: POST /playbooks/1/actions",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "playbooks: POST /playbooks/1/actions",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "name": "playbooks: PUT /actions/2/status",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "name": "playbooks: PUT /actions/1/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "playbooks: PUT /actions/1/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "playbooks: PUT /actions/2/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "playbooks: PUT /actions/2/status",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "playbooks: GET /playbooks/1",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "notifications: GET /notifications/user/2",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "notifications: PUT /notifications/3/read",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "notifications: PUT /notifications/3/read",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "audit delivery replay is idempotent",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "notification delivery replay is idempotent",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "Notification outage preserves event and recovery delivers it once",
+      "passed": true
+    },
+    {
+      "name": "reports: GET /reports/summary",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "reports: GET /reports/incidents",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "reports: GET /reports/assets",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "reports: GET /reports/threats",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "reports: GET /reports/vulnerabilities",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "reports: GET /reports/activity",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "name": "reports: GET /reports/summary",
+      "status": 403,
+      "expected": 403
+    },
+    {
+      "name": "Identity outage rejects protected operation with 503",
+      "status": 503,
+      "expected": 503
+    }
+  ],
+  "report_database_counts": {
+    "users": 4,
+    "assets": 1,
+    "incidents": 1,
+    "vulnerabilities": 1,
+    "logs": 37
+  },
+  "all_five_notification_types_delivered": true,
+  "notification_recovery_verified": true,
+  "identity_outage_rejected": true
+}

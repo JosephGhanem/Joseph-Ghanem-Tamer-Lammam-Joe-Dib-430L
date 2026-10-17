@@ -25,7 +25,13 @@ def main():
         admin.execute(sql.SQL('CREATE ROLE {} LOGIN PASSWORD {} NOSUPERUSER NOCREATEDB NOCREATEROLE').format(sql.Identifier(ROLE), sql.Literal(password)))
         admin.execute(sql.SQL('CREATE DATABASE {} OWNER {}').format(sql.Identifier(DATABASE), sql.Identifier(ROLE)))
     url = URL.create('postgresql+psycopg', username=ROLE, password=password, host='127.0.0.1', port=5432, database=DATABASE)
-    content = f'DATABASE_URL={url.render_as_string(hide_password=False)}\nJWT_SECRET={secrets.token_urlsafe(48)}\nSERVICE_SECRET={secrets.token_urlsafe(48)}\n'
+    content = (
+        f'DATABASE_URL={url.render_as_string(hide_password=False)}\n'
+        f'JWT_SECRET={secrets.token_urlsafe(48)}\n'
+        f'SERVICE_SECRET={secrets.token_urlsafe(48)}\n'
+        'AUDIT_URL=http://127.0.0.1:8005/Tamer-Lammam/logs\n'
+        'NOTIFICATION_URL=http://127.0.0.1:8008/Joe-Dib/notifications\n'
+    )
     fd = os.open(env_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, 'w') as handle:
         handle.write(content)

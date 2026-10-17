@@ -7,8 +7,8 @@ Visibility verified private; default branch is `main`.
 | Student | GitHub | Working branch | Services |
 | --- | --- | --- | --- |
 | Joseph Ghanem | JosephGhanem | joseph-services | Users, Assets, Incidents |
-| Tamer Lammam | Tamlam10 | tamer-services | Pending team allocation |
-| Joe Dib | Djoe2490 | joe-services | Pending team allocation |
+| Tamer Lammam | Tamlam10 | tamer-services | Threat Intelligence, Audit Logging, Security Reports |
+| Joe Dib | Djoe2490 | joe-services | Vulnerabilities, Notifications, Playbooks |
 
 Write invitations were sent to both teammates. Each must accept the invitation before contributing. An invitation is not proof of accepted access.
 

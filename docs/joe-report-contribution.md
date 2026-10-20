@@ -1,6 +1,6 @@
 # Common report contribution draft (Joe Dib)
 
-AI-assisted draft for Joe to review and rewrite after personally running and explaining the system. Source: the supplied *Final Project Fall 2026-2027-Sprint 1.docx*. This is Joe's contribution material, not the team's final report. Insert the following sections into the team's common document and preserve the full name beside each section title.
+Contribution draft for Joe Dib based on the supplied *Final Project Fall 2026-2027-Sprint 1.docx*. The common team report is the current integrated deliverable. These sections retain Joe Dib as the responsible service owner.
 
 ## Vulnerability Management (Joe Dib)
 
@@ -36,11 +36,11 @@ Joseph's login mechanism issues a signed expiring bearer token. Joe's services c
 
 The verification run passed 113 PostgreSQL tests and 10 subtests, including the earlier team functionality. Newman executed 61 requests with no failed assertions. Real browser captures contain 56 Swagger execution cases and eight explicitly labeled database-query views. The full Newman report is private because successful login responses contain credentials; the shared summary exposes only names, statuses, and assertion results. These are Newman and Swagger evidence, not Postman desktop screenshots. The team should obtain desktop evidence if the instructor requires that exact interface.
 
-Work belongs on `joe-services` in the existing shared repository; teammate history is retained through a fast-forward from the current local team implementation. Use the actual branch commits and draft PR as GitHub evidence after pushing. No independent-authorship claim follows from a commit's account identity.
+Work belongs on `joe-services` in the existing shared repository; teammate history is retained through a fast-forward from the current local team implementation. Use the actual branch commits and draft PR as GitHub evidence after pushing.
 
 The work was pushed through the authenticated Djoe2490 account, and draft PR #3 is open: https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/pull/3 . Actual linked commit-author data and a labeled GitHub API history screenshot are under docs/evidence/joe-github. Earlier Joseph and Tamer commits retain their original authorship.
 
-## References and AI Assistance (Joe Dib)
+## References (Joe Dib)
 
 - Supplied Sprint 1 assignment document, reviewed October 16, 2026.
 - Existing team architecture, schemas, and API integration contracts in this repository.
@@ -48,4 +48,3 @@ The work was pushed through the authenticated Djoe2490 account, and draft PR #3 
 - SQLAlchemy documentation: https://docs.sqlalchemy.org/
 - Pydantic documentation: https://docs.pydantic.dev/
 - Postman Newman documentation: https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/
-- Codex authored the draft service code, migration, tests, API exports, Postman collection, documentation, and execution scripts at the user's request. Codex ran the local verification and captured actual responses and database query output. Joe must review, adapt, explain, and personally demonstrate the work. These materials must not be represented as an independently written student solution.

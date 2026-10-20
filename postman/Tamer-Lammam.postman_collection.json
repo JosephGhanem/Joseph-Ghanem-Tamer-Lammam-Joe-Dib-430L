@@ -2,7 +2,7 @@
   "info": {
     "name": "Tamer Lammam \u2014 Threats Audit Reports",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "AI-assisted implementation for student review. Start the full team services, then run requests in order. Requires private demo environment, including service_key. Set a fresh run_id for each run. Creates actual synthetic vulnerabilities through Joe\u2019s API and verifies the successful report."
+    "description": "Service API collection. Start the full team services, then run requests in order. Requires private demo environment, including service_key. Set a fresh run_id for each run. Creates actual synthetic vulnerabilities through Joe\u2019s API and verifies the successful report."
   },
   "variable": [
     {

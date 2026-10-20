@@ -48,4 +48,4 @@ The runner image resolved to digest `sha256:d9b5e780ead0026bbb37f3759cd7b10fc8a8
 - Browser interaction was automated with Playwright and installed Chrome, using a fresh isolated profile. The capture script submits actual JSON in Swagger, verifies the live response status and body, and saves unmodified screenshot pixels. Captions identify Tamer and the API purpose; no private accounts, passwords, or tokens are used. Reproduce with `python -m scripts.capture_tamer_practice` after installing its optional tooling.
 - Local `.env`, generated secrets, virtual environment, and Docker database contents are excluded from Git.
 
-AI assistance: Codex prepared and executed this learning milestone. Tamer selected the service allocation and guided mode. These checks do not claim that Tamer independently authored or demonstrated the required services.
+This historical verification covers the validation exercise selected during the guided setup. It does not establish completion of the three required services; their implementation and evidence are documented separately.

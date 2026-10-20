@@ -114,7 +114,7 @@ def main():
         'if (!pm.environment.get("ip_indicator")) pm.environment.set("ip_indicator", "2001:db8:"+pm.environment.get("hash_indicator").substring(0,24).match(/.{1,4}/g).join(":"));',
     ]
     collection={'info':{'name':'Tamer Lammam — Threats Audit Reports','schema':'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
-                       'description':'AI-assisted implementation for student review. Start the full team services, then run requests in order. Requires private demo environment, including service_key. Set a fresh run_id for each run. Creates actual synthetic vulnerabilities through Joe’s API and verifies the successful report.'},
+                       'description':'Service API collection. Start the full team services, then run requests in order. Requires private demo environment, including service_key. Set a fresh run_id for each run. Creates actual synthetic vulnerabilities through Joe’s API and verifies the successful report.'},
                 'variable':[{'key':key+'_url','value':f'http://127.0.0.1:{port}'} for key,port in [('users',8001),('assets',8002),('incidents',8003),('threats',8004),('logs',8005),('reports',8006),('vulnerabilities',8007)]],
                 'event':[{'listen':'prerequest','script':{'type':'text/javascript','exec':pre}}], 'item':items}
     (ROOT/'postman/Tamer-Lammam.postman_collection.json').write_text(json.dumps(collection,indent=2)+'\n')

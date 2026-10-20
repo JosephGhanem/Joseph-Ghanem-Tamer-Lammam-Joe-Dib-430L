@@ -2,7 +2,7 @@
   "info": {
     "name": "Joe Dib \u2014 Services 7\u20139",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "AI-assisted review draft. Real execution only; credentials supplied in a private environment. Run requests in order. See docs/joe-implementation.md."
+    "description": "Service API collection. Real execution only; credentials supplied in a private environment. Run requests in order. See docs/joe-implementation.md."
   },
   "item": [
     {

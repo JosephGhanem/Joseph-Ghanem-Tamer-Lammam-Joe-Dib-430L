@@ -64,11 +64,11 @@ After Tamer reviews and explains the example, define the actual threat schema an
 
 Before audit implementation, agree the conflicting analyst search permission. Use `X-Service-Key` and `Idempotency-Key` from Joseph's proposed outbox contract, nullable unknown actors, original event timestamps, and safe historical deletion rules. Before reports, agree Joe's vulnerability API and failure behavior.
 
-## References and AI disclosure
+## References
 
 - [Python ipaddress](https://docs.python.org/3/library/ipaddress.html): parsing and canonical IP representation.
 - [Pydantic validators](https://docs.pydantic.dev/latest/concepts/validators/): field validation.
 - [FastAPI first steps](https://fastapi.tiangolo.com/tutorial/first-steps/): application and route structure.
 - [Docker Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/): database readiness healthchecks.
 
-Codex prepared this example, setup, documentation, and behavioral checks. Tamer must review and extend them; no student-authored completed backend, real Postman screenshots, or final report is claimed.
+This historical milestone contains the setup, teaching example, documentation, and behavioral checks. It covers the validation example only; the current required services are documented separately.

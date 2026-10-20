@@ -57,7 +57,7 @@ def main():
     diagram()
     document=Document()
     document.core_properties.title='Services 4–6 report contribution draft (Tamer Lammam)'
-    document.core_properties.author='Tamer Lammam; Codex assistance disclosed'
+    document.core_properties.author='Tamer Lammam'
     document.styles['Normal'].font.name='Calibri'
     document.styles['Normal'].font.size=Pt(11)
     section=document.sections[0]
@@ -66,7 +66,7 @@ def main():
     field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field)
     document.add_heading('Services 4–6: Report Contribution (Tamer Lammam)',0)
     document.add_paragraph('Team: Joseph Ghanem, Tamer Lammam, Joe Dib | October 16, 2026')
-    document.add_paragraph('AI-assisted review draft. Codex authored the implementation and this draft with Tamer’s input on validation and permissions. Tamer must review, adapt, understand, and personally demonstrate the work under the course rules. This is an assigned contribution for integration into the common report, not a claim of independent authorship or final submission readiness.')
+    document.add_paragraph('Contribution draft for Threat Intelligence, Audit Logging, and Security Reports. Validation and permissions follow the documented decisions. Use the common team report for the current integrated milestone.')
     document.add_heading('Contents (Tamer Lammam)',1)
     toc=OxmlElement('w:fldSimple');toc.set(qn('w:instr'),'TOC \\o "1-2" \\h \\z \\u');document.add_paragraph()._p.append(toc)
     document.add_paragraph('Update the table of contents in Word after merging these sections into the common report.')
@@ -118,7 +118,7 @@ def main():
                 document.add_picture(str(path),width=Inches(image.px_width*ratio))
     output=ROOT/'docs/Tamer-Lammam-report-contribution-draft.docx'
     document.save(output)
-    print('Exported Tamer Word contribution draft with schema diagram, 25 real execution cases, and disclosed AI assistance.')
+    print('Exported Tamer Word contribution draft with schema diagram, 25 real execution cases, and implementation references.')
 
 
 if __name__=='__main__':

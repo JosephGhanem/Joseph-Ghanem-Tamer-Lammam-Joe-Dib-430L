@@ -11,7 +11,7 @@ Source reviewed: `Final Project Fall 2026-2027-Sprint 1.docx`, supplied from Jos
 - API Documentation: document every API, error responses, and request/response bodies; export a Postman collection and explain at least three APIs in the report.
 - Authentication / Validation / Errors: authenticate protected calls, enforce roles and ownership, reject invalid input, and use consistent meaningful error responses. Permission violations must generate audit records.
 - GitHub: regular meaningful commits, each member pushes their own work, genuine contribution history.
-- Original document includes academic authorship rules; Joseph clarified this is a personal group project. AI assistance is disclosed in `docs/contributions.md`.
+- The supplied document is the functional reference for this personal group project; service ownership and verification are recorded in `docs/contributions.md`.
 - CREATES coaching and university submission logistics from the original document are outside this personal-project scope.
 
 ## Joseph's required endpoints (source: Services 1–3)

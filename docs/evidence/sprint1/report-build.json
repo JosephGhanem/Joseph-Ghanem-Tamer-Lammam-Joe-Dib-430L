@@ -45,13 +45,26 @@
       107
     ],
     [
-      "11. References and AI Assistance (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      "11. References (Joseph Ghanem; Tamer Lammam; Joe Dib)",
       111
     ]
   ],
   "rendered_pages": 111,
   "all_pages_visually_reviewed": true,
   "contents_page_numbers_verified": true,
-  "reviewed_at": "2026-10-20T08:57:21.380681+00:00",
-  "document_sha256": "6fc881cc6663b26e02ab49c7ba2cc664810ec05839fdc842c095472b0f357547"
+  "reviewed_at": "2026-10-20T10:15:25.320317+00:00",
+  "document_sha256": "5184c126bf51d112df79a204714d3121ad6ab7830f80f2b8413293ad2346ed2c",
+  "presentation_revision_review": {
+    "common_report_pages": 111,
+    "rendered_pages_identical_to_previous_review": 107,
+    "changed_pages_visually_reviewed": [
+      1,
+      2,
+      107,
+      111
+    ],
+    "tamer_draft_pages_reviewed": 18,
+    "joe_draft_pages_reviewed": 12,
+    "table_of_contents_verified": true
+  }
 }

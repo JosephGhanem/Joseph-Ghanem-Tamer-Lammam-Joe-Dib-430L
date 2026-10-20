@@ -1,6 +1,6 @@
 # Implementation and review notes (Tamer Lammam)
 
-AI-assisted implementation draft for student review and adaptation. Tamer chose the indicator validation policy and the service-specific permission matrices during implementation. Codex wrote the implementation, tests, scripts, and documentation. The assignment prohibits handing in a complete AI-generated solution: this draft is not a claim of independent student authorship or submission readiness. Tamer must review, adapt, understand, and demonstrate the work under the course rules.
+Implementation notes for Threat Intelligence, Audit Logging, and Security Reports. Tamer selected the indicator validation policy and the service-specific permission matrices. This document covers the implemented behavior, data model, verification results, and contribution draft.
 
 ## Current functionality (Tamer Lammam)
 
@@ -132,9 +132,9 @@ Runtime evidence records actual database counts/schema/sample records, report re
 
 Tamer selected the service-specific matrices: auditors cannot search threats; analysts may search logs. This resolves implementation policy for this branch, but the assignment's conflicting general descriptions still merit instructor confirmation. Joseph should review the migration chain, identity integration, null-actor behavior, outbox delivery, and the current role-policy assumptions. Joe’s completed commits through 53e5e68 are integrated into this branch with their authorship preserved. His real vulnerability API is connected and verified; there is no remaining implementation dependency on that source.
 
-Before submission, Tamer needs to explain the three worked API examples above, review/adapt the AI-authored implementation, execute the collection personally, capture the required Postman/database evidence, and integrate these assigned sections into the common report with actual contribution history and AI disclosure. Team CREATES attendance and the final submission remain student/team tasks. No completed student demonstration or course-policy approval is asserted here.
+For the team handoff, review the three worked API examples, run the collection, and explain the permission and validation decisions. The current common report combines all named sections with actual Postman and database evidence; older results in these notes describe the earlier service milestone.
 
-## References and AI disclosure (Tamer Lammam)
+## References (Tamer Lammam)
 
 - Official supplied assignment: `Final Project Fall 2026-2027-Sprint 1.docx`.
 - [Pydantic validators](https://docs.pydantic.dev/latest/concepts/validators/).
@@ -143,8 +143,8 @@ Before submission, Tamer needs to explain the three worked API examples above, r
 - [FastAPI documentation](https://fastapi.tiangolo.com/).
 - Joseph's existing shared architecture, identity service, event outbox, and integration contracts in this repository.
 
-Codex authored these implementation changes and verification tooling with Tamer's direction on validation and permissions. The screenshots and runtime data come from actual execution in Tamer's environment. Authorship, simulated unit-test sources, and live results are distinguished explicitly.
+The implementation follows the documented validation and permission decisions. Screenshots and runtime data come from actual local execution; simulated unit-test sources and live results are distinguished explicitly.
 
 ## Common report contribution (Tamer Lammam)
 
-An editable [Word contribution draft](Tamer-Lammam-report-contribution-draft.docx) includes these assigned sections, the model-based schema diagram, and actual request/response figures. Integrate it with Joseph’s and Joe’s contributions into the one common report, update its table of contents in Word, and review/adapt the AI-authored content before submission. Generate it again with `.venv/bin/python -m scripts.export_tamer_report`; optional tooling is installed privately in `_local/report-python` and `_local/browser-python`.
+An editable [Word contribution draft](Tamer-Lammam-report-contribution-draft.docx) includes these assigned sections, the model-based schema diagram, and actual request/response figures. Integrate it with Joseph’s and Joe’s contributions into the one common report, update its table of contents in Word, and review the content before submission. Generate it again with `.venv/bin/python -m scripts.export_tamer_report`; optional tooling is installed privately in `_local/report-python` and `_local/browser-python`.

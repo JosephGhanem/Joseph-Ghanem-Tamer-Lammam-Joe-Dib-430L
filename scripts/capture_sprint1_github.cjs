@@ -15,9 +15,10 @@ const gh=process.env.GH_PATH || 'gh';
    const data=[await response.json()];if(!data.length)throw Error('No actual commits found for '+login);
    const pretty=page.locator('input[type=checkbox]');if(await pretty.count())await pretty.check();
    await page.screenshot({path:directory+'/'+login+'.png',fullPage:false});
+   for(const commit of data)for(const file of commit.files || [])delete file.patch;
    records.push({caption:owner+' — actual GitHub commits API response',endpoint,captured_at:new Date().toISOString(),commits:data});await page.close();
   }
-  fs.writeFileSync(directory+'/history.json',JSON.stringify({source:'Actual authenticated GitHub API pages in Chrome; no credentials included. Captured before final integration merges.',records},null,2)+'\n');
+  fs.writeFileSync(directory+'/history.json',JSON.stringify({source:'Actual authenticated GitHub API pages in Chrome; no credentials included. Captured before final integration merges. Commit metadata retained; raw file patches excluded.',records},null,2)+'\n');
   console.log('Captured three genuine GitHub API response screenshots and actual commit records.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.message);process.exitCode=1});

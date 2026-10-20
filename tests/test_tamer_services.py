@@ -120,7 +120,7 @@ def test_authentication_logging_outage_has_safe_error(tamer,monkeypatch):
     from shared import errors
     def unavailable():
         raise SQLAlchemyError('Private database connection detail')
-    monkeypatch.setattr(errors,'SessionLocal',unavailable)
+    monkeypatch.setattr(errors,'audit_session',unavailable)
     response=tamer['threats'].get(P+'/threats')
     assert response.status_code==503
     assert response.json()=={'status':'error','message':'Security logging is unavailable'}

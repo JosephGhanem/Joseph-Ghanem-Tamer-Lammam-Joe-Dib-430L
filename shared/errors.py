@@ -3,8 +3,14 @@ from starlette.exceptions import HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from shared.db import SessionLocal
 from shared.events import audit
+
+
+def audit_session():
+    # Pure validation examples also use these error responses. Initialize the
+    # database only when a protected service actually needs to log a denial.
+    from shared.db import SessionLocal
+    return SessionLocal()
 
 
 def install_errors(app):
@@ -17,7 +23,7 @@ def install_errors(app):
         is_login = getattr(route, 'path', '').endswith('/users/login')
         if exc.status_code == 401 and not is_login:
             try:
-                with SessionLocal() as db:
+                with audit_session() as db:
                     audit(db, request.app.state.service, 'authentication_rejected',
                           None, 'Protected request rejected: invalid or missing authentication',
                           'Warning')

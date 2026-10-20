@@ -1,0 +1,42 @@
+name: Backend checks
+on:
+  push:
+    branches: [main, joseph-services, tamer-services, joe-services, 'fix/**']
+  pull_request:
+    branches: [main, tamer-services]
+permissions:
+  contents: read
+jobs:
+  postgres-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        database_timezone: [UTC, Asia/Beirut]
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      TEST_DATABASE_TIMEZONE: ${{ matrix.database_timezone }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.lock.txt
+      - run: python -m pip check
+      - run: python -m scripts.run_tests
+      - name: Check all nine services over real HTTP
+        if: matrix.database_timezone == 'Asia/Beirut'
+        run: python -m scripts.check_team_integration

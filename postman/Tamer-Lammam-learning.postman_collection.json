@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "Tamer Lammam \u2014 IP validation learning milestone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "AI-assisted teaching example. Required threat/audit/report endpoints are pending. Run practice API on localhost:8004. Expected results are assertions, not claimed evidence."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8004",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Valid IPv4",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/Tamer-Lammam/practice/ip-indicators/validate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"value\": \"192.0.2.10\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Learning-only IP validation. Expected status 200; no authentication or database write. Not a required service endpoint."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Canonical value\", function () { pm.expect(pm.response.json().value).to.eql(\"192.0.2.10\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Canonical IPv6",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/Tamer-Lammam/practice/ip-indicators/validate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"value\": \"2001:0db8:0000:0000:0000:0000:0000:0001\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Learning-only IP validation. Expected status 200; no authentication or database write. Not a required service endpoint."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Canonical value\", function () { pm.expect(pm.response.json().value).to.eql(\"2001:db8::1\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid IPv4",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/Tamer-Lammam/practice/ip-indicators/validate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"value\": \"999.1.1.1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Learning-only IP validation. Expected status 422; no authentication or database write. Not a required service endpoint."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 422\", function () { pm.response.to.have.status(422); });",
+              "pm.test(\"Meaningful validation error\", function () { pm.expect(pm.response.json().status).to.eql(\"error\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject missing value",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/Tamer-Lammam/practice/ip-indicators/validate",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Learning-only IP validation. Expected status 422; no authentication or database write. Not a required service endpoint."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 422\", function () { pm.response.to.have.status(422); });",
+              "pm.test(\"Meaningful validation error\", function () { pm.expect(pm.response.json().status).to.eql(\"error\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

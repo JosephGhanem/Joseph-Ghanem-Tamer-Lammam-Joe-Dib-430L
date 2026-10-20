@@ -1,43 +1,83 @@
-# Architecture and database planning
+# Architecture and database design
 
-This is a preliminary sketch. All nine assignment-confirmed services are listed below; database and integration decisions remain proposals.
+All nine FastAPI applications run independently and communicate over HTTP. A shared PostgreSQL database supplies physical foreign keys. Joseph owns Users, Assets, and Incidents; Tamer owns Threat Intelligence, Audit Logging, and Reports; Joe owns Vulnerabilities, Notifications, and Playbooks. Applications share infrastructure and metadata; each service writes its own domain tables. This is deliberate shared storage, not database-per-service isolation. See the [integration fix record](team-integration-fixes.md) for the latest complete-team verification.
 
 ```mermaid
 flowchart LR
-    Client[Postman / API client] --> Users[Users and Identity]
-    Client --> Assets[Assets]
-    Client --> Incidents[Incidents]
-    Assets -. owner reference .-> Users
-    Incidents -. analyst reference .-> Users
-    Incidents -. assignment notification contract .-> Notifications[Teammate notification service]
-    Users -. audit contract .-> Audit[Teammate audit service]
-    Assets -. audit contract .-> Audit
-    Incidents -. audit contract .-> Audit
+    Client[Postman / API client] --> Users[Users :8001]
+    Client --> Assets[Assets :8002]
+    Client --> Incidents[Incidents :8003]
+    Assets -->|identity and owner validation| Users
+    Incidents -->|identity and analyst validation| Users
+    Incidents -->|affected asset validation| Assets
+    Assets -->|analyst related-asset scope| Incidents
+    Users --> DB[(PostgreSQL)]
+    Assets --> DB
+    Incidents --> DB
+    DB --> Worker[Outbox delivery worker]
+    Worker --> Audit[Audit Logging :8005]
+    Worker --> Notifications[Notifications :8008]
+    Client --> Threats[Threat Intelligence :8004]
+    Client --> Reports[Reports :8006]
+    Client --> Vulnerabilities[Vulnerabilities :8007]
+    Client --> Playbooks[Playbooks :8009]
+    Threats --> DB
+    Audit --> DB
+    Notifications --> DB
+    Vulnerabilities --> DB
+    Playbooks --> DB
+    Reports -->|authorized paginated reads| Users
+    Reports --> Assets
+    Reports --> Incidents
+    Reports --> Threats
+    Reports --> Audit
+    Reports --> Vulnerabilities
 ```
 
-The sketch focuses on Joseph’s integration boundaries. The full service set is Users and Identity, Assets, Incidents, Threat Intelligence, Security Audit Logging, Security Reports, Vulnerabilities, Notifications and Alerts, and Security Playbook and Response Automation.
+Audit and notification delivery use the configured complete URLs. Reports aggregate actual API results. The default local launcher starts all nine applications and an outbox worker; the isolated verifier uses temporary ports instead of the development ports shown here.
 
-Database decisions still required: service database ownership, identifier types, required fields, uniqueness constraints, foreign-key boundaries, deletion policy, migrations, and transaction boundaries. User ownership and incident assignment need explicit reference-validation rules.
+## Implemented tables
 
-Proposed conventions for review: SQLAlchemy persistence, Pydantic validation, secrets from environment, password hashing using Argon2, signed JWTs, and server-side role checks. Confirm token claims, algorithm, expiry, error format, pagination, status enums, lifecycle transitions, and API authentication between services against the assignment. Notification and audit failure/retry behavior must be agreed with teammates; neither integration exists yet.
+| Table | Primary key | Information and relationships |
+| --- | --- | --- |
+| users | id | full_name, unique normalized username, unique normalized email, password_hash, department, role, account_status, created_at, last_login_at |
+| assets | id | name, asset_type, canonical IP, operating_system, department, owner_id → users, location, criticality, status |
+| incidents | id | title, description, category, severity, reporter_id → users, asset_id → assets, nullable assigned_analyst_id → users, status, created_at, nullable resolved_at |
+| investigation_notes | id | incident_id → incidents, analyst_id → users (authenticated author), content, created_at |
+| asset_history | id | historical asset_id, nullable actor_id → users, action, JSON snapshot, created_at |
+| integration_outbox | id | target, source_service, JSON payload, created_at, delivered_at, attempts, last_error |
+| threats | id | normalized type/value, description, severity, source, date_added; unique indicator pair |
+| logs | id | nullable user_id → users, original_user_id, action, original description, timestamp, severity, related_service; database update protection |
+| audit_receipts | key | payload_hash and historical log_id for idempotent delivery, retained after log deletion |
+| vulnerabilities | id | CVE, CVSS score, severity, asset_id → assets, discovery source, lifecycle, creation/resolution dates |
+| notifications | id | user_id → users, title, message, type, severity, status, created_at, read_at |
+| notification_receipts | key | payload_hash and historical notification_id for idempotent delivery |
+| playbooks | id | name, description, incident category, severity, created_by → users, created_at |
+| response_actions | id | playbook_id → playbooks, ordered step, description, assigned_user_id → users, status, completed_at |
+| action_history | id | historical action/playbook IDs, actor_id → users, previous/current state, assignee snapshot, changed_at |
+| alembic_version | version_num | schema migration revision |
 
-
-## Required relational design (Database Design Requirements)
+Integer IDs are generated by PostgreSQL. Timestamps use timezone-aware columns and UTC application values. All application database connections explicitly use UTC so create, reload, and retry responses stay consistent under non-UTC server defaults. This changes presentation without rewriting stored timestamps. PostgreSQL CHECK constraints enforce account roles/states, asset type/status/criticality, and incident severity/status. Username/email uniqueness is enforced in both normalization and database constraints. Parameterized ORM queries protect input from being treated as SQL.
 
 ```mermaid
 erDiagram
     USERS ||--o{ ASSETS : owns
     USERS ||--o{ INCIDENTS : reports
     USERS o|--o{ INCIDENTS : assigned_analyst
-    ASSETS o|--o{ INCIDENTS : affected_asset
+    ASSETS ||--o{ INCIDENTS : affected_asset
     INCIDENTS ||--o{ INVESTIGATION_NOTES : contains
     USERS ||--o{ INVESTIGATION_NOTES : authors
-    USERS ||--o{ LOGS : generates
-    ASSETS ||--o{ VULNERABILITIES : contains
-    USERS ||--o{ NOTIFICATIONS : receives
-    USERS ||--o{ PLAYBOOKS : creates
-    PLAYBOOKS ||--o{ RESPONSE_ACTIONS : contains
-    USERS o|--o{ RESPONSE_ACTIONS : assigned_to
+    USERS o|--o{ ASSET_HISTORY : changes
 ```
 
-Every entity needs a primary key; each relationship needs a corresponding foreign key as required by the assignment. Optional incident asset and analyst links reflect initial lifecycle planning; confirm asset nullability before implementation. A shared PostgreSQL database with service-owned tables is a proposed way to satisfy physical foreign keys while keeping API-based service interactions; this is not yet configured. Reports derive from existing records and have no required standalone table in the assignment.
+Asset history deliberately keeps the original asset ID without an asset foreign key, allowing deletion of an otherwise unreferenced asset while retaining its change history. A user who authored history can be removed when no other required relationship prevents it; historical actor_id becomes null. Core owner/reporter/analyst/note foreign keys use RESTRICT: attempts to delete referenced records return 409 and preserve records. Incident deletion is not provided.
+
+The creation API requires an affected asset, resolving the reference document's ambiguous optional relationship in favor of its required creation fields. Assignment is optional until investigation begins. Resolution time is recorded at Resolved and preserved when Closed. An incident cannot be reopened or skip states. Closed incidents reject reassignment and new notes.
+
+## Team database ownership
+
+Team migrations create all the tables above in a single revision chain. Reports derive from existing API records and need no dedicated table. Foreign keys link vulnerabilities to assets, notifications and logs to users, playbooks to creators, and response actions to playbooks and assignees. Receipt/history snapshot IDs deliberately survive domain deletions. Known audit actors use RESTRICT to preserve immutable original records; delayed events whose actor was already deleted retain original_user_id while user_id is null. Joseph's original migration remains unchanged; teammate migrations add their own tables.
+
+## Transactions and concurrency
+
+Domain writes and outbox events commit together. Duplicate username/email conflicts return 409 without exposing database details. Incident assignment/status/note updates lock the incident row so concurrent transitions are evaluated against its current state. Disabling/removing/demoting the last active administrator is rejected. Outbox workers use row locks with SKIP LOCKED. Delivery is at least once: teammates must deduplicate the supplied Idempotency-Key.

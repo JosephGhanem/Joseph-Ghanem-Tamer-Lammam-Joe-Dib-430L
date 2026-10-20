@@ -1,5 +1,5 @@
 # Service 7: Vulnerabilities
 
-Owner: Pending team allocation (Tamer Lammam or Joe Dib).
+Owner: Joe Dib. AI-assisted draft for student review.
 
-Assignment-confirmed service placeholder. No implementation yet.
+Six endpoints at `/Joe-Dib/vulnerabilities`, port 8007. See [implementation notes](../../docs/joe-implementation.md) and [API reference](../../docs/joe-api-reference.md).

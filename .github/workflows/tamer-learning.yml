@@ -1,0 +1,47 @@
+name: Tamer service checks
+on:
+  push:
+    branches: [tamer-services]
+  pull_request:
+    branches: [main]
+jobs:
+  ip-validation:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.lock.txt
+      - run: python -m pip check
+      - run: python -m unittest services.threat_intelligence.test_practice -v
+  postgres-services:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.lock.txt
+      - run: python -m pip check
+      - run: python -m scripts.run_tests

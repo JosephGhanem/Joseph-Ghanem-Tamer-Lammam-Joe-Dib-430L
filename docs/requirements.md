@@ -1,22 +1,22 @@
-# Assignment requirements and decisions
+# Functional reference and design decisions
 
-Source reviewed: `Final Project Fall 2026-2027-Sprint 1.docx`, supplied from Joseph's Downloads folder. Section labels below refer to this document. This is a scaffold planning record, not a claim of implementation.
+Source reviewed: `Final Project Fall 2026-2027-Sprint 1.docx`, supplied from Joseph's Downloads folder. Section labels below refer to this document. The current scope is a personal group project. This document records the supplied functional baseline and the decisions applied to Joseph’s three services.
 
-## Assignment-wide requirements
+## Reference-wide requirements
 
 - Overview / Service Development: nine independent backend services, three complete services per student, communicating through API calls; frontend unnecessary.
-- Overview / Note: every API route must include its responsible student's full name. Proposed Joseph prefix: `/Joseph-Ghanem`. Joseph authorized proceeding with this convention.
+- Overview / Note: every API route must include its responsible student's full name. Implemented Joseph prefix: `/Joseph-Ghanem`. Joseph authorized proceeding with this convention.
 - Overview / Note and Final Report: real execution evidence only; screenshot captions identify full student name and API purpose; report titles identify the responsible student in parentheses.
 - Database Design: primary keys, foreign keys, sample data, schema diagram, and real database evidence.
 - API Documentation: document every API, error responses, and request/response bodies; export a Postman collection and explain at least three APIs in the report.
 - Authentication / Validation / Errors: authenticate protected calls, enforce roles and ownership, reject invalid input, and use consistent meaningful error responses. Permission violations must generate audit records.
 - GitHub: regular meaningful commits, each member pushes their own work, genuine contribution history.
-- Important Notes: no complete copied or AI-generated solutions; students must understand and demonstrate their work. AI use must be disclosed.
-- CREATES Support: all members attend a 30-minute coaching meeting at least three days before the final deadline. Deadline and booking remain a team responsibility.
+- Original document includes academic authorship rules; Joseph clarified this is a personal group project. AI assistance is disclosed in `docs/contributions.md`.
+- CREATES coaching and university submission logistics from the original document are outside this personal-project scope.
 
 ## Joseph's required endpoints (source: Services 1–3)
 
-Paths below are assignment base paths; the confirmed full-name prefix must be added before implementation.
+Paths below are reference base paths; the implementation adds the `/Joseph-Ghanem` prefix.
 
 | Service | Method | Path |
 | --- | --- | --- |
@@ -49,15 +49,15 @@ Assets: ID, name, type, IP address, operating system when applicable, department
 
 Incidents: ID, title, description, category, severity, reporter, affected asset, assigned analyst, status, creation date, resolution date, investigation notes. Severity: Low, Medium, High, Critical. Enforce sequential Open → Under Investigation → Mitigated → Resolved → Closed transitions. Assignment verifies incident existence and analyst role, and records an audit event. Notes contain ID, incident ID, analyst ID, content, creation timestamp.
 
-## Decisions to resolve before implementation
+## Applied decisions
 
 - Use the authorized full-name prefix `/Joseph-Ghanem` for Joseph’s routes.
-- General role descriptions allow role assignment and account management beyond the six listed user APIs. Define explicit endpoints for these requirements after review; prevent public registration from self-assigning privileged roles.
-- General permissions allow analysts to view assigned incidents and employees to view submitted incidents, while the service endpoint matrix limits the list endpoint to administrators/auditors. Agree a scoped listing design without broadening access.
-- Analysts may view related assets; enforce the relationship constraint as well as role checks.
-- The database relationship section says an incident may affect an asset, while create-incident required information lists affected asset. Resolve nullable storage versus creation validation explicitly.
-- Password policy details, valid asset types, deletion behavior, administrator bootstrap, database ownership, service credentials, and integration retry behavior need documented decisions.
+- General role descriptions allow role assignment and account management beyond the six listed user APIs. Role, status, and permission endpoints supplement the six required user APIs; public registration rejects privileged roles.
+- General permissions allow analysts to view assigned incidents and employees to view submitted incidents, while the service endpoint matrix limits the list endpoint to administrators/auditors. Lists are scoped to assigned incidents for analysts and submitted incidents for employees; admins/auditors can list all.
+- Analysts may view related assets; the relationship constraint is enforced through the incident API.
+- The database relationship section says an incident may affect an asset, while create-incident required information lists affected asset. Creation and storage both require the asset, following the required creation fields.
+- Password policy, asset types, restricted deletion, administrator bootstrap, shared storage, service credentials, and outbox retries are documented in the README, architecture, and integration contracts.
 
 ## Evidence plan
 
-For each endpoint, capture real Postman input/output and relevant database records as required in its Implementation Evidence Requirement. Include successful and failed login, duplicate username, unauthorized deletion/assignment, invalid IDs and input, asset search cases, and every incident lifecycle transition. No execution evidence exists yet.
+For each endpoint, capture real Postman input/output and relevant database records as required in its Implementation Evidence Requirement. Include successful and failed login, duplicate username, unauthorized deletion/assignment, invalid IDs and input, asset search cases, and every incident lifecycle transition. Actual results are recorded in `docs/implementation-report.md`; raw local reports remain in ignored `_local/`.

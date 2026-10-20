@@ -1,0 +1,2011 @@
+{
+  "info": {
+    "name": "Joseph Ghanem \u2014 Users, Assets, Incidents",
+    "description": "Personal group project. Run python -m scripts.seed_demo, import the private _local/postman.environment.json, and start the three services. Run in order. Creates synthetic demo data. No real passwords or tokens are included in this shared collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "users_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "assets_url",
+      "value": "http://127.0.0.1:8002"
+    },
+    {
+      "key": "incidents_url",
+      "value": "http://127.0.0.1:8003"
+    }
+  ],
+  "item": [
+    {
+      "name": "Registration and authentication",
+      "item": [
+        {
+          "name": "Register public employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/register",
+            "description": "Register public employee. Expected HTTP 201. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Temporary Demo User\",\n  \"username\": \"public_{{run_id}}\",\n  \"email\": \"public_{{run_id}}@example.com\",\n  \"password\": \"Example-Password123!\",\n  \"department\": \"Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('run_id', Date.now().toString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('public_user_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject duplicate username",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/register",
+            "description": "Reject duplicate username. Expected HTTP 409. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Temporary Demo User\",\n  \"username\": \"public_{{run_id}}\",\n  \"email\": \"public_{{run_id}}@example.com\",\n  \"password\": \"Example-Password123!\",\n  \"department\": \"Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 409', function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject invalid email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/register",
+            "description": "Reject invalid email. Expected HTTP 422. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Temporary Demo User\",\n  \"username\": \"public_{{run_id}}\",\n  \"email\": \"invalid-email\",\n  \"password\": \"Example-Password123!\",\n  \"department\": \"Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject privileged public registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/register",
+            "description": "Reject privileged public registration. Expected HTTP 403. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Temporary Demo User\",\n  \"username\": \"public_{{run_id}}\",\n  \"email\": \"public_{{run_id}}@example.com\",\n  \"password\": \"Example-Password123!\",\n  \"department\": \"Demo\",\n  \"role\": \"Security Administrator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/login",
+            "description": "Login admin. Expected HTTP 200. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{admin_username}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) pm.collectionVariables.set('admin_token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login analyst",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/login",
+            "description": "Login analyst. Expected HTTP 200. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{analyst_username}}\",\n  \"password\": \"{{analyst_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) pm.collectionVariables.set('analyst_token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/login",
+            "description": "Login employee. Expected HTTP 200. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{employee_username}}\",\n  \"password\": \"{{employee_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) pm.collectionVariables.set('employee_token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login auditor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/login",
+            "description": "Login auditor. Expected HTTP 200. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{auditor_username}}\",\n  \"password\": \"{{auditor_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) pm.collectionVariables.set('auditor_token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/login",
+            "description": "Reject wrong password. Expected HTTP 401. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{admin_username}}\",\n  \"password\": \"wrong\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject missing token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{users_url}}/Joseph-Ghanem/users",
+            "description": "Reject missing token. Expected HTTP 401. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 401', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "User administration",
+      "item": [
+        {
+          "name": "List users as admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users",
+            "description": "List users as admin. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List users as auditor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users",
+            "description": "List users as auditor. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get own user profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{employee_username}}",
+            "description": "Get own user profile. Expected HTTP 200. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject access to another profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{admin_username}}",
+            "description": "Reject access to another profile. Expected HTTP 403. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "User not found",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/nonexistent_{{run_id}}",
+            "description": "User not found. Expected HTTP 404. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update own profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{employee_id}}",
+            "description": "Update own profile. Expected HTTP 200. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"Demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "View role and permissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{analyst_id}}/permissions",
+            "description": "View role and permissions. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Administrator creates analyst",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/register",
+            "description": "Administrator creates analyst. Expected HTTP 201. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Temporary Demo User\",\n  \"username\": \"managed_{{run_id}}\",\n  \"email\": \"managed_{{run_id}}@example.com\",\n  \"password\": \"Example-Password123!\",\n  \"department\": \"Demo\",\n  \"role\": \"Security Analyst\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('managed_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign auditor role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{managed_id}}/role",
+            "description": "Assign auditor role. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"Auditor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove privileged role",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{managed_id}}/role",
+            "description": "Remove privileged role. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set account Inactive",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{managed_id}}/status",
+            "description": "Set account Inactive. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_status\": \"Inactive\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set account Suspended",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{managed_id}}/status",
+            "description": "Set account Suspended. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_status\": \"Suspended\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set account Active",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{managed_id}}/status",
+            "description": "Set account Active. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_status\": \"Active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject employee user deletion",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{managed_id}}",
+            "description": "Reject employee user deletion. Expected HTTP 403. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete managed demo user",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{managed_id}}",
+            "description": "Delete managed demo user. Expected HTTP 204. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete public demo user or preserve referenced audit history",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{users_url}}/Joseph-Ghanem/users/{{public_user_id}}",
+            "description": "Administrator cleanup of the public demo user. HTTP 204 when unreferenced; HTTP 409 when the asynchronous worker has already stored immutable audit history or notifications referencing this user. Both retain foreign-key integrity. Successful deletion of a different unreferenced account is verified separately."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204 or 409', function () { pm.expect(pm.response.code).to.be.oneOf([204, 409]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Assets",
+      "item": [
+        {
+          "name": "Reject invalid IP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets",
+            "description": "Reject invalid IP. Expected HTTP 422. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Server {{run_id}}\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"999.1.1.1\",\n  \"department\": \"Demo\",\n  \"owner_id\": {{employee_id}},\n  \"criticality\": \"High\",\n  \"status\": \"Active\",\n  \"location\": \"Local demo\",\n  \"operating_system\": \"Linux\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets",
+            "description": "Create asset. Expected HTTP 201. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Server {{run_id}}\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"192.0.2.20\",\n  \"department\": \"Demo\",\n  \"owner_id\": {{employee_id}},\n  \"criticality\": \"High\",\n  \"status\": \"Active\",\n  \"location\": \"Local demo\",\n  \"operating_system\": \"Linux\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('asset_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List assets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets",
+            "description": "List assets. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get specific asset",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/{{asset_id}}",
+            "description": "Get specific asset. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Asset not found",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/2147483647",
+            "description": "Asset not found. Expected HTTP 404. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject employee assets access",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets",
+            "description": "Reject employee assets access. Expected HTTP 403. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search assets by name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/search?name=Postman",
+            "description": "Search assets by name. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search assets by asset_type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/search?asset_type=Server",
+            "description": "Search assets by asset_type. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search assets by ip_address",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/search?ip_address=192.0.2.20",
+            "description": "Search assets by ip_address. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search assets by department",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/search?department=Demo",
+            "description": "Search assets by department. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search assets by criticality",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/search?criticality=High",
+            "description": "Search assets by criticality. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update asset status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/{{asset_id}}",
+            "description": "Update asset status. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Under Maintenance\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject unauthorized asset deletion",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/{{asset_id}}",
+            "description": "Reject unauthorized asset deletion. Expected HTTP 403. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create removable asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets",
+            "description": "Create removable asset. Expected HTTP 201. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Temporary Postman Asset\",\n  \"asset_type\": \"Server\",\n  \"ip_address\": \"192.0.2.20\",\n  \"department\": \"Demo\",\n  \"owner_id\": {{employee_id}},\n  \"criticality\": \"High\",\n  \"status\": \"Active\",\n  \"location\": \"Local demo\",\n  \"operating_system\": \"Linux\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('removable_asset_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete unreferenced asset",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/{{removable_asset_id}}",
+            "description": "Delete unreferenced asset. Expected HTTP 204. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get asset history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/{{asset_id}}/history",
+            "description": "Get asset history. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Incidents and permissions",
+      "item": [
+        {
+          "name": "Create incident as reporter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents",
+            "description": "Create incident as reporter. Expected HTTP 201. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman incident {{run_id}}\",\n  \"description\": \"Synthetic local security incident\",\n  \"category\": \"Unauthorized access\",\n  \"severity\": \"High\",\n  \"reporter_id\": {{employee_id}},\n  \"asset_id\": {{asset_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('incident_id', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject invalid severity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents",
+            "description": "Reject invalid severity. Expected HTTP 422. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman incident {{run_id}}\",\n  \"description\": \"Synthetic local security incident\",\n  \"category\": \"Unauthorized access\",\n  \"severity\": \"Impossible\",\n  \"reporter_id\": {{employee_id}},\n  \"asset_id\": {{asset_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List submitted incidents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents",
+            "description": "List submitted incidents. Expected HTTP 200. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List all incidents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auditor_token}}"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents",
+            "description": "List all incidents. Expected HTTP 200. Runs as auditor; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get incident",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}",
+            "description": "Get incident. Expected HTTP 200. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Incident not found",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/2147483647",
+            "description": "Incident not found. Expected HTTP 404. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject employee assignment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/assign",
+            "description": "Reject employee assignment. Expected HTTP 403. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analyst_id\": {{analyst_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject nonanalyst assignee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/assign",
+            "description": "Reject nonanalyst assignee. Expected HTTP 422. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analyst_id\": {{employee_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 422', function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Assign incident",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/assign",
+            "description": "Assign incident. Expected HTTP 200. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"analyst_id\": {{analyst_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List assigned incidents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents",
+            "description": "List assigned incidents. Expected HTTP 200. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read related asset",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/{{asset_id}}",
+            "description": "Read related asset. Expected HTTP 200. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject skipped lifecycle step",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/status",
+            "description": "Reject skipped lifecycle step. Expected HTTP 409. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 409', function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject employee status change",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/status",
+            "description": "Reject employee status change. Expected HTTP 403. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Under Investigation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 403', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add investigation note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/notes",
+            "description": "Add investigation note. Expected HTTP 201. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Reviewed synthetic local evidence.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Advance to Under Investigation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/status",
+            "description": "Advance to Under Investigation. Expected HTTP 200. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Under Investigation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Advance to Mitigated",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/status",
+            "description": "Advance to Mitigated. Expected HTTP 200. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Mitigated\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Advance to Resolved",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/status",
+            "description": "Advance to Resolved. Expected HTTP 200. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Resolved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Advance to Closed",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/status",
+            "description": "Advance to Closed. Expected HTTP 200. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve final incident and notes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employee_token}}"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}",
+            "description": "Retrieve final incident and notes. Expected HTTP 200. Runs as employee; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject referenced asset deletion",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{assets_url}}/Joseph-Ghanem/assets/{{asset_id}}",
+            "description": "Reject referenced asset deletion. Expected HTTP 409. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 409', function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject note on closed incident",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{analyst_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{incidents_url}}/Joseph-Ghanem/incidents/{{incident_id}}/notes",
+            "description": "Reject note on closed incident. Expected HTTP 409. Runs as analyst; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Should be rejected\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 409', function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,3 @@
-# Service 1: Users Identity
+# Users and Identity
 
-Owner: Joseph Ghanem.
-
-Assignment-confirmed service placeholder. No implementation yet.
+Owner: Joseph Ghanem. Implemented in `main.py`; see the repository README for startup, API documentation, tests, and limitations.

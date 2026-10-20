@@ -1,0 +1,882 @@
+{
+  "captured_at": "2026-10-16T11:41:44.803403+00:00",
+  "scope": "Actual running local services and PostgreSQL; source secrets omitted",
+  "newman": {
+    "requests": {
+      "total": 63,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 65,
+      "pending": 0,
+      "failed": 0
+    },
+    "executions": [
+      {
+        "name": "Login admin",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "name": "Login analyst",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "name": "Login employee",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "name": "Login auditor",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "name": "Reject failed login",
+        "method": "POST",
+        "status": 401
+      },
+      {
+        "name": "Create synthetic reporting asset",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Create synthetic reporting incident",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Create critical vulnerability through Joe API",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Create medium vulnerability through Joe API",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Advance second vulnerability for status grouping",
+        "method": "PUT",
+        "status": 200
+      },
+      {
+        "name": "Create domain threat",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Reject duplicate indicator",
+        "method": "POST",
+        "status": 409
+      },
+      {
+        "name": "Create IPv6 threat",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Create file hash threat",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Reject invalid IP",
+        "method": "POST",
+        "status": 422
+      },
+      {
+        "name": "Reject URL as domain",
+        "method": "POST",
+        "status": 422
+      },
+      {
+        "name": "Reject invalid hash",
+        "method": "POST",
+        "status": 422
+      },
+      {
+        "name": "Reject invalid severity",
+        "method": "POST",
+        "status": 422
+      },
+      {
+        "name": "Reject missing required fields",
+        "method": "POST",
+        "status": 422
+      },
+      {
+        "name": "Reject analyst threat creation",
+        "method": "POST",
+        "status": 403
+      },
+      {
+        "name": "Reject missing authentication",
+        "method": "GET",
+        "status": 401
+      },
+      {
+        "name": "List threats",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Auditor can list threats",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Employee cannot read threats",
+        "method": "GET",
+        "status": 403
+      },
+      {
+        "name": "Retrieve threat",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Missing threat",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "name": "Search threats by type value severity source",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Auditor search denied by selected matrix",
+        "method": "GET",
+        "status": 403
+      },
+      {
+        "name": "Update threat",
+        "method": "PUT",
+        "status": 200
+      },
+      {
+        "name": "Reject analyst update",
+        "method": "PUT",
+        "status": 403
+      },
+      {
+        "name": "Reject empty update",
+        "method": "PUT",
+        "status": 422
+      },
+      {
+        "name": "Create removable threat",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Reject analyst deletion",
+        "method": "DELETE",
+        "status": 403
+      },
+      {
+        "name": "Delete threat",
+        "method": "DELETE",
+        "status": 204
+      },
+      {
+        "name": "Deleted threat is missing",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "name": "Create administrator log",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Reject analyst log creation",
+        "method": "POST",
+        "status": 403
+      },
+      {
+        "name": "Reject invalid log severity",
+        "method": "POST",
+        "status": 422
+      },
+      {
+        "name": "List logs",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Analyst cannot list all logs",
+        "method": "GET",
+        "status": 403
+      },
+      {
+        "name": "Retrieve log",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Missing log",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "name": "Search logs by combined filters",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Analyst can search logs",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Reject invalid search date",
+        "method": "GET",
+        "status": 422
+      },
+      {
+        "name": "Retrieve logs by user",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Create existing user with no personal activity",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Existing user with no logs",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Missing log user",
+        "method": "GET",
+        "status": 404
+      },
+      {
+        "name": "Logs have no update API",
+        "method": "PUT",
+        "status": 405
+      },
+      {
+        "name": "Reject auditor log deletion",
+        "method": "DELETE",
+        "status": 403
+      },
+      {
+        "name": "Delete log as administrator",
+        "method": "DELETE",
+        "status": 204
+      },
+      {
+        "name": "Service audit delivery",
+        "method": "POST",
+        "status": 201
+      },
+      {
+        "name": "Service retry is deduplicated",
+        "method": "POST",
+        "status": 200
+      },
+      {
+        "name": "Conflicting retry key rejected",
+        "method": "POST",
+        "status": 409
+      },
+      {
+        "name": "Generate summary report",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Generate incidents report",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Generate assets report",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Generate threats report",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Generate activity report",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Generate vulnerabilities report from Joe API",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "name": "Reject analyst report access",
+        "method": "GET",
+        "status": 403
+      },
+      {
+        "name": "Reject employee report access",
+        "method": "GET",
+        "status": 403
+      }
+    ]
+  },
+  "database_counts": {
+    "users": 7,
+    "assets": 6,
+    "incidents": 4,
+    "threats": 10,
+    "logs": 252,
+    "vulnerabilities": 5
+  },
+  "database_schema": [
+    {
+      "table_name": "audit_receipts",
+      "column_name": "key",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "audit_receipts",
+      "column_name": "payload_hash",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "audit_receipts",
+      "column_name": "log_id",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "id",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "user_id",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "action",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "timestamp",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "severity",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "related_service",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "logs",
+      "column_name": "original_user_id",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "threats",
+      "column_name": "id",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "threats",
+      "column_name": "threat_type",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "threats",
+      "column_name": "threat_value",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "threats",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "threats",
+      "column_name": "severity",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "threats",
+      "column_name": "source",
+      "data_type": "character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "threats",
+      "column_name": "date_added",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    }
+  ],
+  "database_samples": {
+    "threats": [
+      {
+        "id": 1,
+        "threat_type": "Domain",
+        "threat_value": "1792140525646.example",
+        "severity": "High"
+      },
+      {
+        "id": 3,
+        "threat_type": "IP Address",
+        "threat_value": "2001:db8:875f:12fc:e68c:4ac3:be92:b293",
+        "severity": "High"
+      },
+      {
+        "id": 4,
+        "threat_type": "File Hash",
+        "threat_value": "875f12fce68c4ac3be92b293b1861b6b",
+        "severity": "Medium"
+      },
+      {
+        "id": 8,
+        "threat_type": "Domain",
+        "threat_value": "1792141224542.example",
+        "severity": "High"
+      },
+      {
+        "id": 10,
+        "threat_type": "IP Address",
+        "threat_value": "2001:db8:fff3:dd61:55ee:47a2:944a:633f",
+        "severity": "High"
+      }
+    ],
+    "logs": [
+      {
+        "id": 1,
+        "user_id": 1,
+        "action": "demo_account_created",
+        "description": "",
+        "timestamp": "2026-10-16T08:44:51.153352+00:00"
+      },
+      {
+        "id": 2,
+        "user_id": 2,
+        "action": "demo_account_created",
+        "description": "",
+        "timestamp": "2026-10-16T08:44:51.191160+00:00"
+      },
+      {
+        "id": 3,
+        "user_id": 3,
+        "action": "demo_account_created",
+        "description": "",
+        "timestamp": "2026-10-16T08:44:51.230344+00:00"
+      },
+      {
+        "id": 4,
+        "user_id": 4,
+        "action": "demo_account_created",
+        "description": "",
+        "timestamp": "2026-10-16T08:44:51.269540+00:00"
+      },
+      {
+        "id": 5,
+        "user_id": 1,
+        "action": "login_succeeded",
+        "description": "",
+        "timestamp": "2026-10-16T08:48:45.766644+00:00"
+      }
+    ]
+  },
+  "audit_actions": {
+    "notification_created": 35,
+    "playbook_deleted": 2,
+    "user_deleted": 4,
+    "authentication_rejected": 3,
+    "response_action_updated": 8,
+    "notification_read": 2,
+    "verified_delivery": 3,
+    "threat_updated": 6,
+    "playbook_created": 4,
+    "login_succeeded": 40,
+    "vulnerability_updated": 11,
+    "response_action_added": 4,
+    "notification_deleted": 2,
+    "role_updated": 5,
+    "incident_created": 4,
+    "vulnerability_deleted": 2,
+    "threat_deleted": 6,
+    "threat_created": 16,
+    "vulnerability_created": 7,
+    "login_failed": 6,
+    "user_registered": 7,
+    "permission_denied": 55,
+    "asset_created": 6,
+    "incident_assigned": 1,
+    "delayed_actor_event": 3,
+    "audit_record_deleted": 6,
+    "demo_account_created": 4
+  },
+  "pending_audit_events": 0,
+  "database_update_rejected": true,
+  "reports": {
+    "summary": {
+      "status": 200,
+      "body": {
+        "generated_at": "2026-10-16T11:41:44.443892Z",
+        "users": 7,
+        "assets": 6,
+        "incidents": 4,
+        "open_incidents": 4,
+        "threats": 10,
+        "critical_threats": 0,
+        "recent_activities": [
+          {
+            "id": 258,
+            "user_id": null,
+            "original_user_id": null,
+            "action": "notification_created",
+            "description": "Notification 35",
+            "timestamp": "2026-10-16T11:41:42.867592Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 257,
+            "user_id": null,
+            "original_user_id": null,
+            "action": "notification_created",
+            "description": "Notification 34",
+            "timestamp": "2026-10-16T11:41:42.770278Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 252,
+            "user_id": null,
+            "original_user_id": 11,
+            "action": "delayed_actor_event",
+            "description": "  Original queued event after actor deletion.  ",
+            "timestamp": "2026-10-16T11:41:41.993653Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 256,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "user_deleted",
+            "description": "User 11",
+            "timestamp": "2026-10-16T11:41:41.985187Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 255,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "role_updated",
+            "description": "User 11: Security Analyst",
+            "timestamp": "2026-10-16T11:41:41.972492Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 254,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "user_registered",
+            "description": "User 11",
+            "timestamp": "2026-10-16T11:41:41.957247Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 253,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "login_succeeded",
+            "description": "",
+            "timestamp": "2026-10-16T11:41:41.881641Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 251,
+            "user_id": 2,
+            "original_user_id": 2,
+            "action": "permission_denied",
+            "description": "Permission denied",
+            "timestamp": "2026-10-16T11:41:10.249055Z",
+            "severity": "Warning",
+            "related_service": "reports"
+          },
+          {
+            "id": 250,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "audit_record_deleted",
+            "description": "Administrator deleted audit record 248",
+            "timestamp": "2026-10-16T11:40:59.636275Z",
+            "severity": "Warning",
+            "related_service": "logs"
+          },
+          {
+            "id": 249,
+            "user_id": 2,
+            "original_user_id": 2,
+            "action": "permission_denied",
+            "description": "Permission denied",
+            "timestamp": "2026-10-16T11:40:58.203483Z",
+            "severity": "Warning",
+            "related_service": "logs"
+          }
+        ]
+      }
+    },
+    "incidents": {
+      "status": 200,
+      "body": {
+        "generated_at": "2026-10-16T11:41:44.510665Z",
+        "total_incidents": 4,
+        "by_severity": {
+          "High": 4
+        },
+        "by_status": {
+          "Open": 4
+        }
+      }
+    },
+    "assets": {
+      "status": 200,
+      "body": {
+        "generated_at": "2026-10-16T11:41:44.568695Z",
+        "total_assets": 6,
+        "critical_assets": 3,
+        "by_type": {
+          "Server": 6
+        }
+      }
+    },
+    "threats": {
+      "status": 200,
+      "body": {
+        "generated_at": "2026-10-16T11:41:44.619467Z",
+        "total_threats": 10,
+        "by_severity": {
+          "High": 7,
+          "Medium": 3
+        },
+        "by_type": {
+          "Domain": 4,
+          "File Hash": 3,
+          "IP Address": 3
+        },
+        "recent_threats": [
+          {
+            "id": 17,
+            "threat_type": "File Hash",
+            "threat_value": "25b8489eec974f4db7336531b0e04585",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "Medium",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T11:36:04.103208Z"
+          },
+          {
+            "id": 16,
+            "threat_type": "IP Address",
+            "threat_value": "2001:db8:25b8:489e:ec97:4f4d:b733:6531",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "High",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T11:36:03.893301Z"
+          },
+          {
+            "id": 14,
+            "threat_type": "Domain",
+            "threat_value": "1792150560887.example",
+            "description": "Synthetic indicator reviewed during local testing.",
+            "severity": "High",
+            "source": "Tamer reviewed lab",
+            "date_added": "2026-10-16T11:36:03.529193Z"
+          },
+          {
+            "id": 13,
+            "threat_type": "Domain",
+            "threat_value": "joe-f1a9b725fc.example",
+            "description": "Synthetic local indicator",
+            "severity": "High",
+            "source": "Joe runtime verification",
+            "date_added": "2026-10-16T11:19:54.627534Z"
+          },
+          {
+            "id": 11,
+            "threat_type": "File Hash",
+            "threat_value": "fff3dd6155ee47a2944a633fb9b03121",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "Medium",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T09:00:26.886014Z"
+          },
+          {
+            "id": 10,
+            "threat_type": "IP Address",
+            "threat_value": "2001:db8:fff3:dd61:55ee:47a2:944a:633f",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "High",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T09:00:26.725196Z"
+          },
+          {
+            "id": 8,
+            "threat_type": "Domain",
+            "threat_value": "1792141224542.example",
+            "description": "Synthetic indicator reviewed during local testing.",
+            "severity": "High",
+            "source": "Tamer reviewed lab",
+            "date_added": "2026-10-16T09:00:26.388248Z"
+          },
+          {
+            "id": 4,
+            "threat_type": "File Hash",
+            "threat_value": "875f12fce68c4ac3be92b293b1861b6b",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "Medium",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T08:48:47.965351Z"
+          },
+          {
+            "id": 3,
+            "threat_type": "IP Address",
+            "threat_value": "2001:db8:875f:12fc:e68c:4ac3:be92:b293",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "High",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T08:48:47.803653Z"
+          },
+          {
+            "id": 1,
+            "threat_type": "Domain",
+            "threat_value": "1792140525646.example",
+            "description": "Synthetic indicator reviewed during local testing.",
+            "severity": "High",
+            "source": "Tamer reviewed lab",
+            "date_added": "2026-10-16T08:48:47.417581Z"
+          }
+        ]
+      }
+    },
+    "activity": {
+      "status": 200,
+      "body": {
+        "generated_at": "2026-10-16T11:41:44.693360Z",
+        "total_activities": 252,
+        "login_attempts": 46,
+        "successful_login_attempts": 40,
+        "failed_login_attempts": 6,
+        "most_performed_actions": [
+          {
+            "action": "permission_denied",
+            "count": 55
+          },
+          {
+            "action": "login_succeeded",
+            "count": 40
+          },
+          {
+            "action": "notification_created",
+            "count": 35
+          },
+          {
+            "action": "threat_created",
+            "count": 16
+          },
+          {
+            "action": "vulnerability_updated",
+            "count": 11
+          },
+          {
+            "action": "response_action_updated",
+            "count": 8
+          },
+          {
+            "action": "user_registered",
+            "count": 7
+          },
+          {
+            "action": "vulnerability_created",
+            "count": 7
+          },
+          {
+            "action": "asset_created",
+            "count": 6
+          },
+          {
+            "action": "audit_record_deleted",
+            "count": 6
+          }
+        ]
+      }
+    },
+    "vulnerabilities": {
+      "status": 200,
+      "body": {
+        "generated_at": "2026-10-16T11:41:44.762467Z",
+        "total_vulnerabilities": 5,
+        "by_severity": {
+          "Critical": 2,
+          "High": 2,
+          "Medium": 1
+        },
+        "by_status": {
+          "Closed": 2,
+          "Open": 2,
+          "Under Investigation": 1
+        },
+        "critical_vulnerabilities": 2
+      }
+    }
+  },
+  "delayed_actor_event": {
+    "id": 252,
+    "user_id": null,
+    "original_user_id": 11,
+    "action": "delayed_actor_event",
+    "description": "  Original queued event after actor deletion.  ",
+    "timestamp": "2026-10-16T11:41:41.993653Z",
+    "severity": "Information",
+    "related_service": "users"
+  },
+  "vulnerability_integration": "Live HTTP integration with Joe-Dib/vulnerabilities verified; totals, severity groups, status groups, and critical count match PostgreSQL."
+}

@@ -1,0 +1,679 @@
+{
+  "runner": "Postman Newman in Docker (postman/newman:alpine)",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 110,
+    "responseMin": 26,
+    "responseMax": 726,
+    "responseSd": 117.75746121639656,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1792149479200,
+    "completed": 1792149495128
+  },
+  "failures": 0,
+  "executions": [
+    {
+      "name": "Joe Dib \u2014 Login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Login analyst",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Login employee",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Login auditor",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject incorrect password",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create affected asset",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create vulnerability",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create second vulnerability",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 List vulnerabilities",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve vulnerability",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search by CVE",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search by severity and asset",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search open vulnerabilities",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Missing vulnerability",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee vulnerability access",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject unauthenticated access",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject CVSS outside range",
+      "status": 422,
+      "assertions": [
+        {
+          "name": "HTTP 422",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject skipped vulnerability transition",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Update vulnerability details",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to Under Investigation",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to In Progress",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to Resolved",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Advance vulnerability to Closed",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject analyst vulnerability deletion",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Delete second vulnerability",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Security Alert",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create System Notification",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Threat Alert",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Vulnerability Alert",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create Incident Assignment",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve user notifications",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve notification",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Missing notification",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Mark notification read",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Repeat mark-read preserves timestamp",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search read notifications",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search type and severity",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Search user",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject another user\u2019s notification access",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject auditor mark-read",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee search",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee notification deletion",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Delete notification",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create playbook",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Create second playbook",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 List playbooks",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Missing playbook",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Add response step 1",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Add response step 2",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject duplicate action step",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject out-of-order execution",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject skipped action lifecycle",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 1 In Progress",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 1 Completed",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 2 In Progress",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Step 2 Completed",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Retrieve playbook with history",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject employee playbook access",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Reject analyst playbook deletion",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Delete second playbook",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "failed": false
+        }
+      ]
+    },
+    {
+      "name": "Joe Dib \u2014 Generate integrated vulnerability report",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "failed": false
+        }
+      ]
+    }
+  ]
+}

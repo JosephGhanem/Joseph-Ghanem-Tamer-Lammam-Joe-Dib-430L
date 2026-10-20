@@ -1,0 +1,478 @@
+{
+  "captured_at": "2026-10-16T11:19:59.051891+00:00",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/Joseph-Ghanem/assets",
+      "status": 201,
+      "response": {
+        "name": "Joe runtime synthetic asset",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.79",
+        "operating_system": null,
+        "department": "Lab",
+        "owner_id": 3,
+        "location": null,
+        "criticality": "High",
+        "status": "Active",
+        "id": 5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/Joseph-Ghanem/incidents",
+      "status": 201,
+      "response": {
+        "title": "Joe runtime synthetic incident",
+        "description": "Live integration test",
+        "category": "Malware",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 5,
+        "id": 3,
+        "assigned_analyst_id": null,
+        "status": "Open",
+        "created_at": "2026-10-16T11:19:54.384631Z",
+        "resolved_at": null
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/Joseph-Ghanem/incidents/3/assign",
+      "status": 200,
+      "response": {
+        "title": "Joe runtime synthetic incident",
+        "description": "Live integration test",
+        "category": "Malware",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 5,
+        "id": 3,
+        "assigned_analyst_id": 2,
+        "status": "Open",
+        "created_at": "2026-10-16T11:19:54.384631Z",
+        "resolved_at": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/Tamer-Lammam/threats",
+      "status": 201,
+      "response": {
+        "id": 13,
+        "threat_type": "Domain",
+        "threat_value": "joe-f1a9b725fc.example",
+        "description": "Synthetic local indicator",
+        "severity": "High",
+        "source": "Joe runtime verification",
+        "date_added": "2026-10-16T11:19:54.627534Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/Joe-Dib/vulnerabilities",
+      "status": 201,
+      "response": {
+        "id": 5,
+        "title": "Joe runtime synthetic finding",
+        "description": "Live report-source test",
+        "cve_identifier": "CVE-2026-10002",
+        "cvss_score": "9.0",
+        "severity": "Critical",
+        "asset_id": 5,
+        "discovery_source": "Joe runtime lab",
+        "status": "Open",
+        "created_at": "2026-10-16T11:19:54.679610Z",
+        "resolved_at": null
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/Joseph-Ghanem/users/login",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Invalid credentials or unavailable account"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/Joseph-Ghanem/users/3/role",
+      "status": 200,
+      "response": {
+        "id": 3,
+        "full_name": "Demo Employee",
+        "username": "demo_employee",
+        "email": "demo_employee@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Active",
+        "created_at": "2026-10-16T08:44:51.228339Z",
+        "last_login_at": "2026-10-16T11:19:53.899616Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/Joe-Dib/notifications/search?limit=200",
+      "status": 200,
+      "response": [
+        {
+          "user_id": 3,
+          "title": "Unsuccessful sign-in",
+          "message": "An unsuccessful sign-in was recorded for your account.",
+          "notification_type": "Security Alert",
+          "severity": "High",
+          "id": 1,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:17:59.534285Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Unsuccessful sign-in",
+          "message": "An unsuccessful sign-in was recorded for your account.",
+          "notification_type": "Security Alert",
+          "severity": "High",
+          "id": 2,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:02.055450Z",
+          "read_at": null
+        },
+        {
+          "user_id": 1,
+          "title": "Asset vulnerability discovered",
+          "message": "Vulnerability 1 affects asset 3.",
+          "notification_type": "Vulnerability Alert",
+          "severity": "Critical",
+          "id": 3,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:02.141266Z",
+          "read_at": null
+        },
+        {
+          "user_id": 1,
+          "title": "Asset vulnerability discovered",
+          "message": "Vulnerability 2 affects asset 4.",
+          "notification_type": "Vulnerability Alert",
+          "severity": "Critical",
+          "id": 4,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:02.188812Z",
+          "read_at": null
+        },
+        {
+          "user_id": 1,
+          "title": "Asset vulnerability discovered",
+          "message": "Vulnerability 3 affects asset 4.",
+          "notification_type": "Vulnerability Alert",
+          "severity": "Low",
+          "id": 5,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:02.244196Z",
+          "read_at": null
+        },
+        {
+          "user_id": 1,
+          "title": "Asset vulnerability discovered",
+          "message": "Vulnerability 4 affects asset 3.",
+          "notification_type": "Vulnerability Alert",
+          "severity": "Low",
+          "id": 6,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:03.475208Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Security Alert demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Security Alert",
+          "severity": "Medium",
+          "id": 7,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:05.297618Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "System Notification demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "System Notification",
+          "severity": "Medium",
+          "id": 8,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:05.667594Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Threat Alert demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Threat Alert",
+          "severity": "Medium",
+          "id": 9,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:05.922885Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Vulnerability Alert demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Vulnerability Alert",
+          "severity": "Medium",
+          "id": 10,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:06.145995Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Security Alert demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Security Alert",
+          "severity": "Medium",
+          "id": 12,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:32.241661Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "System Notification demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "System Notification",
+          "severity": "Medium",
+          "id": 13,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:33.744835Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Threat Alert demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Threat Alert",
+          "severity": "Medium",
+          "id": 14,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:35.335719Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Vulnerability Alert demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Vulnerability Alert",
+          "severity": "Medium",
+          "id": 15,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:18:36.898777Z",
+          "read_at": null
+        },
+        {
+          "user_id": 2,
+          "title": "Incident assignment",
+          "message": "Incident 3 has been assigned to you.",
+          "notification_type": "Incident Assignment",
+          "severity": "Medium",
+          "id": 17,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:19:54.937346Z",
+          "read_at": null
+        },
+        {
+          "user_id": 1,
+          "title": "Threat indicator registered",
+          "message": "Threat 13 was added to threat intelligence.",
+          "notification_type": "Threat Alert",
+          "severity": "High",
+          "id": 18,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:19:55.011547Z",
+          "read_at": null
+        },
+        {
+          "user_id": 1,
+          "title": "Asset vulnerability discovered",
+          "message": "Vulnerability 5 affects asset 5.",
+          "notification_type": "Vulnerability Alert",
+          "severity": "Critical",
+          "id": 19,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:19:55.057907Z",
+          "read_at": null
+        },
+        {
+          "user_id": 3,
+          "title": "Unsuccessful sign-in",
+          "message": "An unsuccessful sign-in was recorded for your account.",
+          "notification_type": "Security Alert",
+          "severity": "High",
+          "id": 20,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:19:55.103415Z",
+          "read_at": null
+        },
+        {
+          "user_id": 1,
+          "title": "Account management event",
+          "message": "An account management operation was recorded. Review the security audit for details.",
+          "notification_type": "System Notification",
+          "severity": "Low",
+          "id": 21,
+          "status": "Unread",
+          "created_at": "2026-10-16T11:19:55.153458Z",
+          "read_at": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/Tamer-Lammam/logs/search?related_service=vulnerabilities&action=vulnerability_created&limit=200",
+      "status": 200,
+      "response": [
+        {
+          "id": 95,
+          "user_id": 1,
+          "original_user_id": 1,
+          "action": "vulnerability_created",
+          "description": "Vulnerability 1",
+          "timestamp": "2026-10-16T11:18:01.178631Z",
+          "severity": "Information",
+          "related_service": "vulnerabilities"
+        },
+        {
+          "id": 96,
+          "user_id": 1,
+          "original_user_id": 1,
+          "action": "vulnerability_created",
+          "description": "Vulnerability 2",
+          "timestamp": "2026-10-16T11:18:01.319515Z",
+          "severity": "Information",
+          "related_service": "vulnerabilities"
+        },
+        {
+          "id": 97,
+          "user_id": 1,
+          "original_user_id": 1,
+          "action": "vulnerability_created",
+          "description": "Vulnerability 3",
+          "timestamp": "2026-10-16T11:18:01.562088Z",
+          "severity": "Information",
+          "related_service": "vulnerabilities"
+        },
+        {
+          "id": 102,
+          "user_id": 1,
+          "original_user_id": 1,
+          "action": "vulnerability_created",
+          "description": "Vulnerability 4",
+          "timestamp": "2026-10-16T11:18:02.885581Z",
+          "severity": "Information",
+          "related_service": "vulnerabilities"
+        },
+        {
+          "id": 172,
+          "user_id": 1,
+          "original_user_id": 1,
+          "action": "vulnerability_created",
+          "description": "Vulnerability 5",
+          "timestamp": "2026-10-16T11:19:54.682762Z",
+          "severity": "Information",
+          "related_service": "vulnerabilities"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/Tamer-Lammam/reports/vulnerabilities",
+      "status": 200,
+      "response": {
+        "generated_at": "2026-10-16T11:19:55.668459Z",
+        "total_vulnerabilities": 3,
+        "by_severity": {
+          "Critical": 1,
+          "High": 2
+        },
+        "by_status": {
+          "Closed": 2,
+          "Open": 1
+        },
+        "critical_vulnerabilities": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/Joe-Dib/notifications/user/4",
+      "status": 200,
+      "response": []
+    }
+  ],
+  "delivery": [
+    {
+      "delivered": 11,
+      "failed": 0,
+      "unconfigured": 0
+    },
+    {
+      "delivered": 5,
+      "failed": 0,
+      "unconfigured": 0
+    },
+    {
+      "delivered": 0,
+      "failed": 0,
+      "unconfigured": 0
+    },
+    {
+      "delivered": 0,
+      "failed": 0,
+      "unconfigured": 0
+    }
+  ],
+  "report_matches_postgresql": true,
+  "all_five_notification_types_present": true,
+  "screenshots": [
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL schema",
+      "file": "schema.png",
+      "viewer": "schema.html"
+    },
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL relationships",
+      "file": "relationships.png",
+      "viewer": "relationships.html"
+    },
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL vulnerabilities",
+      "file": "vulnerabilities.png",
+      "viewer": "vulnerabilities.html"
+    },
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL notifications",
+      "file": "notifications.png",
+      "viewer": "notifications.html"
+    },
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL playbooks",
+      "file": "playbooks.png",
+      "viewer": "playbooks.html"
+    },
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL response-actions",
+      "file": "response-actions.png",
+      "viewer": "response-actions.html"
+    },
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL action-history",
+      "file": "action-history.png",
+      "viewer": "action-history.html"
+    },
+    {
+      "caption": "Joe Dib \u2014 PostgreSQL delivery",
+      "file": "delivery.png",
+      "viewer": "delivery.html"
+    }
+  ]
+}

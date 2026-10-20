@@ -1,0 +1,108 @@
+{
+  "name": "Joe local template \u2014 fill private credentials",
+  "values": [
+    {
+      "key": "users_url",
+      "value": "http://127.0.0.1:8001",
+      "enabled": true
+    },
+    {
+      "key": "assets_url",
+      "value": "http://127.0.0.1:8002",
+      "enabled": true
+    },
+    {
+      "key": "vulnerabilities_url",
+      "value": "http://127.0.0.1:8007",
+      "enabled": true
+    },
+    {
+      "key": "notifications_url",
+      "value": "http://127.0.0.1:8008",
+      "enabled": true
+    },
+    {
+      "key": "playbooks_url",
+      "value": "http://127.0.0.1:8009",
+      "enabled": true
+    },
+    {
+      "key": "reports_url",
+      "value": "http://127.0.0.1:8006",
+      "enabled": true
+    },
+    {
+      "key": "admin_username",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "admin_password",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "admin_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "analyst_username",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "analyst_password",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "analyst_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "employee_username",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "employee_password",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "employee_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "auditor_username",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "auditor_password",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "auditor_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

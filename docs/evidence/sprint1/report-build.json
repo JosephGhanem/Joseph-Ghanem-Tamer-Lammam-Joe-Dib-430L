@@ -1,0 +1,57 @@
+{
+  "preset": "compact_reference_guide",
+  "cover": "editorial_cover",
+  "planned_pages": 111,
+  "figures": 150,
+  "contents": [
+    [
+      "1. Title Page (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      1
+    ],
+    [
+      "2. Contents (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      2
+    ],
+    [
+      "3. Introduction (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      3
+    ],
+    [
+      "4. System Architecture (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      4
+    ],
+    [
+      "5. Implementation Details (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      5
+    ],
+    [
+      "6. Database Design (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      14
+    ],
+    [
+      "7. Error Handling and Validation (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      41
+    ],
+    [
+      "8. API Documentation (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      47
+    ],
+    [
+      "9. Authentication and Authorization (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      102
+    ],
+    [
+      "10. GitHub and Version Control (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      107
+    ],
+    [
+      "11. References and AI Assistance (Joseph Ghanem; Tamer Lammam; Joe Dib)",
+      111
+    ]
+  ],
+  "rendered_pages": 111,
+  "all_pages_visually_reviewed": true,
+  "contents_page_numbers_verified": true,
+  "reviewed_at": "2026-10-20T08:57:21.380681+00:00",
+  "document_sha256": "6fc881cc6663b26e02ab49c7ba2cc664810ec05839fdc842c095472b0f357547"
+}

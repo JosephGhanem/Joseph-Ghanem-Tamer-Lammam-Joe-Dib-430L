@@ -1,0 +1,435 @@
+{
+  "source": "Inspection of the actual migrated local project database",
+  "tables": {
+    "alembic_version": {
+      "columns": [
+        {
+          "name": "version_num",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "version_num"
+      ],
+      "foreign_keys": []
+    },
+    "integration_outbox": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "target",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "source_service",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "payload",
+          "type": "JSON",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "delivered_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "attempts",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "last_error",
+          "type": "VARCHAR(200)",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "users": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "full_name",
+          "type": "VARCHAR(150)",
+          "nullable": false
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(254)",
+          "nullable": false
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "nullable": false
+        },
+        {
+          "name": "department",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "account_status",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "last_login_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": []
+    },
+    "asset_history": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "asset_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "actor_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(20)",
+          "nullable": false
+        },
+        {
+          "name": "snapshot",
+          "type": "JSON",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "actor_id"
+          ],
+          "references": "users",
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "assets": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(150)",
+          "nullable": false
+        },
+        {
+          "name": "asset_type",
+          "type": "VARCHAR(30)",
+          "nullable": false
+        },
+        {
+          "name": "ip_address",
+          "type": "VARCHAR(45)",
+          "nullable": false
+        },
+        {
+          "name": "operating_system",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "department",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "owner_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(200)",
+          "nullable": true
+        },
+        {
+          "name": "criticality",
+          "type": "VARCHAR(15)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(25)",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "owner_id"
+          ],
+          "references": "users",
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "incidents": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "severity",
+          "type": "VARCHAR(15)",
+          "nullable": false
+        },
+        {
+          "name": "reporter_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "asset_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "assigned_analyst_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(25)",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "resolved_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "asset_id"
+          ],
+          "references": "assets",
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "columns": [
+            "assigned_analyst_id"
+          ],
+          "references": "users",
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "columns": [
+            "reporter_id"
+          ],
+          "references": "users",
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "investigation_notes": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "incident_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "analyst_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "analyst_id"
+          ],
+          "references": "users",
+          "referenced_columns": [
+            "id"
+          ]
+        },
+        {
+          "columns": [
+            "incident_id"
+          ],
+          "references": "incidents",
+          "referenced_columns": [
+            "id"
+          ]
+        }
+      ]
+    }
+  },
+  "record_counts": {
+    "users": 5,
+    "assets": 7,
+    "incidents": 7,
+    "investigation_notes": 7,
+    "integration_outbox": 191
+  },
+  "pending_outbox_events": 191,
+  "synthetic_incidents": [
+    {
+      "id": 1,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:00:47.740110+03:00"
+    },
+    {
+      "id": 2,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:03:28.191581+03:00"
+    },
+    {
+      "id": 3,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:06:30.938708+03:00"
+    },
+    {
+      "id": 4,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:10:05.521771+03:00"
+    },
+    {
+      "id": 5,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:10:08.002166+03:00"
+    },
+    {
+      "id": 6,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:52:32.412932+03:00"
+    },
+    {
+      "id": 7,
+      "status": "Closed",
+      "assigned_analyst_id": 2,
+      "resolved_at": "2026-10-15T12:54:33.675234+03:00"
+    }
+  ]
+}

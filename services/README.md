@@ -1,3 +1,3 @@
 # Services
 
-Nine independent service directories are named from the official assignment. Each will run its own FastAPI application and communicate through API calls. Joseph owns services 1–3; services 4–9 remain unimplemented teammate placeholders.
+Joseph owns Users and Identity, Assets, and Incidents. Tamer owns Threat Intelligence, Audit Logging, and Reports; these are implemented as independent FastAPI applications in an AI-assisted draft for student review. Joe's Vulnerabilities, Notifications, and Playbooks are now implemented and integrated on this branch. Tamer’s vulnerability report reads Joe’s live API. See `docs/integration-contracts.md` and `docs/tamer-implementation.md` for handoff contracts and actual verification scope.

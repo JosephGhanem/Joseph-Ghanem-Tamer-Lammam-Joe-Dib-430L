@@ -1,0 +1,895 @@
+{
+  "source": "Unmodified pixel crops from real Swagger UI executions. Bearer credentials and curl commands are outside all response crops. Request-body images are separate.",
+  "captures": [
+    {
+      "caption": "Tamer Lammam \u2014 Create threat",
+      "service": "threats",
+      "method": "POST",
+      "route": "/Tamer-Lammam/threats",
+      "role": "admin",
+      "status": 201,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "capture-fa622ce77ddf.example",
+        "description": "Synthetic screenshot verification indicator.",
+        "severity": "High",
+        "source": "Tamer screenshot lab"
+      },
+      "parameters": {},
+      "request_file": "01-create-threat-request.png",
+      "response_file": "01-create-threat-response.png",
+      "response": {
+        "id": 21,
+        "threat_type": "Domain",
+        "threat_value": "capture-fa622ce77ddf.example",
+        "description": "Synthetic screenshot verification indicator.",
+        "severity": "High",
+        "source": "Tamer screenshot lab",
+        "date_added": "2026-10-16T11:40:34.093719Z"
+      },
+      "captured_at": "2026-10-16T11:40:34.279689+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 List threats",
+      "service": "threats",
+      "method": "GET",
+      "route": "/Tamer-Lammam/threats",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "limit": 2
+      },
+      "request_file": null,
+      "response_file": "02-list-threats-response.png",
+      "response": [
+        {
+          "id": 1,
+          "threat_type": "Domain",
+          "threat_value": "1792140525646.example",
+          "description": "Synthetic indicator reviewed during local testing.",
+          "severity": "High",
+          "source": "Tamer reviewed lab",
+          "date_added": "2026-10-16T08:48:47.417581Z"
+        },
+        {
+          "id": 3,
+          "threat_type": "IP Address",
+          "threat_value": "2001:db8:875f:12fc:e68c:4ac3:be92:b293",
+          "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+          "severity": "High",
+          "source": "Tamer local verification",
+          "date_added": "2026-10-16T08:48:47.803653Z"
+        }
+      ],
+      "captured_at": "2026-10-16T11:40:35.822551+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Retrieve threat",
+      "service": "threats",
+      "method": "GET",
+      "route": "/Tamer-Lammam/threats/{threat_id}",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "threat_id": 21
+      },
+      "request_file": null,
+      "response_file": "03-retrieve-threat-response.png",
+      "response": {
+        "id": 21,
+        "threat_type": "Domain",
+        "threat_value": "capture-fa622ce77ddf.example",
+        "description": "Synthetic screenshot verification indicator.",
+        "severity": "High",
+        "source": "Tamer screenshot lab",
+        "date_added": "2026-10-16T11:40:34.093719Z"
+      },
+      "captured_at": "2026-10-16T11:40:37.307484+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Search threats",
+      "service": "threats",
+      "method": "GET",
+      "route": "/Tamer-Lammam/threats/search",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "threat_type": "Domain",
+        "source": "Tamer screenshot lab",
+        "limit": 2
+      },
+      "request_file": null,
+      "response_file": "04-search-threats-response.png",
+      "response": [
+        {
+          "id": 21,
+          "threat_type": "Domain",
+          "threat_value": "capture-fa622ce77ddf.example",
+          "description": "Synthetic screenshot verification indicator.",
+          "severity": "High",
+          "source": "Tamer screenshot lab",
+          "date_added": "2026-10-16T11:40:34.093719Z"
+        }
+      ],
+      "captured_at": "2026-10-16T11:40:38.761858+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Update threat",
+      "service": "threats",
+      "method": "PUT",
+      "route": "/Tamer-Lammam/threats/{threat_id}",
+      "role": "admin",
+      "status": 200,
+      "request": {
+        "severity": "Critical",
+        "description": "Reviewed synthetic indicator"
+      },
+      "parameters": {
+        "threat_id": 21
+      },
+      "request_file": "05-update-threat-request.png",
+      "response_file": "05-update-threat-response.png",
+      "response": {
+        "id": 21,
+        "threat_type": "Domain",
+        "threat_value": "capture-fa622ce77ddf.example",
+        "description": "Reviewed synthetic indicator",
+        "severity": "Critical",
+        "source": "Tamer screenshot lab",
+        "date_added": "2026-10-16T11:40:34.093719Z"
+      },
+      "captured_at": "2026-10-16T11:40:40.258931+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Reject duplicate indicator",
+      "service": "threats",
+      "method": "POST",
+      "route": "/Tamer-Lammam/threats",
+      "role": "admin",
+      "status": 409,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "capture-fa622ce77ddf.example",
+        "description": "Synthetic screenshot verification indicator.",
+        "severity": "High",
+        "source": "Tamer screenshot lab"
+      },
+      "parameters": {},
+      "request_file": "06-reject-duplicate-indicator-request.png",
+      "response_file": "06-reject-duplicate-indicator-response.png",
+      "response": {
+        "status": "error",
+        "message": "A threat with this type and normalized value already exists"
+      },
+      "captured_at": "2026-10-16T11:40:41.770475+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Reject invalid IP",
+      "service": "threats",
+      "method": "POST",
+      "route": "/Tamer-Lammam/threats",
+      "role": "admin",
+      "status": 422,
+      "request": {
+        "threat_type": "IP Address",
+        "threat_value": "999.1.1.1",
+        "description": "Synthetic screenshot verification indicator.",
+        "severity": "High",
+        "source": "Tamer screenshot lab"
+      },
+      "parameters": {},
+      "request_file": "07-reject-invalid-ip-request.png",
+      "response_file": "07-reject-invalid-ip-response.png",
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body",
+            "message": "Value error, '999.1.1.1' does not appear to be an IPv4 or IPv6 address"
+          }
+        ]
+      },
+      "captured_at": "2026-10-16T11:40:43.309046+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Reject analyst threat deletion",
+      "service": "threats",
+      "method": "DELETE",
+      "route": "/Tamer-Lammam/threats/{threat_id}",
+      "role": "analyst",
+      "status": 403,
+      "request": null,
+      "parameters": {
+        "threat_id": 21
+      },
+      "request_file": null,
+      "response_file": "08-reject-analyst-threat-deletion-response.png",
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "captured_at": "2026-10-16T11:40:44.686130+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Delete threat",
+      "service": "threats",
+      "method": "DELETE",
+      "route": "/Tamer-Lammam/threats/{threat_id}",
+      "role": "admin",
+      "status": 204,
+      "request": null,
+      "parameters": {
+        "threat_id": 21
+      },
+      "request_file": null,
+      "response_file": "09-delete-threat-response.png",
+      "response": null,
+      "captured_at": "2026-10-16T11:40:46.154826+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Create audit record",
+      "service": "logs",
+      "method": "POST",
+      "route": "/Tamer-Lammam/logs",
+      "role": "admin",
+      "status": 201,
+      "request": {
+        "user_id": 3,
+        "action": "screenshot_review",
+        "description": "Synthetic record created by the administrator during actual execution.",
+        "severity": "Information",
+        "related_service": "tamer_screenshots"
+      },
+      "parameters": {},
+      "request_file": "10-create-audit-record-request.png",
+      "response_file": "10-create-audit-record-response.png",
+      "response": {
+        "id": 248,
+        "user_id": 3,
+        "original_user_id": 3,
+        "action": "screenshot_review",
+        "description": "Synthetic record created by the administrator during actual execution.",
+        "timestamp": "2026-10-16T11:40:47.572473Z",
+        "severity": "Information",
+        "related_service": "tamer_screenshots"
+      },
+      "captured_at": "2026-10-16T11:40:47.730749+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 List audit logs",
+      "service": "logs",
+      "method": "GET",
+      "route": "/Tamer-Lammam/logs",
+      "role": "auditor",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "limit": 2
+      },
+      "request_file": null,
+      "response_file": "11-list-audit-logs-response.png",
+      "response": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "original_user_id": null,
+          "action": "demo_account_created",
+          "description": "",
+          "timestamp": "2026-10-16T08:44:51.153352Z",
+          "severity": "Information",
+          "related_service": "users"
+        },
+        {
+          "id": 2,
+          "user_id": 2,
+          "original_user_id": null,
+          "action": "demo_account_created",
+          "description": "",
+          "timestamp": "2026-10-16T08:44:51.191160Z",
+          "severity": "Information",
+          "related_service": "users"
+        }
+      ],
+      "captured_at": "2026-10-16T11:40:49.212560+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Retrieve audit record",
+      "service": "logs",
+      "method": "GET",
+      "route": "/Tamer-Lammam/logs/{log_id}",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "log_id": 248
+      },
+      "request_file": null,
+      "response_file": "12-retrieve-audit-record-response.png",
+      "response": {
+        "id": 248,
+        "user_id": 3,
+        "original_user_id": 3,
+        "action": "screenshot_review",
+        "description": "Synthetic record created by the administrator during actual execution.",
+        "timestamp": "2026-10-16T11:40:47.572473Z",
+        "severity": "Information",
+        "related_service": "tamer_screenshots"
+      },
+      "captured_at": "2026-10-16T11:40:50.662231+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Search audit logs",
+      "service": "logs",
+      "method": "GET",
+      "route": "/Tamer-Lammam/logs/search",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "action": "screenshot_review",
+        "limit": 2
+      },
+      "request_file": null,
+      "response_file": "13-search-audit-logs-response.png",
+      "response": [
+        {
+          "id": 248,
+          "user_id": 3,
+          "original_user_id": 3,
+          "action": "screenshot_review",
+          "description": "Synthetic record created by the administrator during actual execution.",
+          "timestamp": "2026-10-16T11:40:47.572473Z",
+          "severity": "Information",
+          "related_service": "tamer_screenshots"
+        }
+      ],
+      "captured_at": "2026-10-16T11:40:52.161320+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Retrieve logs by user",
+      "service": "logs",
+      "method": "GET",
+      "route": "/Tamer-Lammam/logs/user/{user_id}",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "user_id": 3,
+        "limit": 2
+      },
+      "request_file": null,
+      "response_file": "14-retrieve-logs-by-user-response.png",
+      "response": [
+        {
+          "id": 3,
+          "user_id": 3,
+          "original_user_id": null,
+          "action": "demo_account_created",
+          "description": "",
+          "timestamp": "2026-10-16T08:44:51.230344Z",
+          "severity": "Information",
+          "related_service": "users"
+        },
+        {
+          "id": 7,
+          "user_id": 3,
+          "original_user_id": null,
+          "action": "login_succeeded",
+          "description": "",
+          "timestamp": "2026-10-16T08:48:46.198882Z",
+          "severity": "Information",
+          "related_service": "users"
+        }
+      ],
+      "captured_at": "2026-10-16T11:40:53.743093+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Automatic failed login logs",
+      "service": "logs",
+      "method": "GET",
+      "route": "/Tamer-Lammam/logs/search",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "action": "login_failed",
+        "limit": 2
+      },
+      "request_file": null,
+      "response_file": "15-automatic-failed-login-logs-response.png",
+      "response": [
+        {
+          "id": 9,
+          "user_id": 3,
+          "original_user_id": null,
+          "action": "login_failed",
+          "description": "Invalid credentials or unavailable account",
+          "timestamp": "2026-10-16T08:48:46.639067Z",
+          "severity": "Warning",
+          "related_service": "users"
+        },
+        {
+          "id": 53,
+          "user_id": 3,
+          "original_user_id": 3,
+          "action": "login_failed",
+          "description": "Invalid credentials or unavailable account",
+          "timestamp": "2026-10-16T09:00:25.551218Z",
+          "severity": "Warning",
+          "related_service": "users"
+        }
+      ],
+      "captured_at": "2026-10-16T11:40:55.216165+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Automatic permission violation logs",
+      "service": "logs",
+      "method": "GET",
+      "route": "/Tamer-Lammam/logs/search",
+      "role": "admin",
+      "status": 200,
+      "request": null,
+      "parameters": {
+        "action": "permission_denied",
+        "limit": 2
+      },
+      "request_file": null,
+      "response_file": "16-automatic-permission-violation-logs-response.png",
+      "response": [
+        {
+          "id": 15,
+          "user_id": 2,
+          "original_user_id": null,
+          "action": "permission_denied",
+          "description": "Permission denied",
+          "timestamp": "2026-10-16T08:48:49.042791Z",
+          "severity": "Warning",
+          "related_service": "threats"
+        },
+        {
+          "id": 17,
+          "user_id": 3,
+          "original_user_id": null,
+          "action": "permission_denied",
+          "description": "Permission denied",
+          "timestamp": "2026-10-16T08:48:49.777803Z",
+          "severity": "Warning",
+          "related_service": "threats"
+        }
+      ],
+      "captured_at": "2026-10-16T11:40:56.878181+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Reject analyst log deletion",
+      "service": "logs",
+      "method": "DELETE",
+      "route": "/Tamer-Lammam/logs/{log_id}",
+      "role": "analyst",
+      "status": 403,
+      "request": null,
+      "parameters": {
+        "log_id": 248
+      },
+      "request_file": null,
+      "response_file": "17-reject-analyst-log-deletion-response.png",
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "captured_at": "2026-10-16T11:40:58.288333+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Delete audit record",
+      "service": "logs",
+      "method": "DELETE",
+      "route": "/Tamer-Lammam/logs/{log_id}",
+      "role": "admin",
+      "status": 204,
+      "request": null,
+      "parameters": {
+        "log_id": 248
+      },
+      "request_file": null,
+      "response_file": "18-delete-audit-record-response.png",
+      "response": null,
+      "captured_at": "2026-10-16T11:40:59.734661+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Generate summary report",
+      "service": "reports",
+      "method": "GET",
+      "route": "/Tamer-Lammam/reports/summary",
+      "role": "auditor",
+      "status": 200,
+      "request": null,
+      "parameters": {},
+      "request_file": null,
+      "response_file": "19-generate-summary-report-response.png",
+      "response": {
+        "generated_at": "2026-10-16T11:41:01.390317Z",
+        "users": 7,
+        "assets": 6,
+        "incidents": 4,
+        "open_incidents": 4,
+        "threats": 10,
+        "critical_threats": 0,
+        "recent_activities": [
+          {
+            "id": 250,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "audit_record_deleted",
+            "description": "Administrator deleted audit record 248",
+            "timestamp": "2026-10-16T11:40:59.636275Z",
+            "severity": "Warning",
+            "related_service": "logs"
+          },
+          {
+            "id": 249,
+            "user_id": 2,
+            "original_user_id": 2,
+            "action": "permission_denied",
+            "description": "Permission denied",
+            "timestamp": "2026-10-16T11:40:58.203483Z",
+            "severity": "Warning",
+            "related_service": "logs"
+          },
+          {
+            "id": 247,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "threat_deleted",
+            "description": "Threat 21",
+            "timestamp": "2026-10-16T11:40:46.066979Z",
+            "severity": "Information",
+            "related_service": "threats"
+          },
+          {
+            "id": 246,
+            "user_id": 2,
+            "original_user_id": 2,
+            "action": "permission_denied",
+            "description": "Permission denied",
+            "timestamp": "2026-10-16T11:40:44.605304Z",
+            "severity": "Warning",
+            "related_service": "threats"
+          },
+          {
+            "id": 245,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "threat_updated",
+            "description": "Threat 21",
+            "timestamp": "2026-10-16T11:40:40.117534Z",
+            "severity": "Information",
+            "related_service": "threats"
+          },
+          {
+            "id": 244,
+            "user_id": null,
+            "original_user_id": null,
+            "action": "notification_created",
+            "description": "Notification 33",
+            "timestamp": "2026-10-16T11:40:34.893976Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 243,
+            "user_id": 1,
+            "original_user_id": 1,
+            "action": "threat_created",
+            "description": "Threat 21",
+            "timestamp": "2026-10-16T11:40:34.098043Z",
+            "severity": "Information",
+            "related_service": "threats"
+          },
+          {
+            "id": 242,
+            "user_id": 4,
+            "original_user_id": 4,
+            "action": "login_succeeded",
+            "description": "",
+            "timestamp": "2026-10-16T11:40:31.663798Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 241,
+            "user_id": 3,
+            "original_user_id": 3,
+            "action": "login_succeeded",
+            "description": "",
+            "timestamp": "2026-10-16T11:40:31.618137Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 240,
+            "user_id": 2,
+            "original_user_id": 2,
+            "action": "login_succeeded",
+            "description": "",
+            "timestamp": "2026-10-16T11:40:31.565339Z",
+            "severity": "Information",
+            "related_service": "users"
+          }
+        ]
+      },
+      "captured_at": "2026-10-16T11:41:01.502846+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Generate incidents report",
+      "service": "reports",
+      "method": "GET",
+      "route": "/Tamer-Lammam/reports/incidents",
+      "role": "auditor",
+      "status": 200,
+      "request": null,
+      "parameters": {},
+      "request_file": null,
+      "response_file": "20-generate-incidents-report-response.png",
+      "response": {
+        "generated_at": "2026-10-16T11:41:02.885344Z",
+        "total_incidents": 4,
+        "by_severity": {
+          "High": 4
+        },
+        "by_status": {
+          "Open": 4
+        }
+      },
+      "captured_at": "2026-10-16T11:41:02.973488+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Generate assets report",
+      "service": "reports",
+      "method": "GET",
+      "route": "/Tamer-Lammam/reports/assets",
+      "role": "auditor",
+      "status": 200,
+      "request": null,
+      "parameters": {},
+      "request_file": null,
+      "response_file": "21-generate-assets-report-response.png",
+      "response": {
+        "generated_at": "2026-10-16T11:41:04.296474Z",
+        "total_assets": 6,
+        "critical_assets": 3,
+        "by_type": {
+          "Server": 6
+        }
+      },
+      "captured_at": "2026-10-16T11:41:04.371564+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Generate threats report",
+      "service": "reports",
+      "method": "GET",
+      "route": "/Tamer-Lammam/reports/threats",
+      "role": "auditor",
+      "status": 200,
+      "request": null,
+      "parameters": {},
+      "request_file": null,
+      "response_file": "22-generate-threats-report-response.png",
+      "response": {
+        "generated_at": "2026-10-16T11:41:05.849262Z",
+        "total_threats": 10,
+        "by_severity": {
+          "High": 7,
+          "Medium": 3
+        },
+        "by_type": {
+          "Domain": 4,
+          "File Hash": 3,
+          "IP Address": 3
+        },
+        "recent_threats": [
+          {
+            "id": 17,
+            "threat_type": "File Hash",
+            "threat_value": "25b8489eec974f4db7336531b0e04585",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "Medium",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T11:36:04.103208Z"
+          },
+          {
+            "id": 16,
+            "threat_type": "IP Address",
+            "threat_value": "2001:db8:25b8:489e:ec97:4f4d:b733:6531",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "High",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T11:36:03.893301Z"
+          },
+          {
+            "id": 14,
+            "threat_type": "Domain",
+            "threat_value": "1792150560887.example",
+            "description": "Synthetic indicator reviewed during local testing.",
+            "severity": "High",
+            "source": "Tamer reviewed lab",
+            "date_added": "2026-10-16T11:36:03.529193Z"
+          },
+          {
+            "id": 13,
+            "threat_type": "Domain",
+            "threat_value": "joe-f1a9b725fc.example",
+            "description": "Synthetic local indicator",
+            "severity": "High",
+            "source": "Joe runtime verification",
+            "date_added": "2026-10-16T11:19:54.627534Z"
+          },
+          {
+            "id": 11,
+            "threat_type": "File Hash",
+            "threat_value": "fff3dd6155ee47a2944a633fb9b03121",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "Medium",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T09:00:26.886014Z"
+          },
+          {
+            "id": 10,
+            "threat_type": "IP Address",
+            "threat_value": "2001:db8:fff3:dd61:55ee:47a2:944a:633f",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "High",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T09:00:26.725196Z"
+          },
+          {
+            "id": 8,
+            "threat_type": "Domain",
+            "threat_value": "1792141224542.example",
+            "description": "Synthetic indicator reviewed during local testing.",
+            "severity": "High",
+            "source": "Tamer reviewed lab",
+            "date_added": "2026-10-16T09:00:26.388248Z"
+          },
+          {
+            "id": 4,
+            "threat_type": "File Hash",
+            "threat_value": "875f12fce68c4ac3be92b293b1861b6b",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "Medium",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T08:48:47.965351Z"
+          },
+          {
+            "id": 3,
+            "threat_type": "IP Address",
+            "threat_value": "2001:db8:875f:12fc:e68c:4ac3:be92:b293",
+            "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+            "severity": "High",
+            "source": "Tamer local verification",
+            "date_added": "2026-10-16T08:48:47.803653Z"
+          },
+          {
+            "id": 1,
+            "threat_type": "Domain",
+            "threat_value": "1792140525646.example",
+            "description": "Synthetic indicator reviewed during local testing.",
+            "severity": "High",
+            "source": "Tamer reviewed lab",
+            "date_added": "2026-10-16T08:48:47.417581Z"
+          }
+        ]
+      },
+      "captured_at": "2026-10-16T11:41:06.025119+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Generate activity report",
+      "service": "reports",
+      "method": "GET",
+      "route": "/Tamer-Lammam/reports/activity",
+      "role": "auditor",
+      "status": 200,
+      "request": null,
+      "parameters": {},
+      "request_file": null,
+      "response_file": "23-generate-activity-report-response.png",
+      "response": {
+        "generated_at": "2026-10-16T11:41:07.466277Z",
+        "total_activities": 244,
+        "login_attempts": 45,
+        "successful_login_attempts": 39,
+        "failed_login_attempts": 6,
+        "most_performed_actions": [
+          {
+            "action": "permission_denied",
+            "count": 54
+          },
+          {
+            "action": "login_succeeded",
+            "count": 39
+          },
+          {
+            "action": "notification_created",
+            "count": 33
+          },
+          {
+            "action": "threat_created",
+            "count": 16
+          },
+          {
+            "action": "vulnerability_updated",
+            "count": 11
+          },
+          {
+            "action": "response_action_updated",
+            "count": 8
+          },
+          {
+            "action": "vulnerability_created",
+            "count": 7
+          },
+          {
+            "action": "asset_created",
+            "count": 6
+          },
+          {
+            "action": "audit_record_deleted",
+            "count": 6
+          },
+          {
+            "action": "login_failed",
+            "count": 6
+          }
+        ]
+      },
+      "captured_at": "2026-10-16T11:41:07.552372+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Generate vulnerabilities report",
+      "service": "reports",
+      "method": "GET",
+      "route": "/Tamer-Lammam/reports/vulnerabilities",
+      "role": "auditor",
+      "status": 200,
+      "request": null,
+      "parameters": {},
+      "request_file": null,
+      "response_file": "24-generate-vulnerabilities-report-response.png",
+      "response": {
+        "generated_at": "2026-10-16T11:41:08.878284Z",
+        "total_vulnerabilities": 5,
+        "by_severity": {
+          "Critical": 2,
+          "High": 2,
+          "Medium": 1
+        },
+        "by_status": {
+          "Closed": 2,
+          "Open": 2,
+          "Under Investigation": 1
+        },
+        "critical_vulnerabilities": 2
+      },
+      "captured_at": "2026-10-16T11:41:08.957371+00:00"
+    },
+    {
+      "caption": "Tamer Lammam \u2014 Reject analyst report access",
+      "service": "reports",
+      "method": "GET",
+      "route": "/Tamer-Lammam/reports/summary",
+      "role": "analyst",
+      "status": 403,
+      "request": null,
+      "parameters": {},
+      "request_file": null,
+      "response_file": "25-reject-analyst-report-access-response.png",
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "captured_at": "2026-10-16T11:41:10.336968+00:00"
+    }
+  ]
+}

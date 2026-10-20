@@ -1,6 +1,6 @@
 {
   "result": "passed",
-  "executed_at": "2026-10-17T09:17:08.405209+00:00",
+  "executed_at": "2026-10-20T08:25:47.805690+00:00",
   "database_timezone": "Asia/Beirut",
   "services": [
     "users",
@@ -58,6 +58,51 @@
       "name": "playbooks: GET /health",
       "status": 200,
       "expected": 200
+    },
+    {
+      "name": "users: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "assets: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "incidents: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "threats: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "logs: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "reports: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "vulnerabilities: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "notifications: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "name": "playbooks: missing authentication is rejected and audited",
+      "status": 401,
+      "expected": 401
     },
     {
       "name": "users: POST /users/login",
@@ -314,9 +359,10 @@
     "assets": 1,
     "incidents": 1,
     "vulnerabilities": 1,
-    "logs": 37
+    "logs": 46
   },
   "all_five_notification_types_delivered": true,
   "notification_recovery_verified": true,
-  "identity_outage_rejected": true
+  "identity_outage_rejected": true,
+  "authentication_denials_audited_in_all_nine_services": true
 }

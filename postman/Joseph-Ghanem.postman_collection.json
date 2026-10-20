@@ -822,7 +822,7 @@
           ]
         },
         {
-          "name": "Delete public demo user",
+          "name": "Delete public demo user or preserve referenced audit history",
           "request": {
             "method": "DELETE",
             "header": [
@@ -832,7 +832,7 @@
               }
             ],
             "url": "{{users_url}}/Joseph-Ghanem/users/{{public_user_id}}",
-            "description": "Delete public demo user. Expected HTTP 204. Runs as admin; credentials and IDs are loaded from your private local environment. Run the collection in order against the local services. Synthetic demo data only."
+            "description": "Administrator cleanup of the public demo user. HTTP 204 when unreferenced; HTTP 409 when the asynchronous worker has already stored immutable audit history or notifications referencing this user. Both retain foreign-key integrity. Successful deletion of a different unreferenced account is verified separately."
           },
           "event": [
             {
@@ -840,7 +840,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Expected status 204', function () { pm.response.to.have.status(204); });"
+                  "pm.test('Expected status 204 or 409', function () { pm.expect(pm.response.code).to.be.oneOf([204, 409]); });"
                 ]
               }
             }

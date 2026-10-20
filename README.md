@@ -2,9 +2,13 @@
 
 A personal group project by Joseph Ghanem, Tamer Lammam, and Joe Dib. The supplied Sprint 1 document is the functional reference. The existing repository name is retained.
 
-All nine independent FastAPI services are implemented. Joe's Vulnerabilities, Notifications, and Playbooks extend Joseph's identity/assets/incidents and Tamer's threats/audit/reports. Joe's work is an AI-assisted draft for student review, adaptation, and demonstration, with all 18 required endpoints, PostgreSQL persistence, event delivery, and a working vulnerability-report source. See [Joe's implementation notes](docs/joe-implementation.md), [API reference](docs/joe-api-reference.md), [61-request Postman collection](postman/Joe-Dib.postman_collection.json), [56 Swagger cases](docs/evidence/joe-services/README.md), and [database/integration evidence](docs/evidence/joe-runtime/README.md).
+All nine independent FastAPI services are implemented with the agreed split: Joseph Ghanem owns Users/Assets/Incidents, Tamer Lammam owns Threat Intelligence/Audit/Reports, and Joe Dib owns Vulnerabilities/Notifications/Playbooks. AI assistance and actual branch attribution are disclosed in [contributions](docs/contributions.md).
 
-Run `.venv/bin/python -m scripts.run_joe_services` for all nine APIs and the outbox worker, or add `--joe-only` when the other six already run. Apply migrations first. The complete PostgreSQL suite now passes 118 tests and 10 subtests under both UTC and Beirut database defaults. The isolated nine-service verifier passes 59 live checks, including delivery retry after a real service restart. See [the integration fix record](docs/team-integration-fixes.md) and [Joe's report contribution draft](docs/joe-report-contribution.md).
+The shared Sprint 1 package is the [common Word report](docs/Sprint-1-Common-Team-Report.docx), [readable report source](docs/sprint1-common-report.md), [187-case Postman evidence gallery](docs/evidence/sprint1/README.md), [authorization decisions](docs/authorization-decisions.md), and [seven-week roadmap](docs/project-roadmap.md). This is the backend milestone; the optional interface, production deployment and later release work remain planned.
+
+Verification: **147 PostgreSQL tests and 10 subtests pass under both UTC and Beirut defaults; 68 live integration checks pass; 187 Postman UI requests and 187 Newman requests / 189 assertions pass.** All nine services audit rejected authentication without storing credentials. Domain writes, audit/notification delivery, replay protection and real outage recovery are checked. See the [integration record](docs/team-integration-fixes.md).
+
+Run `python -m scripts.run_joe_services` for all nine APIs and the outbox worker. Apply migrations first. Personal branches and older contribution drafts remain in the repository as history; the common report above is the current team deliverable.
 
 ## Run on macOS
 
@@ -59,7 +63,7 @@ python -m scripts.smoke_test      # requires running services and demo accounts;
 python -m scripts.deliver_events  # pending integrations stay queued while URLs are blank
 ```
 
-Import `postman/Joseph-Ghanem.postman_collection.json` and the private local environment into Postman; select the environment and run folders in order. The collection includes 63 requests with expected-status assertions. It creates synthetic data and deliberately exercises errors. The Postman desktop application is not installed in this workspace; the collection was executed with Postman's Newman runner.
+Import `postman/Joseph-Ghanem.postman_collection.json` and the private local environment into Postman; select the environment and run folders in order. The collection includes 63 requests with expected-status assertions. It creates synthetic data and deliberately exercises errors. All three collections were executed with Newman's CLI runner and their 187 requests were also sent through the signed-out Postman desktop UI. Genuine figures are in docs/evidence/sprint1/postman. The signed-out lightweight client supports sending requests; importing complete collections/environments uses an account or Newman.
 
 For a fresh Newman setup without a global installation:
 
@@ -96,3 +100,7 @@ node scripts/capture_screenshots.cjs
 ```
 
 Start the three services and seed demo accounts first. On other installations, set CHROME_PATH to the Chrome executable. The script executes real Swagger requests and saves 33 PNGs, captions, and a JSON manifest under `docs/evidence/screenshots/`. Crops include Request URL and Server response; authorization curl commands and the successful-login token body are outside the captured region. These are application screenshots, not Postman desktop screenshots. Running the script creates synthetic local records.
+
+## Reproduce the complete Sprint 1 evidence
+
+See [the evidence run guide](docs/evidence/sprint1/README.md). The dedicated capture session creates an isolated PostgreSQL database, random local-only accounts and nine temporary localhost ports. It does not reuse development records or publish credentials. Screenshot and Newman tooling are optional local dependencies; the application itself requires only requirements.lock.txt.

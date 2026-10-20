@@ -39,3 +39,9 @@ python -m scripts.check_team_integration
 These commands require a local PostgreSQL administrator capable of creating disposable databases. For Tamer's Docker setup, `scripts.run_tamer_tests` selects that server for the suite; the live verifier also respects standard PGUSER/PGPASSWORD/PGPORT connection variables.
 
 This fix does not merge the three team PRs, create a common final report, or change historical screenshots/results. Review the fix PR against Tamer's combined branch before final team merging.
+
+## October 20 authentication and common-package completion
+
+Centralized credential-free HTTP 401 auditing in shared/errors.py for every service and removed Tamer's duplicate wrapper. Failed login retains one login_failed event. Logging outages fail closed with 503. Added 27 missing/malformed/invalid-token service cases, one failed-login deduplication case and one logging-outage case. The complete suite now passes 147 tests and 10 subtests under both UTC and Beirut database defaults. The live verifier now passes 68 checks and confirms one authentication-denial event at each service boundary.
+
+The full Postman run found that cleanup of a publicly registered account can return 409 after the asynchronous worker creates retained audit/notification references. The collection now permits 204 before reference delivery or 409 after it; successful deletion of another unreferenced user is verified separately. All 187 real Postman UI requests passed their expected status checks; Newman independently passed 187 requests and 189 assertions. The common report, real evidence and explicit permission decisions supersede the earlier individual draft handoffs.

@@ -1,0 +1,4993 @@
+{
+  "source": "Actual Postman desktop UI executions against disposable PostgreSQL. Images are unmodified panel crops. Credential bodies/headers and successful login token bodies are excluded.",
+  "captures": [
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Register public employee",
+      "title": "Register public employee",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/register",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "full_name": "Temporary Demo User",
+        "username": "public_1792485338708",
+        "email": "public_1792485338708@example.com",
+        "password": "[excluded from shared evidence]",
+        "department": "Demo"
+      },
+      "response": {
+        "id": 5,
+        "full_name": "Temporary Demo User",
+        "username": "public_1792485338708",
+        "email": "public_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:35:40.036324Z",
+        "last_login_at": null
+      },
+      "request_file": "001-joseph-ghanem-register-public-employee-request.png",
+      "response_file": "001-joseph-ghanem-register-public-employee-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:35:40.710Z",
+      "database_snapshots": [
+        "001-joseph-ghanem-register-public-employee-before",
+        "001-joseph-ghanem-register-public-employee-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject duplicate username",
+      "title": "Reject duplicate username",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/register",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "full_name": "Temporary Demo User",
+        "username": "public_1792485338708",
+        "email": "public_1792485338708@example.com",
+        "password": "[excluded from shared evidence]",
+        "department": "Demo"
+      },
+      "response": {
+        "status": "error",
+        "message": "Username or email is already registered"
+      },
+      "request_file": "002-joseph-ghanem-reject-duplicate-username-request.png",
+      "response_file": "002-joseph-ghanem-reject-duplicate-username-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:35:42.010Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject invalid email",
+      "title": "Reject invalid email",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/register",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "full_name": "Temporary Demo User",
+        "username": "public_1792485338708",
+        "email": "invalid-email",
+        "password": "[excluded from shared evidence]",
+        "department": "Demo"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.email",
+            "message": "value is not a valid email address: An email address must have an @-sign."
+          }
+        ]
+      },
+      "request_file": "003-joseph-ghanem-reject-invalid-email-request.png",
+      "response_file": "003-joseph-ghanem-reject-invalid-email-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:35:43.214Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject privileged public registration",
+      "title": "Reject privileged public registration",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/register",
+      "status": 403,
+      "expected": 403,
+      "request": {
+        "full_name": "Temporary Demo User",
+        "username": "public_1792485338708",
+        "email": "public_1792485338708@example.com",
+        "password": "[excluded from shared evidence]",
+        "department": "Demo",
+        "role": "Security Administrator"
+      },
+      "response": {
+        "status": "error",
+        "message": "Only administrators can create privileged accounts or register on behalf of others"
+      },
+      "request_file": "004-joseph-ghanem-reject-privileged-public-registration-request.png",
+      "response_file": "004-joseph-ghanem-reject-privileged-public-registration-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:36:21.130Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Login admin",
+      "title": "Login admin",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_admin",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "005-joseph-ghanem-login-admin-request.png",
+      "response_file": "005-joseph-ghanem-login-admin-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:37:38.631Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Login analyst",
+      "title": "Login analyst",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_analyst",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "006-joseph-ghanem-login-analyst-request.png",
+      "response_file": "006-joseph-ghanem-login-analyst-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:37:39.797Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Login employee",
+      "title": "Login employee",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_employee",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "007-joseph-ghanem-login-employee-request.png",
+      "response_file": "007-joseph-ghanem-login-employee-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:37:41.023Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Login auditor",
+      "title": "Login auditor",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_auditor",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "008-joseph-ghanem-login-auditor-request.png",
+      "response_file": "008-joseph-ghanem-login-auditor-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:37:42.155Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject wrong password",
+      "title": "Reject wrong password",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 401,
+      "expected": 401,
+      "request": {
+        "identifier": "evidence_admin",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "status": "error",
+        "message": "Invalid credentials or unavailable account"
+      },
+      "request_file": "009-joseph-ghanem-reject-wrong-password-request.png",
+      "response_file": "009-joseph-ghanem-reject-wrong-password-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:43.240Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject missing token",
+      "title": "Reject missing token",
+      "method": "GET",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users",
+      "status": 401,
+      "expected": 401,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "request_file": "010-joseph-ghanem-reject-missing-token-request.png",
+      "response_file": "010-joseph-ghanem-reject-missing-token-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:44.299Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — List users as admin",
+      "title": "List users as admin",
+      "method": "GET",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "011-joseph-ghanem-list-users-as-admin-request.png",
+      "response_file": "011-joseph-ghanem-list-users-as-admin-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:45.361Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — List users as auditor",
+      "title": "List users as auditor",
+      "method": "GET",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "012-joseph-ghanem-list-users-as-auditor-request.png",
+      "response_file": "012-joseph-ghanem-list-users-as-auditor-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:46.402Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Get own user profile",
+      "title": "Get own user profile",
+      "method": "GET",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/evidence_employee",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "id": 3,
+        "full_name": "Evidence Employee",
+        "username": "evidence_employee",
+        "email": "employee@example.com",
+        "department": "Synthetic Evidence",
+        "role": "Regular Employee/User",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:28:32.009407Z",
+        "last_login_at": "2026-10-20T08:37:40.598754Z"
+      },
+      "request_file": "013-joseph-ghanem-get-own-user-profile-request.png",
+      "response_file": "013-joseph-ghanem-get-own-user-profile-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:47.441Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject access to another profile",
+      "title": "Reject access to another profile",
+      "method": "GET",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/evidence_admin",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "014-joseph-ghanem-reject-access-to-another-profile-request.png",
+      "response_file": "014-joseph-ghanem-reject-access-to-another-profile-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:48.465Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — User not found",
+      "title": "User not found",
+      "method": "GET",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/nonexistent_1792485338708",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "User not found"
+      },
+      "request_file": "015-joseph-ghanem-user-not-found-request.png",
+      "response_file": "015-joseph-ghanem-user-not-found-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:49.524Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Update own profile",
+      "title": "Update own profile",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/3",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "department": "Demo"
+      },
+      "response": {
+        "id": 3,
+        "full_name": "Evidence Employee",
+        "username": "evidence_employee",
+        "email": "employee@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:28:32.009407Z",
+        "last_login_at": "2026-10-20T08:37:40.598754Z"
+      },
+      "request_file": "016-joseph-ghanem-update-own-profile-request.png",
+      "response_file": "016-joseph-ghanem-update-own-profile-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:51.302Z",
+      "database_snapshots": [
+        "016-joseph-ghanem-update-own-profile-before",
+        "016-joseph-ghanem-update-own-profile-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — View role and permissions",
+      "title": "View role and permissions",
+      "method": "GET",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/2/permissions",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "017-joseph-ghanem-view-role-and-permissions-request.png",
+      "response_file": "017-joseph-ghanem-view-role-and-permissions-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:52.360Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Administrator creates analyst",
+      "title": "Administrator creates analyst",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/register",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "full_name": "Temporary Demo User",
+        "username": "managed_1792485338708",
+        "email": "managed_1792485338708@example.com",
+        "password": "[excluded from shared evidence]",
+        "department": "Demo",
+        "role": "Security Analyst"
+      },
+      "response": {
+        "id": 7,
+        "full_name": "Temporary Demo User",
+        "username": "managed_1792485338708",
+        "email": "managed_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Security Analyst",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:37:53.537174Z",
+        "last_login_at": null
+      },
+      "request_file": "018-joseph-ghanem-administrator-creates-analyst-request.png",
+      "response_file": "018-joseph-ghanem-administrator-creates-analyst-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:54.265Z",
+      "database_snapshots": [
+        "018-joseph-ghanem-administrator-creates-analyst-before",
+        "018-joseph-ghanem-administrator-creates-analyst-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Assign auditor role",
+      "title": "Assign auditor role",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/7/role",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "role": "Auditor"
+      },
+      "response": {
+        "id": 7,
+        "full_name": "Temporary Demo User",
+        "username": "managed_1792485338708",
+        "email": "managed_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Auditor",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:37:53.537174Z",
+        "last_login_at": null
+      },
+      "request_file": "019-joseph-ghanem-assign-auditor-role-request.png",
+      "response_file": "019-joseph-ghanem-assign-auditor-role-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:55.923Z",
+      "database_snapshots": [
+        "019-joseph-ghanem-assign-auditor-role-before",
+        "019-joseph-ghanem-assign-auditor-role-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Remove privileged role",
+      "title": "Remove privileged role",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/7/role",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "id": 7,
+        "full_name": "Temporary Demo User",
+        "username": "managed_1792485338708",
+        "email": "managed_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:37:53.537174Z",
+        "last_login_at": null
+      },
+      "request_file": "020-joseph-ghanem-remove-privileged-role-request.png",
+      "response_file": "020-joseph-ghanem-remove-privileged-role-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:57.491Z",
+      "database_snapshots": [
+        "020-joseph-ghanem-remove-privileged-role-before",
+        "020-joseph-ghanem-remove-privileged-role-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Set account Inactive",
+      "title": "Set account Inactive",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/7/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "account_status": "Inactive"
+      },
+      "response": {
+        "id": 7,
+        "full_name": "Temporary Demo User",
+        "username": "managed_1792485338708",
+        "email": "managed_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Inactive",
+        "created_at": "2026-10-20T08:37:53.537174Z",
+        "last_login_at": null
+      },
+      "request_file": "021-joseph-ghanem-set-account-inactive-request.png",
+      "response_file": "021-joseph-ghanem-set-account-inactive-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:37:59.148Z",
+      "database_snapshots": [
+        "021-joseph-ghanem-set-account-inactive-before",
+        "021-joseph-ghanem-set-account-inactive-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Set account Suspended",
+      "title": "Set account Suspended",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/7/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "account_status": "Suspended"
+      },
+      "response": {
+        "id": 7,
+        "full_name": "Temporary Demo User",
+        "username": "managed_1792485338708",
+        "email": "managed_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Suspended",
+        "created_at": "2026-10-20T08:37:53.537174Z",
+        "last_login_at": null
+      },
+      "request_file": "022-joseph-ghanem-set-account-suspended-request.png",
+      "response_file": "022-joseph-ghanem-set-account-suspended-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:38:00.821Z",
+      "database_snapshots": [
+        "022-joseph-ghanem-set-account-suspended-before",
+        "022-joseph-ghanem-set-account-suspended-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Set account Active",
+      "title": "Set account Active",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/7/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "account_status": "Active"
+      },
+      "response": {
+        "id": 7,
+        "full_name": "Temporary Demo User",
+        "username": "managed_1792485338708",
+        "email": "managed_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:37:53.537174Z",
+        "last_login_at": null
+      },
+      "request_file": "023-joseph-ghanem-set-account-active-request.png",
+      "response_file": "023-joseph-ghanem-set-account-active-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:38:02.412Z",
+      "database_snapshots": [
+        "023-joseph-ghanem-set-account-active-before",
+        "023-joseph-ghanem-set-account-active-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject employee user deletion",
+      "title": "Reject employee user deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/7",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "024-joseph-ghanem-reject-employee-user-deletion-request.png",
+      "response_file": "024-joseph-ghanem-reject-employee-user-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:38:03.449Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Delete managed demo user",
+      "title": "Delete managed demo user",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/7",
+      "status": 204,
+      "expected": 204,
+      "request": null,
+      "response": null,
+      "request_file": "025-joseph-ghanem-delete-managed-demo-user-request.png",
+      "response_file": "025-joseph-ghanem-delete-managed-demo-user-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:38:04.977Z",
+      "database_snapshots": [
+        "025-joseph-ghanem-delete-managed-demo-user-before",
+        "025-joseph-ghanem-delete-managed-demo-user-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Delete public demo user or preserve referenced audit history",
+      "title": "Delete public demo user or preserve referenced audit history",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/5",
+      "status": 409,
+      "expected": [
+        204,
+        409
+      ],
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Conflicting or referenced record; check uniqueness and relationships"
+      },
+      "request_file": "026-joseph-ghanem-delete-public-demo-user-or-preserve-referenced-audit-history-request.png",
+      "response_file": "026-joseph-ghanem-delete-public-demo-user-or-preserve-referenced-audit-history-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:33.075Z",
+      "database_snapshots": [
+        "026-joseph-ghanem-delete-public-demo-user-or-preserve-referenced-audit-history-before",
+        "026-joseph-ghanem-delete-public-demo-user-or-preserve-referenced-audit-history-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject invalid IP",
+      "title": "Reject invalid IP",
+      "method": "POST",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "name": "Postman Server 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "999.1.1.1",
+        "department": "Demo",
+        "owner_id": 3,
+        "criticality": "High",
+        "status": "Active",
+        "location": "Local demo",
+        "operating_system": "Linux"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.ip_address",
+            "message": "Value error, '999.1.1.1' does not appear to be an IPv4 or IPv6 address"
+          }
+        ]
+      },
+      "request_file": "027-joseph-ghanem-reject-invalid-ip-request.png",
+      "response_file": "027-joseph-ghanem-reject-invalid-ip-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:34.449Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Create asset",
+      "title": "Create asset",
+      "method": "POST",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "name": "Postman Server 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "department": "Demo",
+        "owner_id": 3,
+        "criticality": "High",
+        "status": "Active",
+        "location": "Local demo",
+        "operating_system": "Linux"
+      },
+      "response": {
+        "name": "Postman Server 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "operating_system": "Linux",
+        "department": "Demo",
+        "owner_id": 3,
+        "location": "Local demo",
+        "criticality": "High",
+        "status": "Active",
+        "id": 1
+      },
+      "request_file": "028-joseph-ghanem-create-asset-request.png",
+      "response_file": "028-joseph-ghanem-create-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:36.358Z",
+      "database_snapshots": [
+        "028-joseph-ghanem-create-asset-before",
+        "028-joseph-ghanem-create-asset-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — List assets",
+      "title": "List assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "name": "Postman Server 1792485338708",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": "Linux",
+          "department": "Demo",
+          "owner_id": 3,
+          "location": "Local demo",
+          "criticality": "High",
+          "status": "Active",
+          "id": 1
+        }
+      ],
+      "request_file": "029-joseph-ghanem-list-assets-request.png",
+      "response_file": "029-joseph-ghanem-list-assets-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:37.409Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Get specific asset",
+      "title": "Get specific asset",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/1",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "name": "Postman Server 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "operating_system": "Linux",
+        "department": "Demo",
+        "owner_id": 3,
+        "location": "Local demo",
+        "criticality": "High",
+        "status": "Active",
+        "id": 1
+      },
+      "request_file": "030-joseph-ghanem-get-specific-asset-request.png",
+      "response_file": "030-joseph-ghanem-get-specific-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:38.474Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Asset not found",
+      "title": "Asset not found",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Asset not found"
+      },
+      "request_file": "031-joseph-ghanem-asset-not-found-request.png",
+      "response_file": "031-joseph-ghanem-asset-not-found-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:39.490Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject employee assets access",
+      "title": "Reject employee assets access",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "032-joseph-ghanem-reject-employee-assets-access-request.png",
+      "response_file": "032-joseph-ghanem-reject-employee-assets-access-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:40.540Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Search assets by name",
+      "title": "Search assets by name",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/search?name=Postman",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "name": "Postman Server 1792485338708",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": "Linux",
+          "department": "Demo",
+          "owner_id": 3,
+          "location": "Local demo",
+          "criticality": "High",
+          "status": "Active",
+          "id": 1
+        }
+      ],
+      "request_file": "033-joseph-ghanem-search-assets-by-name-request.png",
+      "response_file": "033-joseph-ghanem-search-assets-by-name-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:41.594Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Search assets by asset_type",
+      "title": "Search assets by asset_type",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/search?asset_type=Server",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "name": "Postman Server 1792485338708",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": "Linux",
+          "department": "Demo",
+          "owner_id": 3,
+          "location": "Local demo",
+          "criticality": "High",
+          "status": "Active",
+          "id": 1
+        }
+      ],
+      "request_file": "034-joseph-ghanem-search-assets-by-asset-type-request.png",
+      "response_file": "034-joseph-ghanem-search-assets-by-asset-type-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:42.635Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Search assets by ip_address",
+      "title": "Search assets by ip_address",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/search?ip_address=192.0.2.20",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "name": "Postman Server 1792485338708",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": "Linux",
+          "department": "Demo",
+          "owner_id": 3,
+          "location": "Local demo",
+          "criticality": "High",
+          "status": "Active",
+          "id": 1
+        }
+      ],
+      "request_file": "035-joseph-ghanem-search-assets-by-ip-address-request.png",
+      "response_file": "035-joseph-ghanem-search-assets-by-ip-address-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:43.677Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Search assets by department",
+      "title": "Search assets by department",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/search?department=Demo",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "name": "Postman Server 1792485338708",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": "Linux",
+          "department": "Demo",
+          "owner_id": 3,
+          "location": "Local demo",
+          "criticality": "High",
+          "status": "Active",
+          "id": 1
+        }
+      ],
+      "request_file": "036-joseph-ghanem-search-assets-by-department-request.png",
+      "response_file": "036-joseph-ghanem-search-assets-by-department-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:44.718Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Search assets by criticality",
+      "title": "Search assets by criticality",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/search?criticality=High",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "name": "Postman Server 1792485338708",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": "Linux",
+          "department": "Demo",
+          "owner_id": 3,
+          "location": "Local demo",
+          "criticality": "High",
+          "status": "Active",
+          "id": 1
+        }
+      ],
+      "request_file": "037-joseph-ghanem-search-assets-by-criticality-request.png",
+      "response_file": "037-joseph-ghanem-search-assets-by-criticality-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:45.752Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Update asset status",
+      "title": "Update asset status",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/1",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Under Maintenance"
+      },
+      "response": {
+        "name": "Postman Server 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "operating_system": "Linux",
+        "department": "Demo",
+        "owner_id": 3,
+        "location": "Local demo",
+        "criticality": "High",
+        "status": "Under Maintenance",
+        "id": 1
+      },
+      "request_file": "038-joseph-ghanem-update-asset-status-request.png",
+      "response_file": "038-joseph-ghanem-update-asset-status-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:47.445Z",
+      "database_snapshots": [
+        "038-joseph-ghanem-update-asset-status-before",
+        "038-joseph-ghanem-update-asset-status-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject unauthorized asset deletion",
+      "title": "Reject unauthorized asset deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/1",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "039-joseph-ghanem-reject-unauthorized-asset-deletion-request.png",
+      "response_file": "039-joseph-ghanem-reject-unauthorized-asset-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:48.473Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Create removable asset",
+      "title": "Create removable asset",
+      "method": "POST",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "name": "Temporary Postman Asset",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "department": "Demo",
+        "owner_id": 3,
+        "criticality": "High",
+        "status": "Active",
+        "location": "Local demo",
+        "operating_system": "Linux"
+      },
+      "response": {
+        "name": "Temporary Postman Asset",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "operating_system": "Linux",
+        "department": "Demo",
+        "owner_id": 3,
+        "location": "Local demo",
+        "criticality": "High",
+        "status": "Active",
+        "id": 2
+      },
+      "request_file": "040-joseph-ghanem-create-removable-asset-request.png",
+      "response_file": "040-joseph-ghanem-create-removable-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:50.403Z",
+      "database_snapshots": [
+        "040-joseph-ghanem-create-removable-asset-before",
+        "040-joseph-ghanem-create-removable-asset-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Delete unreferenced asset",
+      "title": "Delete unreferenced asset",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/2",
+      "status": 204,
+      "expected": 204,
+      "request": null,
+      "response": null,
+      "request_file": "041-joseph-ghanem-delete-unreferenced-asset-request.png",
+      "response_file": "041-joseph-ghanem-delete-unreferenced-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:51.986Z",
+      "database_snapshots": [
+        "041-joseph-ghanem-delete-unreferenced-asset-before",
+        "041-joseph-ghanem-delete-unreferenced-asset-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Get asset history",
+      "title": "Get asset history",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/1/history",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "042-joseph-ghanem-get-asset-history-request.png",
+      "response_file": "042-joseph-ghanem-get-asset-history-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:53.060Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Create incident as reporter",
+      "title": "Create incident as reporter",
+      "method": "POST",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1
+      },
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": null,
+        "status": "Open",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": null
+      },
+      "request_file": "043-joseph-ghanem-create-incident-as-reporter-request.png",
+      "response_file": "043-joseph-ghanem-create-incident-as-reporter-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:54.905Z",
+      "database_snapshots": [
+        "043-joseph-ghanem-create-incident-as-reporter-before",
+        "043-joseph-ghanem-create-incident-as-reporter-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject invalid severity",
+      "title": "Reject invalid severity",
+      "method": "POST",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "Impossible",
+        "reporter_id": 3,
+        "asset_id": 1
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.severity",
+            "message": "Input should be 'Low', 'Medium', 'High' or 'Critical'"
+          }
+        ]
+      },
+      "request_file": "044-joseph-ghanem-reject-invalid-severity-request.png",
+      "response_file": "044-joseph-ghanem-reject-invalid-severity-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:56.198Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — List submitted incidents",
+      "title": "List submitted incidents",
+      "method": "GET",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "title": "Postman incident 1792485338708",
+          "description": "Synthetic local security incident",
+          "category": "Unauthorized access",
+          "severity": "High",
+          "reporter_id": 3,
+          "asset_id": 1,
+          "id": 1,
+          "assigned_analyst_id": null,
+          "status": "Open",
+          "created_at": "2026-10-20T08:39:54.200330Z",
+          "resolved_at": null
+        }
+      ],
+      "request_file": "045-joseph-ghanem-list-submitted-incidents-request.png",
+      "response_file": "045-joseph-ghanem-list-submitted-incidents-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:57.237Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — List all incidents",
+      "title": "List all incidents",
+      "method": "GET",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "title": "Postman incident 1792485338708",
+          "description": "Synthetic local security incident",
+          "category": "Unauthorized access",
+          "severity": "High",
+          "reporter_id": 3,
+          "asset_id": 1,
+          "id": 1,
+          "assigned_analyst_id": null,
+          "status": "Open",
+          "created_at": "2026-10-20T08:39:54.200330Z",
+          "resolved_at": null
+        }
+      ],
+      "request_file": "046-joseph-ghanem-list-all-incidents-request.png",
+      "response_file": "046-joseph-ghanem-list-all-incidents-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:58.246Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Get incident",
+      "title": "Get incident",
+      "method": "GET",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": null,
+        "status": "Open",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": null,
+        "notes": []
+      },
+      "request_file": "047-joseph-ghanem-get-incident-request.png",
+      "response_file": "047-joseph-ghanem-get-incident-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:39:59.311Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Incident not found",
+      "title": "Incident not found",
+      "method": "GET",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Incident not found"
+      },
+      "request_file": "048-joseph-ghanem-incident-not-found-request.png",
+      "response_file": "048-joseph-ghanem-incident-not-found-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:00.306Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject employee assignment",
+      "title": "Reject employee assignment",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/assign",
+      "status": 403,
+      "expected": 403,
+      "request": {
+        "analyst_id": 2
+      },
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "049-joseph-ghanem-reject-employee-assignment-request.png",
+      "response_file": "049-joseph-ghanem-reject-employee-assignment-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:01.382Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject nonanalyst assignee",
+      "title": "Reject nonanalyst assignee",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/assign",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "analyst_id": 3
+      },
+      "response": {
+        "status": "error",
+        "message": "Assignee must be an active Security Analyst"
+      },
+      "request_file": "050-joseph-ghanem-reject-nonanalyst-assignee-request.png",
+      "response_file": "050-joseph-ghanem-reject-nonanalyst-assignee-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:02.433Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Assign incident",
+      "title": "Assign incident",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/assign",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "analyst_id": 2
+      },
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": 2,
+        "status": "Open",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": null
+      },
+      "request_file": "051-joseph-ghanem-assign-incident-request.png",
+      "response_file": "051-joseph-ghanem-assign-incident-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:04.111Z",
+      "database_snapshots": [
+        "051-joseph-ghanem-assign-incident-before",
+        "051-joseph-ghanem-assign-incident-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — List assigned incidents",
+      "title": "List assigned incidents",
+      "method": "GET",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "title": "Postman incident 1792485338708",
+          "description": "Synthetic local security incident",
+          "category": "Unauthorized access",
+          "severity": "High",
+          "reporter_id": 3,
+          "asset_id": 1,
+          "id": 1,
+          "assigned_analyst_id": 2,
+          "status": "Open",
+          "created_at": "2026-10-20T08:39:54.200330Z",
+          "resolved_at": null
+        }
+      ],
+      "request_file": "052-joseph-ghanem-list-assigned-incidents-request.png",
+      "response_file": "052-joseph-ghanem-list-assigned-incidents-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:05.170Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Read related asset",
+      "title": "Read related asset",
+      "method": "GET",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/1",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "name": "Postman Server 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "operating_system": "Linux",
+        "department": "Demo",
+        "owner_id": 3,
+        "location": "Local demo",
+        "criticality": "High",
+        "status": "Under Maintenance",
+        "id": 1
+      },
+      "request_file": "053-joseph-ghanem-read-related-asset-request.png",
+      "response_file": "053-joseph-ghanem-read-related-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:06.192Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject skipped lifecycle step",
+      "title": "Reject skipped lifecycle step",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/status",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "status": "Closed"
+      },
+      "response": {
+        "status": "error",
+        "message": "Allowed lifecycle: Open → Under Investigation → Mitigated → Resolved → Closed"
+      },
+      "request_file": "054-joseph-ghanem-reject-skipped-lifecycle-step-request.png",
+      "response_file": "054-joseph-ghanem-reject-skipped-lifecycle-step-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:07.308Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject employee status change",
+      "title": "Reject employee status change",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/status",
+      "status": 403,
+      "expected": 403,
+      "request": {
+        "status": "Under Investigation"
+      },
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "055-joseph-ghanem-reject-employee-status-change-request.png",
+      "response_file": "055-joseph-ghanem-reject-employee-status-change-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:08.390Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Add investigation note",
+      "title": "Add investigation note",
+      "method": "POST",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/notes",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "content": "Reviewed synthetic local evidence."
+      },
+      "response": {
+        "content": "Reviewed synthetic local evidence.",
+        "id": 1,
+        "incident_id": 1,
+        "analyst_id": 2,
+        "created_at": "2026-10-20T08:40:09.308384Z"
+      },
+      "request_file": "056-joseph-ghanem-add-investigation-note-request.png",
+      "response_file": "056-joseph-ghanem-add-investigation-note-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:10.109Z",
+      "database_snapshots": [
+        "056-joseph-ghanem-add-investigation-note-before",
+        "056-joseph-ghanem-add-investigation-note-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Advance to Under Investigation",
+      "title": "Advance to Under Investigation",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Under Investigation"
+      },
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": 2,
+        "status": "Under Investigation",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": null
+      },
+      "request_file": "057-joseph-ghanem-advance-to-under-investigation-request.png",
+      "response_file": "057-joseph-ghanem-advance-to-under-investigation-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:11.818Z",
+      "database_snapshots": [
+        "057-joseph-ghanem-advance-to-under-investigation-before",
+        "057-joseph-ghanem-advance-to-under-investigation-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Advance to Mitigated",
+      "title": "Advance to Mitigated",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Mitigated"
+      },
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": 2,
+        "status": "Mitigated",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": null
+      },
+      "request_file": "058-joseph-ghanem-advance-to-mitigated-request.png",
+      "response_file": "058-joseph-ghanem-advance-to-mitigated-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:13.427Z",
+      "database_snapshots": [
+        "058-joseph-ghanem-advance-to-mitigated-before",
+        "058-joseph-ghanem-advance-to-mitigated-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Advance to Resolved",
+      "title": "Advance to Resolved",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Resolved"
+      },
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": 2,
+        "status": "Resolved",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": "2026-10-20T08:40:14.318493Z"
+      },
+      "request_file": "059-joseph-ghanem-advance-to-resolved-request.png",
+      "response_file": "059-joseph-ghanem-advance-to-resolved-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:15.096Z",
+      "database_snapshots": [
+        "059-joseph-ghanem-advance-to-resolved-before",
+        "059-joseph-ghanem-advance-to-resolved-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Advance to Closed",
+      "title": "Advance to Closed",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Closed"
+      },
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": 2,
+        "status": "Closed",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": "2026-10-20T08:40:14.318493Z"
+      },
+      "request_file": "060-joseph-ghanem-advance-to-closed-request.png",
+      "response_file": "060-joseph-ghanem-advance-to-closed-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:16.721Z",
+      "database_snapshots": [
+        "060-joseph-ghanem-advance-to-closed-before",
+        "060-joseph-ghanem-advance-to-closed-after"
+      ]
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Retrieve final incident and notes",
+      "title": "Retrieve final incident and notes",
+      "method": "GET",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "title": "Postman incident 1792485338708",
+        "description": "Synthetic local security incident",
+        "category": "Unauthorized access",
+        "severity": "High",
+        "reporter_id": 3,
+        "asset_id": 1,
+        "id": 1,
+        "assigned_analyst_id": 2,
+        "status": "Closed",
+        "created_at": "2026-10-20T08:39:54.200330Z",
+        "resolved_at": "2026-10-20T08:40:14.318493Z",
+        "notes": [
+          {
+            "content": "Reviewed synthetic local evidence.",
+            "id": 1,
+            "incident_id": 1,
+            "analyst_id": 2,
+            "created_at": "2026-10-20T08:40:09.308384Z"
+          }
+        ]
+      },
+      "request_file": "061-joseph-ghanem-retrieve-final-incident-and-notes-request.png",
+      "response_file": "061-joseph-ghanem-retrieve-final-incident-and-notes-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:17.769Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject referenced asset deletion",
+      "title": "Reject referenced asset deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets/1",
+      "status": 409,
+      "expected": 409,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Conflicting or referenced record; check uniqueness and relationships"
+      },
+      "request_file": "062-joseph-ghanem-reject-referenced-asset-deletion-request.png",
+      "response_file": "062-joseph-ghanem-reject-referenced-asset-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:18.833Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joseph Ghanem",
+      "caption": "Joseph Ghanem — Reject note on closed incident",
+      "title": "Reject note on closed incident",
+      "method": "POST",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents/1/notes",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "content": "Should be rejected"
+      },
+      "response": {
+        "status": "error",
+        "message": "Closed incidents cannot receive new notes"
+      },
+      "request_file": "063-joseph-ghanem-reject-note-on-closed-incident-request.png",
+      "response_file": "063-joseph-ghanem-reject-note-on-closed-incident-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:19.941Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Login admin",
+      "title": "Login admin",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_admin",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "064-tamer-lammam-login-admin-request.png",
+      "response_file": "064-tamer-lammam-login-admin-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:40:21.148Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Login analyst",
+      "title": "Login analyst",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_analyst",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "065-tamer-lammam-login-analyst-request.png",
+      "response_file": "065-tamer-lammam-login-analyst-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:40:22.272Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Login employee",
+      "title": "Login employee",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_employee",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "066-tamer-lammam-login-employee-request.png",
+      "response_file": "066-tamer-lammam-login-employee-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:40:23.415Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Login auditor",
+      "title": "Login auditor",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_auditor",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "067-tamer-lammam-login-auditor-request.png",
+      "response_file": "067-tamer-lammam-login-auditor-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:40:24.529Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject failed login",
+      "title": "Reject failed login",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 401,
+      "expected": 401,
+      "request": {
+        "identifier": "evidence_employee",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "status": "error",
+        "message": "Invalid credentials or unavailable account"
+      },
+      "request_file": "068-tamer-lammam-reject-failed-login-request.png",
+      "response_file": "068-tamer-lammam-reject-failed-login-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:25.650Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create synthetic reporting asset",
+      "title": "Create synthetic reporting asset",
+      "method": "POST",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "name": "Tamer report asset 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.25",
+        "department": "Demo",
+        "owner_id": "3",
+        "criticality": "Critical"
+      },
+      "response": {
+        "name": "Tamer report asset 1792485338708",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.25",
+        "operating_system": null,
+        "department": "Demo",
+        "owner_id": 3,
+        "location": null,
+        "criticality": "Critical",
+        "status": "Active",
+        "id": 3
+      },
+      "request_file": "069-tamer-lammam-create-synthetic-reporting-asset-request.png",
+      "response_file": "069-tamer-lammam-create-synthetic-reporting-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:27.479Z",
+      "database_snapshots": [
+        "069-tamer-lammam-create-synthetic-reporting-asset-before",
+        "069-tamer-lammam-create-synthetic-reporting-asset-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create synthetic reporting incident",
+      "title": "Create synthetic reporting incident",
+      "method": "POST",
+      "url": "http://127.0.0.1:55667/Joseph-Ghanem/incidents",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "title": "Tamer verification incident 1792485338708",
+        "description": "Synthetic local report verification.",
+        "category": "Verification",
+        "severity": "High",
+        "reporter_id": "1",
+        "asset_id": "3"
+      },
+      "response": {
+        "title": "Tamer verification incident 1792485338708",
+        "description": "Synthetic local report verification.",
+        "category": "Verification",
+        "severity": "High",
+        "reporter_id": 1,
+        "asset_id": 3,
+        "id": 2,
+        "assigned_analyst_id": null,
+        "status": "Open",
+        "created_at": "2026-10-20T08:40:28.557582Z",
+        "resolved_at": null
+      },
+      "request_file": "070-tamer-lammam-create-synthetic-reporting-incident-request.png",
+      "response_file": "070-tamer-lammam-create-synthetic-reporting-incident-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:29.302Z",
+      "database_snapshots": [
+        "070-tamer-lammam-create-synthetic-reporting-incident-before",
+        "070-tamer-lammam-create-synthetic-reporting-incident-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create critical vulnerability through Joe API",
+      "title": "Create critical vulnerability through Joe API",
+      "method": "POST",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "title": "Tamer report finding 1792485338708",
+        "description": "Synthetic finding for actual report-source verification.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": 9.5,
+        "severity": "Critical",
+        "asset_id": "3",
+        "discovery_source": "Tamer verification lab"
+      },
+      "response": {
+        "id": 1,
+        "title": "Tamer report finding 1792485338708",
+        "description": "Synthetic finding for actual report-source verification.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "9.5",
+        "severity": "Critical",
+        "asset_id": 3,
+        "discovery_source": "Tamer verification lab",
+        "status": "Open",
+        "created_at": "2026-10-20T08:40:30.509284Z",
+        "resolved_at": null
+      },
+      "request_file": "071-tamer-lammam-create-critical-vulnerability-through-joe-api-request.png",
+      "response_file": "071-tamer-lammam-create-critical-vulnerability-through-joe-api-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:31.217Z",
+      "database_snapshots": [
+        "071-tamer-lammam-create-critical-vulnerability-through-joe-api-before",
+        "071-tamer-lammam-create-critical-vulnerability-through-joe-api-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create medium vulnerability through Joe API",
+      "title": "Create medium vulnerability through Joe API",
+      "method": "POST",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "title": "Second synthetic finding 1792485338708",
+        "description": "Synthetic finding for actual report-source verification.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": 5,
+        "severity": "Medium",
+        "asset_id": "3",
+        "discovery_source": "Tamer verification lab"
+      },
+      "response": {
+        "id": 2,
+        "title": "Second synthetic finding 1792485338708",
+        "description": "Synthetic finding for actual report-source verification.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "5",
+        "severity": "Medium",
+        "asset_id": 3,
+        "discovery_source": "Tamer verification lab",
+        "status": "Open",
+        "created_at": "2026-10-20T08:40:32.419443Z",
+        "resolved_at": null
+      },
+      "request_file": "072-tamer-lammam-create-medium-vulnerability-through-joe-api-request.png",
+      "response_file": "072-tamer-lammam-create-medium-vulnerability-through-joe-api-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:33.159Z",
+      "database_snapshots": [
+        "072-tamer-lammam-create-medium-vulnerability-through-joe-api-before",
+        "072-tamer-lammam-create-medium-vulnerability-through-joe-api-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Advance second vulnerability for status grouping",
+      "title": "Advance second vulnerability for status grouping",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/2",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Under Investigation"
+      },
+      "response": {
+        "id": 2,
+        "title": "Second synthetic finding 1792485338708",
+        "description": "Synthetic finding for actual report-source verification.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "5.0",
+        "severity": "Medium",
+        "asset_id": 3,
+        "discovery_source": "Tamer verification lab",
+        "status": "Under Investigation",
+        "created_at": "2026-10-20T08:40:32.419443Z",
+        "resolved_at": null
+      },
+      "request_file": "073-tamer-lammam-advance-second-vulnerability-for-status-grouping-request.png",
+      "response_file": "073-tamer-lammam-advance-second-vulnerability-for-status-grouping-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:34.785Z",
+      "database_snapshots": [
+        "073-tamer-lammam-advance-second-vulnerability-for-status-grouping-before",
+        "073-tamer-lammam-advance-second-vulnerability-for-status-grouping-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create domain threat",
+      "title": "Create domain threat",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "id": 1,
+        "threat_type": "Domain",
+        "threat_value": "1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification",
+        "date_added": "2026-10-20T08:40:35.928131Z"
+      },
+      "request_file": "074-tamer-lammam-create-domain-threat-request.png",
+      "response_file": "074-tamer-lammam-create-domain-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:36.699Z",
+      "database_snapshots": [
+        "074-tamer-lammam-create-domain-threat-before",
+        "074-tamer-lammam-create-domain-threat-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject duplicate indicator",
+      "title": "Reject duplicate indicator",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "A threat with this type and normalized value already exists"
+      },
+      "request_file": "075-tamer-lammam-reject-duplicate-indicator-request.png",
+      "response_file": "075-tamer-lammam-reject-duplicate-indicator-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:37.983Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create IPv6 threat",
+      "title": "Create IPv6 threat",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "threat_type": "IP Address",
+        "threat_value": "2001:db8:124a:2c5a:f19f:4994:9ef1:d061",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "High",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "id": 3,
+        "threat_type": "IP Address",
+        "threat_value": "2001:db8:124a:2c5a:f19f:4994:9ef1:d061",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "High",
+        "source": "Tamer local verification",
+        "date_added": "2026-10-20T08:40:39.088261Z"
+      },
+      "request_file": "076-tamer-lammam-create-ipv6-threat-request.png",
+      "response_file": "076-tamer-lammam-create-ipv6-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:39.850Z",
+      "database_snapshots": [
+        "076-tamer-lammam-create-ipv6-threat-before",
+        "076-tamer-lammam-create-ipv6-threat-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create file hash threat",
+      "title": "Create file hash threat",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "threat_type": "File Hash",
+        "threat_value": "124a2c5af19f49949ef1d0611d98cdac",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Medium",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "id": 4,
+        "threat_type": "File Hash",
+        "threat_value": "124a2c5af19f49949ef1d0611d98cdac",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Medium",
+        "source": "Tamer local verification",
+        "date_added": "2026-10-20T08:40:40.985150Z"
+      },
+      "request_file": "077-tamer-lammam-create-file-hash-threat-request.png",
+      "response_file": "077-tamer-lammam-create-file-hash-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:41.762Z",
+      "database_snapshots": [
+        "077-tamer-lammam-create-file-hash-threat-before",
+        "077-tamer-lammam-create-file-hash-threat-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject invalid IP",
+      "title": "Reject invalid IP",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "threat_type": "IP Address",
+        "threat_value": "999.1.1.1",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body",
+            "message": "Value error, '999.1.1.1' does not appear to be an IPv4 or IPv6 address"
+          }
+        ]
+      },
+      "request_file": "078-tamer-lammam-reject-invalid-ip-request.png",
+      "response_file": "078-tamer-lammam-reject-invalid-ip-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:43.040Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject URL as domain",
+      "title": "Reject URL as domain",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "https://example.com/path",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body",
+            "message": "Value error, Provide a bare domain name, without a URL, path, or port"
+          }
+        ]
+      },
+      "request_file": "079-tamer-lammam-reject-url-as-domain-request.png",
+      "response_file": "079-tamer-lammam-reject-url-as-domain-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:44.315Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject invalid hash",
+      "title": "Reject invalid hash",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "threat_type": "File Hash",
+        "threat_value": "invalid",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body",
+            "message": "Value error, File hashes must be hexadecimal MD5, SHA-1, or SHA-256 values"
+          }
+        ]
+      },
+      "request_file": "080-tamer-lammam-reject-invalid-hash-request.png",
+      "response_file": "080-tamer-lammam-reject-invalid-hash-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:45.582Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject invalid severity",
+      "title": "Reject invalid severity",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Urgent",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.severity",
+            "message": "Input should be 'Low', 'Medium', 'High' or 'Critical'"
+          }
+        ]
+      },
+      "request_file": "081-tamer-lammam-reject-invalid-severity-request.png",
+      "response_file": "081-tamer-lammam-reject-invalid-severity-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:46.840Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject missing required fields",
+      "title": "Reject missing required fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 422,
+      "expected": 422,
+      "request": {},
+      "response": null,
+      "request_file": "082-tamer-lammam-reject-missing-required-fields-request.png",
+      "response_file": "082-tamer-lammam-reject-missing-required-fields-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:47.885Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject analyst threat creation",
+      "title": "Reject analyst threat creation",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 403,
+      "expected": 403,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "083-tamer-lammam-reject-analyst-threat-creation-request.png",
+      "response_file": "083-tamer-lammam-reject-analyst-threat-creation-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:49.174Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject missing authentication",
+      "title": "Reject missing authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 401,
+      "expected": 401,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "request_file": "084-tamer-lammam-reject-missing-authentication-request.png",
+      "response_file": "084-tamer-lammam-reject-missing-authentication-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:50.190Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — List threats",
+      "title": "List threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats?limit=200",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "085-tamer-lammam-list-threats-request.png",
+      "response_file": "085-tamer-lammam-list-threats-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:51.270Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Auditor can list threats",
+      "title": "Auditor can list threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "086-tamer-lammam-auditor-can-list-threats-request.png",
+      "response_file": "086-tamer-lammam-auditor-can-list-threats-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:52.305Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Employee cannot read threats",
+      "title": "Employee cannot read threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "087-tamer-lammam-employee-cannot-read-threats-request.png",
+      "response_file": "087-tamer-lammam-employee-cannot-read-threats-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:53.298Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Retrieve threat",
+      "title": "Retrieve threat",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/1",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "id": 1,
+        "threat_type": "Domain",
+        "threat_value": "1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification",
+        "date_added": "2026-10-20T08:40:35.928131Z"
+      },
+      "request_file": "088-tamer-lammam-retrieve-threat-request.png",
+      "response_file": "088-tamer-lammam-retrieve-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:54.339Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Missing threat",
+      "title": "Missing threat",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Threat not found"
+      },
+      "request_file": "089-tamer-lammam-missing-threat-request.png",
+      "response_file": "089-tamer-lammam-missing-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:55.335Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Search threats by type value severity source",
+      "title": "Search threats by type value severity source",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/search?threat_type=Domain&threat_value=1792485338708.example&severity=Critical&source=Tamer",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "id": 1,
+          "threat_type": "Domain",
+          "threat_value": "1792485338708.example",
+          "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+          "severity": "Critical",
+          "source": "Tamer local verification",
+          "date_added": "2026-10-20T08:40:35.928131Z"
+        }
+      ],
+      "request_file": "090-tamer-lammam-search-threats-by-type-value-severity-source-request.png",
+      "response_file": "090-tamer-lammam-search-threats-by-type-value-severity-source-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:56.343Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Auditor search denied by selected matrix",
+      "title": "Auditor search denied by selected matrix",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/search",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "091-tamer-lammam-auditor-search-denied-by-selected-matrix-request.png",
+      "response_file": "091-tamer-lammam-auditor-search-denied-by-selected-matrix-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:57.352Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Update threat",
+      "title": "Update threat",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/1",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "description": "Synthetic indicator reviewed during local testing.",
+        "severity": "High",
+        "source": "Tamer reviewed lab"
+      },
+      "response": {
+        "id": 1,
+        "threat_type": "Domain",
+        "threat_value": "1792485338708.example",
+        "description": "Synthetic indicator reviewed during local testing.",
+        "severity": "High",
+        "source": "Tamer reviewed lab",
+        "date_added": "2026-10-20T08:40:35.928131Z"
+      },
+      "request_file": "092-tamer-lammam-update-threat-request.png",
+      "response_file": "092-tamer-lammam-update-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:40:59.217Z",
+      "database_snapshots": [
+        "092-tamer-lammam-update-threat-before",
+        "092-tamer-lammam-update-threat-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject analyst update",
+      "title": "Reject analyst update",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/1",
+      "status": 403,
+      "expected": 403,
+      "request": {
+        "severity": "Low"
+      },
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "093-tamer-lammam-reject-analyst-update-request.png",
+      "response_file": "093-tamer-lammam-reject-analyst-update-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:00.308Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject empty update",
+      "title": "Reject empty update",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/1",
+      "status": 422,
+      "expected": 422,
+      "request": {},
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body",
+            "message": "Value error, At least one update is required"
+          }
+        ]
+      },
+      "request_file": "094-tamer-lammam-reject-empty-update-request.png",
+      "response_file": "094-tamer-lammam-reject-empty-update-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:01.407Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create removable threat",
+      "title": "Create removable threat",
+      "method": "POST",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "threat_type": "Domain",
+        "threat_value": "delete-1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification"
+      },
+      "response": {
+        "id": 5,
+        "threat_type": "Domain",
+        "threat_value": "delete-1792485338708.example",
+        "description": "Synthetic lab indicator; no real malicious domain is asserted.",
+        "severity": "Critical",
+        "source": "Tamer local verification",
+        "date_added": "2026-10-20T08:41:02.599685Z"
+      },
+      "request_file": "095-tamer-lammam-create-removable-threat-request.png",
+      "response_file": "095-tamer-lammam-create-removable-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:03.356Z",
+      "database_snapshots": [
+        "095-tamer-lammam-create-removable-threat-before",
+        "095-tamer-lammam-create-removable-threat-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject analyst deletion",
+      "title": "Reject analyst deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/5",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "096-tamer-lammam-reject-analyst-deletion-request.png",
+      "response_file": "096-tamer-lammam-reject-analyst-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:04.391Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Delete threat",
+      "title": "Delete threat",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/5",
+      "status": 204,
+      "expected": 204,
+      "request": null,
+      "response": null,
+      "request_file": "097-tamer-lammam-delete-threat-request.png",
+      "response_file": "097-tamer-lammam-delete-threat-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:05.919Z",
+      "database_snapshots": [
+        "097-tamer-lammam-delete-threat-before",
+        "097-tamer-lammam-delete-threat-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Deleted threat is missing",
+      "title": "Deleted threat is missing",
+      "method": "GET",
+      "url": "http://127.0.0.1:55668/Tamer-Lammam/threats/5",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Threat not found"
+      },
+      "request_file": "098-tamer-lammam-deleted-threat-is-missing-request.png",
+      "response_file": "098-tamer-lammam-deleted-threat-is-missing-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:06.932Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create administrator log",
+      "title": "Create administrator log",
+      "method": "POST",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "user_id": "3",
+        "action": "manual_review",
+        "description": "Synthetic audit record created through the administrator API.",
+        "severity": "Information",
+        "related_service": "tamer_verification"
+      },
+      "response": {
+        "id": 75,
+        "user_id": 3,
+        "original_user_id": 3,
+        "action": "manual_review",
+        "description": "Synthetic audit record created through the administrator API.",
+        "timestamp": "2026-10-20T08:41:08.068243Z",
+        "severity": "Information",
+        "related_service": "tamer_verification"
+      },
+      "request_file": "099-tamer-lammam-create-administrator-log-request.png",
+      "response_file": "099-tamer-lammam-create-administrator-log-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:08.811Z",
+      "database_snapshots": [
+        "099-tamer-lammam-create-administrator-log-before",
+        "099-tamer-lammam-create-administrator-log-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject analyst log creation",
+      "title": "Reject analyst log creation",
+      "method": "POST",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs",
+      "status": 403,
+      "expected": 403,
+      "request": {
+        "user_id": "3",
+        "action": "manual_review",
+        "description": "Synthetic audit record created through the administrator API.",
+        "severity": "Information",
+        "related_service": "tamer_verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "Only administrators or authenticated services may create audit records"
+      },
+      "request_file": "100-tamer-lammam-reject-analyst-log-creation-request.png",
+      "response_file": "100-tamer-lammam-reject-analyst-log-creation-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:10.116Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject invalid log severity",
+      "title": "Reject invalid log severity",
+      "method": "POST",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "user_id": "3",
+        "action": "manual_review",
+        "description": "Synthetic audit record created through the administrator API.",
+        "severity": "High",
+        "related_service": "tamer_verification"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.severity",
+            "message": "Input should be 'Information', 'Warning', 'Error' or 'Critical'"
+          }
+        ]
+      },
+      "request_file": "101-tamer-lammam-reject-invalid-log-severity-request.png",
+      "response_file": "101-tamer-lammam-reject-invalid-log-severity-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:11.440Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — List logs",
+      "title": "List logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs?limit=200",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "102-tamer-lammam-list-logs-request.png",
+      "response_file": "102-tamer-lammam-list-logs-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:12.493Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Analyst cannot list all logs",
+      "title": "Analyst cannot list all logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "103-tamer-lammam-analyst-cannot-list-all-logs-request.png",
+      "response_file": "103-tamer-lammam-analyst-cannot-list-all-logs-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:13.491Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Retrieve log",
+      "title": "Retrieve log",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/75",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "id": 75,
+        "user_id": 3,
+        "original_user_id": 3,
+        "action": "manual_review",
+        "description": "Synthetic audit record created through the administrator API.",
+        "timestamp": "2026-10-20T08:41:08.068243Z",
+        "severity": "Information",
+        "related_service": "tamer_verification"
+      },
+      "request_file": "104-tamer-lammam-retrieve-log-request.png",
+      "response_file": "104-tamer-lammam-retrieve-log-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:14.490Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Missing log",
+      "title": "Missing log",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Log not found"
+      },
+      "request_file": "105-tamer-lammam-missing-log-request.png",
+      "response_file": "105-tamer-lammam-missing-log-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:15.516Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Search logs by combined filters",
+      "title": "Search logs by combined filters",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/search?user_id=3&action=manual_review&severity=Information&related_service=tamer_verification",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "id": 75,
+          "user_id": 3,
+          "original_user_id": 3,
+          "action": "manual_review",
+          "description": "Synthetic audit record created through the administrator API.",
+          "timestamp": "2026-10-20T08:41:08.068243Z",
+          "severity": "Information",
+          "related_service": "tamer_verification"
+        }
+      ],
+      "request_file": "106-tamer-lammam-search-logs-by-combined-filters-request.png",
+      "response_file": "106-tamer-lammam-search-logs-by-combined-filters-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:16.526Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Analyst can search logs",
+      "title": "Analyst can search logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/search?action=login_failed",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "id": 11,
+          "user_id": 1,
+          "original_user_id": 1,
+          "action": "login_failed",
+          "description": "Invalid credentials or unavailable account",
+          "timestamp": "2026-10-20T08:37:42.832200Z",
+          "severity": "Warning",
+          "related_service": "users"
+        },
+        {
+          "id": 50,
+          "user_id": 3,
+          "original_user_id": 3,
+          "action": "login_failed",
+          "description": "Invalid credentials or unavailable account",
+          "timestamp": "2026-10-20T08:40:25.216709Z",
+          "severity": "Warning",
+          "related_service": "users"
+        }
+      ],
+      "request_file": "107-tamer-lammam-analyst-can-search-logs-request.png",
+      "response_file": "107-tamer-lammam-analyst-can-search-logs-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:17.562Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject invalid search date",
+      "title": "Reject invalid search date",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/search?date=invalid",
+      "status": 422,
+      "expected": 422,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "query.date",
+            "message": "Input should be a valid date or datetime, input is too short"
+          }
+        ]
+      },
+      "request_file": "108-tamer-lammam-reject-invalid-search-date-request.png",
+      "response_file": "108-tamer-lammam-reject-invalid-search-date-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:18.557Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Retrieve logs by user",
+      "title": "Retrieve logs by user",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/user/3",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "109-tamer-lammam-retrieve-logs-by-user-request.png",
+      "response_file": "109-tamer-lammam-retrieve-logs-by-user-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:19.636Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Create existing user with no personal activity",
+      "title": "Create existing user with no personal activity",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/register",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "full_name": "Synthetic empty-log user",
+        "username": "empty_1792485338708",
+        "email": "empty_1792485338708@example.com",
+        "password": "[excluded from shared evidence]",
+        "department": "Demo",
+        "role": "Regular Employee/User"
+      },
+      "response": {
+        "id": 8,
+        "full_name": "Synthetic empty-log user",
+        "username": "empty_1792485338708",
+        "email": "empty_1792485338708@example.com",
+        "department": "Demo",
+        "role": "Regular Employee/User",
+        "account_status": "Active",
+        "created_at": "2026-10-20T08:41:20.801117Z",
+        "last_login_at": null
+      },
+      "request_file": "110-tamer-lammam-create-existing-user-with-no-personal-activity-request.png",
+      "response_file": "110-tamer-lammam-create-existing-user-with-no-personal-activity-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:21.520Z",
+      "database_snapshots": [
+        "110-tamer-lammam-create-existing-user-with-no-personal-activity-before",
+        "110-tamer-lammam-create-existing-user-with-no-personal-activity-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Existing user with no logs",
+      "title": "Existing user with no logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/user/8",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [],
+      "request_file": "111-tamer-lammam-existing-user-with-no-logs-request.png",
+      "response_file": "111-tamer-lammam-existing-user-with-no-logs-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:22.538Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Missing log user",
+      "title": "Missing log user",
+      "method": "GET",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/user/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Related record not found"
+      },
+      "request_file": "112-tamer-lammam-missing-log-user-request.png",
+      "response_file": "112-tamer-lammam-missing-log-user-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:23.558Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Logs have no update API",
+      "title": "Logs have no update API",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/75",
+      "status": 405,
+      "expected": 405,
+      "request": {
+        "description": "tampering attempt"
+      },
+      "response": {
+        "status": "error",
+        "message": "Method Not Allowed"
+      },
+      "request_file": "113-tamer-lammam-logs-have-no-update-api-request.png",
+      "response_file": "113-tamer-lammam-logs-have-no-update-api-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:24.692Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject auditor log deletion",
+      "title": "Reject auditor log deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/75",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "114-tamer-lammam-reject-auditor-log-deletion-request.png",
+      "response_file": "114-tamer-lammam-reject-auditor-log-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:25.732Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Delete log as administrator",
+      "title": "Delete log as administrator",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs/75",
+      "status": 204,
+      "expected": 204,
+      "request": null,
+      "response": null,
+      "request_file": "115-tamer-lammam-delete-log-as-administrator-request.png",
+      "response_file": "115-tamer-lammam-delete-log-as-administrator-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:27.281Z",
+      "database_snapshots": [
+        "115-tamer-lammam-delete-log-as-administrator-before",
+        "115-tamer-lammam-delete-log-as-administrator-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Service audit delivery",
+      "title": "Service audit delivery",
+      "method": "POST",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "user_id": "3",
+        "action": "verified_delivery",
+        "description": "Synthetic audit record created through the administrator API.",
+        "severity": "Information",
+        "related_service": "tamer_verification",
+        "timestamp": "2026-10-20T08:35:38.645Z"
+      },
+      "response": {
+        "id": 82,
+        "user_id": 3,
+        "original_user_id": 3,
+        "action": "verified_delivery",
+        "description": "Synthetic audit record created through the administrator API.",
+        "timestamp": "2026-10-20T08:35:38.645000Z",
+        "severity": "Information",
+        "related_service": "tamer_verification"
+      },
+      "request_file": "116-tamer-lammam-service-audit-delivery-request.png",
+      "response_file": "116-tamer-lammam-service-audit-delivery-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:29.168Z",
+      "database_snapshots": [
+        "116-tamer-lammam-service-audit-delivery-before",
+        "116-tamer-lammam-service-audit-delivery-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Service retry is deduplicated",
+      "title": "Service retry is deduplicated",
+      "method": "POST",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "user_id": "3",
+        "action": "verified_delivery",
+        "description": "Synthetic audit record created through the administrator API.",
+        "severity": "Information",
+        "related_service": "tamer_verification",
+        "timestamp": "2026-10-20T08:35:38.645Z"
+      },
+      "response": {
+        "id": 82,
+        "user_id": 3,
+        "original_user_id": 3,
+        "action": "verified_delivery",
+        "description": "Synthetic audit record created through the administrator API.",
+        "timestamp": "2026-10-20T08:35:38.645000Z",
+        "severity": "Information",
+        "related_service": "tamer_verification"
+      },
+      "request_file": "117-tamer-lammam-service-retry-is-deduplicated-request.png",
+      "response_file": "117-tamer-lammam-service-retry-is-deduplicated-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:31.027Z",
+      "database_snapshots": [
+        "117-tamer-lammam-service-retry-is-deduplicated-before",
+        "117-tamer-lammam-service-retry-is-deduplicated-after"
+      ]
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Conflicting retry key rejected",
+      "title": "Conflicting retry key rejected",
+      "method": "POST",
+      "url": "http://127.0.0.1:55669/Tamer-Lammam/logs",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "user_id": "3",
+        "action": "changed_action",
+        "description": "Synthetic audit record created through the administrator API.",
+        "severity": "Information",
+        "related_service": "tamer_verification",
+        "timestamp": "2026-10-20T08:35:38.645Z"
+      },
+      "response": {
+        "status": "error",
+        "message": "Idempotency-Key was already used for a different event"
+      },
+      "request_file": "118-tamer-lammam-conflicting-retry-key-rejected-request.png",
+      "response_file": "118-tamer-lammam-conflicting-retry-key-rejected-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:32.333Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Generate summary report",
+      "title": "Generate summary report",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/summary",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "119-tamer-lammam-generate-summary-report-request.png",
+      "response_file": "119-tamer-lammam-generate-summary-report-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:33.376Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Generate incidents report",
+      "title": "Generate incidents report",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/incidents",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "generated_at": "2026-10-20T08:41:33.921057Z",
+        "total_incidents": 2,
+        "by_severity": {
+          "High": 2
+        },
+        "by_status": {
+          "Closed": 1,
+          "Open": 1
+        }
+      },
+      "request_file": "120-tamer-lammam-generate-incidents-report-request.png",
+      "response_file": "120-tamer-lammam-generate-incidents-report-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:34.444Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Generate assets report",
+      "title": "Generate assets report",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/assets",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "generated_at": "2026-10-20T08:41:34.970559Z",
+        "total_assets": 2,
+        "critical_assets": 1,
+        "by_type": {
+          "Server": 2
+        }
+      },
+      "request_file": "121-tamer-lammam-generate-assets-report-request.png",
+      "response_file": "121-tamer-lammam-generate-assets-report-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:35.446Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Generate threats report",
+      "title": "Generate threats report",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/threats",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "122-tamer-lammam-generate-threats-report-request.png",
+      "response_file": "122-tamer-lammam-generate-threats-report-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:36.495Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Generate activity report",
+      "title": "Generate activity report",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/activity",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "123-tamer-lammam-generate-activity-report-request.png",
+      "response_file": "123-tamer-lammam-generate-activity-report-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:37.543Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Generate vulnerabilities report from Joe API",
+      "title": "Generate vulnerabilities report from Joe API",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/vulnerabilities",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "generated_at": "2026-10-20T08:41:38.088052Z",
+        "total_vulnerabilities": 2,
+        "by_severity": {
+          "Critical": 1,
+          "Medium": 1
+        },
+        "by_status": {
+          "Open": 1,
+          "Under Investigation": 1
+        },
+        "critical_vulnerabilities": 1
+      },
+      "request_file": "124-tamer-lammam-generate-vulnerabilities-report-from-joe-api-request.png",
+      "response_file": "124-tamer-lammam-generate-vulnerabilities-report-from-joe-api-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:38.596Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject analyst report access",
+      "title": "Reject analyst report access",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/summary",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "125-tamer-lammam-reject-analyst-report-access-request.png",
+      "response_file": "125-tamer-lammam-reject-analyst-report-access-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:39.699Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Tamer Lammam",
+      "caption": "Tamer Lammam — Reject employee report access",
+      "title": "Reject employee report access",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/activity",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "126-tamer-lammam-reject-employee-report-access-request.png",
+      "response_file": "126-tamer-lammam-reject-employee-report-access-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:40.825Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Login admin",
+      "title": "Login admin",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_admin",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "127-joe-dib-login-admin-request.png",
+      "response_file": "127-joe-dib-login-admin-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:41:41.947Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Login analyst",
+      "title": "Login analyst",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_analyst",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "128-joe-dib-login-analyst-request.png",
+      "response_file": "128-joe-dib-login-analyst-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:41:43.057Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Login employee",
+      "title": "Login employee",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_employee",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "129-joe-dib-login-employee-request.png",
+      "response_file": "129-joe-dib-login-employee-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:41:44.198Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Login auditor",
+      "title": "Login auditor",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "identifier": "evidence_auditor",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "note": "Successful login token body excluded; actual HTTP status captured"
+      },
+      "request_file": "130-joe-dib-login-auditor-request.png",
+      "response_file": "130-joe-dib-login-auditor-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": true,
+      "captured_at": "2026-10-20T08:41:45.306Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject incorrect password",
+      "title": "Reject incorrect password",
+      "method": "POST",
+      "url": "http://127.0.0.1:55665/Joseph-Ghanem/users/login",
+      "status": 401,
+      "expected": 401,
+      "request": {
+        "identifier": "evidence_employee",
+        "password": "[excluded from shared evidence]"
+      },
+      "response": {
+        "status": "error",
+        "message": "Invalid credentials or unavailable account"
+      },
+      "request_file": "131-joe-dib-reject-incorrect-password-request.png",
+      "response_file": "131-joe-dib-reject-incorrect-password-response.png",
+      "credential_body_excluded": true,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:46.408Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create affected asset",
+      "title": "Create affected asset",
+      "method": "POST",
+      "url": "http://127.0.0.1:55666/Joseph-Ghanem/assets",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "name": "Joe Postman synthetic host",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.77",
+        "department": "Lab",
+        "owner_id": "3",
+        "criticality": "High"
+      },
+      "response": {
+        "name": "Joe Postman synthetic host",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.77",
+        "operating_system": null,
+        "department": "Lab",
+        "owner_id": 3,
+        "location": null,
+        "criticality": "High",
+        "status": "Active",
+        "id": 4
+      },
+      "request_file": "132-joe-dib-create-affected-asset-request.png",
+      "response_file": "132-joe-dib-create-affected-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:48.243Z",
+      "database_snapshots": [
+        "132-joe-dib-create-affected-asset-before",
+        "132-joe-dib-create-affected-asset-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create vulnerability",
+      "title": "Create vulnerability",
+      "method": "POST",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "title": "Synthetic scanner finding",
+        "description": "Demonstration record, not a real finding.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": 9.1,
+        "severity": "Critical",
+        "asset_id": "4",
+        "discovery_source": "Joe lab scanner"
+      },
+      "response": {
+        "id": 3,
+        "title": "Synthetic scanner finding",
+        "description": "Demonstration record, not a real finding.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "9.1",
+        "severity": "Critical",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "Open",
+        "created_at": "2026-10-20T08:41:49.377673Z",
+        "resolved_at": null
+      },
+      "request_file": "133-joe-dib-create-vulnerability-request.png",
+      "response_file": "133-joe-dib-create-vulnerability-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:50.179Z",
+      "database_snapshots": [
+        "133-joe-dib-create-vulnerability-before",
+        "133-joe-dib-create-vulnerability-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create second vulnerability",
+      "title": "Create second vulnerability",
+      "method": "POST",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "title": "Second synthetic finding",
+        "description": "Demonstration record, not a real finding.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": 2.1,
+        "severity": "Low",
+        "asset_id": "4",
+        "discovery_source": "Joe lab scanner"
+      },
+      "response": {
+        "id": 4,
+        "title": "Second synthetic finding",
+        "description": "Demonstration record, not a real finding.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "2.1",
+        "severity": "Low",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "Open",
+        "created_at": "2026-10-20T08:41:51.297677Z",
+        "resolved_at": null
+      },
+      "request_file": "134-joe-dib-create-second-vulnerability-request.png",
+      "response_file": "134-joe-dib-create-second-vulnerability-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:52.071Z",
+      "database_snapshots": [
+        "134-joe-dib-create-second-vulnerability-before",
+        "134-joe-dib-create-second-vulnerability-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — List vulnerabilities",
+      "title": "List vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities?limit=2",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "135-joe-dib-list-vulnerabilities-request.png",
+      "response_file": "135-joe-dib-list-vulnerabilities-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:53.163Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Retrieve vulnerability",
+      "title": "Retrieve vulnerability",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/3",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "id": 3,
+        "title": "Synthetic scanner finding",
+        "description": "Demonstration record, not a real finding.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "9.1",
+        "severity": "Critical",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "Open",
+        "created_at": "2026-10-20T08:41:49.377673Z",
+        "resolved_at": null
+      },
+      "request_file": "136-joe-dib-retrieve-vulnerability-request.png",
+      "response_file": "136-joe-dib-retrieve-vulnerability-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:54.202Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Search by CVE",
+      "title": "Search by CVE",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/search?cve_identifier=CVE-2026-10001",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "137-joe-dib-search-by-cve-request.png",
+      "response_file": "137-joe-dib-search-by-cve-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:55.271Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Search by severity and asset",
+      "title": "Search by severity and asset",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/search?severity=Critical&asset_id=4",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "id": 3,
+          "title": "Synthetic scanner finding",
+          "description": "Demonstration record, not a real finding.",
+          "cve_identifier": "CVE-2026-10001",
+          "cvss_score": "9.1",
+          "severity": "Critical",
+          "asset_id": 4,
+          "discovery_source": "Joe lab scanner",
+          "status": "Open",
+          "created_at": "2026-10-20T08:41:49.377673Z",
+          "resolved_at": null
+        }
+      ],
+      "request_file": "138-joe-dib-search-by-severity-and-asset-request.png",
+      "response_file": "138-joe-dib-search-by-severity-and-asset-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:56.296Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Search open vulnerabilities",
+      "title": "Search open vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/search?status=Open",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "139-joe-dib-search-open-vulnerabilities-request.png",
+      "response_file": "139-joe-dib-search-open-vulnerabilities-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:57.303Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Missing vulnerability",
+      "title": "Missing vulnerability",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Vulnerability not found"
+      },
+      "request_file": "140-joe-dib-missing-vulnerability-request.png",
+      "response_file": "140-joe-dib-missing-vulnerability-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:58.333Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject employee vulnerability access",
+      "title": "Reject employee vulnerability access",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "141-joe-dib-reject-employee-vulnerability-access-request.png",
+      "response_file": "141-joe-dib-reject-employee-vulnerability-access-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:41:59.392Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject unauthenticated access",
+      "title": "Reject unauthenticated access",
+      "method": "GET",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities",
+      "status": 401,
+      "expected": 401,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "request_file": "142-joe-dib-reject-unauthenticated-access-request.png",
+      "response_file": "142-joe-dib-reject-unauthenticated-access-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:00.399Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject CVSS outside range",
+      "title": "Reject CVSS outside range",
+      "method": "POST",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities",
+      "status": 422,
+      "expected": 422,
+      "request": {
+        "title": "Synthetic scanner finding",
+        "description": "Demonstration record, not a real finding.",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": 11,
+        "severity": "Critical",
+        "asset_id": "4",
+        "discovery_source": "Joe lab scanner"
+      },
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "body.cvss_score",
+            "message": "Input should be less than or equal to 10"
+          }
+        ]
+      },
+      "request_file": "143-joe-dib-reject-cvss-outside-range-request.png",
+      "response_file": "143-joe-dib-reject-cvss-outside-range-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:01.731Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject skipped vulnerability transition",
+      "title": "Reject skipped vulnerability transition",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/3",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "status": "Closed"
+      },
+      "response": {
+        "status": "error",
+        "message": "Allowed lifecycle: Open → Under Investigation → In Progress → Resolved → Closed"
+      },
+      "request_file": "144-joe-dib-reject-skipped-vulnerability-transition-request.png",
+      "response_file": "144-joe-dib-reject-skipped-vulnerability-transition-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:02.817Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Update vulnerability details",
+      "title": "Update vulnerability details",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/3",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "description": "Reviewed synthetic finding",
+        "severity": "High",
+        "cvss_score": 8.1
+      },
+      "response": {
+        "id": 3,
+        "title": "Synthetic scanner finding",
+        "description": "Reviewed synthetic finding",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "8.1",
+        "severity": "High",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "Open",
+        "created_at": "2026-10-20T08:41:49.377673Z",
+        "resolved_at": null
+      },
+      "request_file": "145-joe-dib-update-vulnerability-details-request.png",
+      "response_file": "145-joe-dib-update-vulnerability-details-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:04.528Z",
+      "database_snapshots": [
+        "145-joe-dib-update-vulnerability-details-before",
+        "145-joe-dib-update-vulnerability-details-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Advance vulnerability to Under Investigation",
+      "title": "Advance vulnerability to Under Investigation",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/3",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Under Investigation"
+      },
+      "response": {
+        "id": 3,
+        "title": "Synthetic scanner finding",
+        "description": "Reviewed synthetic finding",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "8.1",
+        "severity": "High",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "Under Investigation",
+        "created_at": "2026-10-20T08:41:49.377673Z",
+        "resolved_at": null
+      },
+      "request_file": "146-joe-dib-advance-vulnerability-to-under-investigation-request.png",
+      "response_file": "146-joe-dib-advance-vulnerability-to-under-investigation-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:06.192Z",
+      "database_snapshots": [
+        "146-joe-dib-advance-vulnerability-to-under-investigation-before",
+        "146-joe-dib-advance-vulnerability-to-under-investigation-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Advance vulnerability to In Progress",
+      "title": "Advance vulnerability to In Progress",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/3",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "In Progress"
+      },
+      "response": {
+        "id": 3,
+        "title": "Synthetic scanner finding",
+        "description": "Reviewed synthetic finding",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "8.1",
+        "severity": "High",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "In Progress",
+        "created_at": "2026-10-20T08:41:49.377673Z",
+        "resolved_at": null
+      },
+      "request_file": "147-joe-dib-advance-vulnerability-to-in-progress-request.png",
+      "response_file": "147-joe-dib-advance-vulnerability-to-in-progress-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:07.829Z",
+      "database_snapshots": [
+        "147-joe-dib-advance-vulnerability-to-in-progress-before",
+        "147-joe-dib-advance-vulnerability-to-in-progress-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Advance vulnerability to Resolved",
+      "title": "Advance vulnerability to Resolved",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/3",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Resolved"
+      },
+      "response": {
+        "id": 3,
+        "title": "Synthetic scanner finding",
+        "description": "Reviewed synthetic finding",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "8.1",
+        "severity": "High",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "Resolved",
+        "created_at": "2026-10-20T08:41:49.377673Z",
+        "resolved_at": "2026-10-20T08:42:08.725235Z"
+      },
+      "request_file": "148-joe-dib-advance-vulnerability-to-resolved-request.png",
+      "response_file": "148-joe-dib-advance-vulnerability-to-resolved-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:09.479Z",
+      "database_snapshots": [
+        "148-joe-dib-advance-vulnerability-to-resolved-before",
+        "148-joe-dib-advance-vulnerability-to-resolved-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Advance vulnerability to Closed",
+      "title": "Advance vulnerability to Closed",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/3",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Closed"
+      },
+      "response": {
+        "id": 3,
+        "title": "Synthetic scanner finding",
+        "description": "Reviewed synthetic finding",
+        "cve_identifier": "CVE-2026-10001",
+        "cvss_score": "8.1",
+        "severity": "High",
+        "asset_id": 4,
+        "discovery_source": "Joe lab scanner",
+        "status": "Closed",
+        "created_at": "2026-10-20T08:41:49.377673Z",
+        "resolved_at": "2026-10-20T08:42:08.725235Z"
+      },
+      "request_file": "149-joe-dib-advance-vulnerability-to-closed-request.png",
+      "response_file": "149-joe-dib-advance-vulnerability-to-closed-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:11.087Z",
+      "database_snapshots": [
+        "149-joe-dib-advance-vulnerability-to-closed-before",
+        "149-joe-dib-advance-vulnerability-to-closed-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject analyst vulnerability deletion",
+      "title": "Reject analyst vulnerability deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/4",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "150-joe-dib-reject-analyst-vulnerability-deletion-request.png",
+      "response_file": "150-joe-dib-reject-analyst-vulnerability-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:12.125Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Delete second vulnerability",
+      "title": "Delete second vulnerability",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55671/Joe-Dib/vulnerabilities/4",
+      "status": 204,
+      "expected": 204,
+      "request": null,
+      "response": null,
+      "request_file": "151-joe-dib-delete-second-vulnerability-request.png",
+      "response_file": "151-joe-dib-delete-second-vulnerability-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:13.671Z",
+      "database_snapshots": [
+        "151-joe-dib-delete-second-vulnerability-before",
+        "151-joe-dib-delete-second-vulnerability-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create Security Alert",
+      "title": "Create Security Alert",
+      "method": "POST",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "user_id": "3",
+        "title": "Security Alert demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Security Alert",
+        "severity": "Medium"
+      },
+      "response": {
+        "user_id": 3,
+        "title": "Security Alert demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Security Alert",
+        "severity": "Medium",
+        "id": 21,
+        "status": "Unread",
+        "created_at": "2026-10-20T08:42:14.733869Z",
+        "read_at": null
+      },
+      "request_file": "152-joe-dib-create-security-alert-request.png",
+      "response_file": "152-joe-dib-create-security-alert-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:15.487Z",
+      "database_snapshots": [
+        "152-joe-dib-create-security-alert-before",
+        "152-joe-dib-create-security-alert-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create System Notification",
+      "title": "Create System Notification",
+      "method": "POST",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "user_id": "3",
+        "title": "System Notification demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "System Notification",
+        "severity": "Medium"
+      },
+      "response": {
+        "user_id": 3,
+        "title": "System Notification demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "System Notification",
+        "severity": "Medium",
+        "id": 22,
+        "status": "Unread",
+        "created_at": "2026-10-20T08:42:16.531899Z",
+        "read_at": null
+      },
+      "request_file": "153-joe-dib-create-system-notification-request.png",
+      "response_file": "153-joe-dib-create-system-notification-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:17.280Z",
+      "database_snapshots": [
+        "153-joe-dib-create-system-notification-before",
+        "153-joe-dib-create-system-notification-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create Threat Alert",
+      "title": "Create Threat Alert",
+      "method": "POST",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "user_id": "3",
+        "title": "Threat Alert demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Threat Alert",
+        "severity": "Medium"
+      },
+      "response": {
+        "user_id": 3,
+        "title": "Threat Alert demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Threat Alert",
+        "severity": "Medium",
+        "id": 23,
+        "status": "Unread",
+        "created_at": "2026-10-20T08:42:18.299915Z",
+        "read_at": null
+      },
+      "request_file": "154-joe-dib-create-threat-alert-request.png",
+      "response_file": "154-joe-dib-create-threat-alert-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:19.060Z",
+      "database_snapshots": [
+        "154-joe-dib-create-threat-alert-before",
+        "154-joe-dib-create-threat-alert-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create Vulnerability Alert",
+      "title": "Create Vulnerability Alert",
+      "method": "POST",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "user_id": "3",
+        "title": "Vulnerability Alert demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Vulnerability Alert",
+        "severity": "Medium"
+      },
+      "response": {
+        "user_id": 3,
+        "title": "Vulnerability Alert demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Vulnerability Alert",
+        "severity": "Medium",
+        "id": 24,
+        "status": "Unread",
+        "created_at": "2026-10-20T08:42:20.142929Z",
+        "read_at": null
+      },
+      "request_file": "155-joe-dib-create-vulnerability-alert-request.png",
+      "response_file": "155-joe-dib-create-vulnerability-alert-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:20.842Z",
+      "database_snapshots": [
+        "155-joe-dib-create-vulnerability-alert-before",
+        "155-joe-dib-create-vulnerability-alert-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create Incident Assignment",
+      "title": "Create Incident Assignment",
+      "method": "POST",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "user_id": "3",
+        "title": "Incident Assignment demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Incident Assignment",
+        "severity": "Medium"
+      },
+      "response": {
+        "user_id": 3,
+        "title": "Incident Assignment demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Incident Assignment",
+        "severity": "Medium",
+        "id": 25,
+        "status": "Unread",
+        "created_at": "2026-10-20T08:42:21.897604Z",
+        "read_at": null
+      },
+      "request_file": "156-joe-dib-create-incident-assignment-request.png",
+      "response_file": "156-joe-dib-create-incident-assignment-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:22.671Z",
+      "database_snapshots": [
+        "156-joe-dib-create-incident-assignment-before",
+        "156-joe-dib-create-incident-assignment-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Retrieve user notifications",
+      "title": "Retrieve user notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/user/3",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "157-joe-dib-retrieve-user-notifications-request.png",
+      "response_file": "157-joe-dib-retrieve-user-notifications-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:23.729Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Retrieve notification",
+      "title": "Retrieve notification",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/25",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "user_id": 3,
+        "title": "Incident Assignment demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Incident Assignment",
+        "severity": "Medium",
+        "id": 25,
+        "status": "Unread",
+        "created_at": "2026-10-20T08:42:21.897604Z",
+        "read_at": null
+      },
+      "request_file": "158-joe-dib-retrieve-notification-request.png",
+      "response_file": "158-joe-dib-retrieve-notification-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:24.733Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Missing notification",
+      "title": "Missing notification",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Notification not found"
+      },
+      "request_file": "159-joe-dib-missing-notification-request.png",
+      "response_file": "159-joe-dib-missing-notification-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:25.758Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Mark notification read",
+      "title": "Mark notification read",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/25/read",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "user_id": 3,
+        "title": "Incident Assignment demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Incident Assignment",
+        "severity": "Medium",
+        "id": 25,
+        "status": "Read",
+        "created_at": "2026-10-20T08:42:21.897604Z",
+        "read_at": "2026-10-20T08:42:26.586233Z"
+      },
+      "request_file": "160-joe-dib-mark-notification-read-request.png",
+      "response_file": "160-joe-dib-mark-notification-read-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:27.344Z",
+      "database_snapshots": [
+        "160-joe-dib-mark-notification-read-before",
+        "160-joe-dib-mark-notification-read-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Repeat mark-read preserves timestamp",
+      "title": "Repeat mark-read preserves timestamp",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/25/read",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "user_id": 3,
+        "title": "Incident Assignment demonstration",
+        "message": "Synthetic local API execution.",
+        "notification_type": "Incident Assignment",
+        "severity": "Medium",
+        "id": 25,
+        "status": "Read",
+        "created_at": "2026-10-20T08:42:21.897604Z",
+        "read_at": "2026-10-20T08:42:26.586233Z"
+      },
+      "request_file": "161-joe-dib-repeat-mark-read-preserves-timestamp-request.png",
+      "response_file": "161-joe-dib-repeat-mark-read-preserves-timestamp-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:28.922Z",
+      "database_snapshots": [
+        "161-joe-dib-repeat-mark-read-preserves-timestamp-before",
+        "161-joe-dib-repeat-mark-read-preserves-timestamp-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Search read notifications",
+      "title": "Search read notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/search?status=Read",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "user_id": 3,
+          "title": "Incident Assignment demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Incident Assignment",
+          "severity": "Medium",
+          "id": 25,
+          "status": "Read",
+          "created_at": "2026-10-20T08:42:21.897604Z",
+          "read_at": "2026-10-20T08:42:26.586233Z"
+        }
+      ],
+      "request_file": "162-joe-dib-search-read-notifications-request.png",
+      "response_file": "162-joe-dib-search-read-notifications-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:29.977Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Search type and severity",
+      "title": "Search type and severity",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/search?notification_type=Security%20Alert&severity=Medium",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "user_id": 3,
+          "title": "Security Alert demonstration",
+          "message": "Synthetic local API execution.",
+          "notification_type": "Security Alert",
+          "severity": "Medium",
+          "id": 21,
+          "status": "Unread",
+          "created_at": "2026-10-20T08:42:14.733869Z",
+          "read_at": null
+        }
+      ],
+      "request_file": "163-joe-dib-search-type-and-severity-request.png",
+      "response_file": "163-joe-dib-search-type-and-severity-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:31.002Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Search user",
+      "title": "Search user",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/search?user_id=3",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "164-joe-dib-search-user-request.png",
+      "response_file": "164-joe-dib-search-user-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:32.046Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject another user’s notification access",
+      "title": "Reject another user’s notification access",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/25",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Notification belongs to another user"
+      },
+      "request_file": "165-joe-dib-reject-another-user-s-notification-access-request.png",
+      "response_file": "165-joe-dib-reject-another-user-s-notification-access-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:33.075Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject auditor mark-read",
+      "title": "Reject auditor mark-read",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/25/read",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "166-joe-dib-reject-auditor-mark-read-request.png",
+      "response_file": "166-joe-dib-reject-auditor-mark-read-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:34.100Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject employee search",
+      "title": "Reject employee search",
+      "method": "GET",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/search",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "167-joe-dib-reject-employee-search-request.png",
+      "response_file": "167-joe-dib-reject-employee-search-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:35.166Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject employee notification deletion",
+      "title": "Reject employee notification deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/25",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "168-joe-dib-reject-employee-notification-deletion-request.png",
+      "response_file": "168-joe-dib-reject-employee-notification-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:36.158Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Delete notification",
+      "title": "Delete notification",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55672/Joe-Dib/notifications/25",
+      "status": 204,
+      "expected": 204,
+      "request": null,
+      "response": null,
+      "request_file": "169-joe-dib-delete-notification-request.png",
+      "response_file": "169-joe-dib-delete-notification-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:37.725Z",
+      "database_snapshots": [
+        "169-joe-dib-delete-notification-before",
+        "169-joe-dib-delete-notification-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create playbook",
+      "title": "Create playbook",
+      "method": "POST",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "name": "Joe synthetic response",
+        "description": "Manual response tracking demonstration",
+        "incident_category": "Malware",
+        "severity": "High"
+      },
+      "response": {
+        "name": "Joe synthetic response",
+        "description": "Manual response tracking demonstration",
+        "incident_category": "Malware",
+        "severity": "High",
+        "id": 1,
+        "created_by": 1,
+        "created_at": "2026-10-20T08:42:38.800177Z"
+      },
+      "request_file": "170-joe-dib-create-playbook-request.png",
+      "response_file": "170-joe-dib-create-playbook-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:39.528Z",
+      "database_snapshots": [
+        "170-joe-dib-create-playbook-before",
+        "170-joe-dib-create-playbook-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Create second playbook",
+      "title": "Create second playbook",
+      "method": "POST",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "name": "Joe secondary procedure",
+        "description": "Manual response tracking demonstration",
+        "incident_category": "Malware",
+        "severity": "High"
+      },
+      "response": {
+        "name": "Joe secondary procedure",
+        "description": "Manual response tracking demonstration",
+        "incident_category": "Malware",
+        "severity": "High",
+        "id": 2,
+        "created_by": 1,
+        "created_at": "2026-10-20T08:42:40.579706Z"
+      },
+      "request_file": "171-joe-dib-create-second-playbook-request.png",
+      "response_file": "171-joe-dib-create-second-playbook-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:41.338Z",
+      "database_snapshots": [
+        "171-joe-dib-create-second-playbook-before",
+        "171-joe-dib-create-second-playbook-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — List playbooks",
+      "title": "List playbooks",
+      "method": "GET",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks?limit=2",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": [
+        {
+          "name": "Joe synthetic response",
+          "description": "Manual response tracking demonstration",
+          "incident_category": "Malware",
+          "severity": "High",
+          "id": 1,
+          "created_by": 1,
+          "created_at": "2026-10-20T08:42:38.800177Z"
+        },
+        {
+          "name": "Joe secondary procedure",
+          "description": "Manual response tracking demonstration",
+          "incident_category": "Malware",
+          "severity": "High",
+          "id": 2,
+          "created_by": 1,
+          "created_at": "2026-10-20T08:42:40.579706Z"
+        }
+      ],
+      "request_file": "172-joe-dib-list-playbooks-request.png",
+      "response_file": "172-joe-dib-list-playbooks-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:42.435Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Missing playbook",
+      "title": "Missing playbook",
+      "method": "GET",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks/2147483647",
+      "status": 404,
+      "expected": 404,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Playbook not found"
+      },
+      "request_file": "173-joe-dib-missing-playbook-request.png",
+      "response_file": "173-joe-dib-missing-playbook-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:43.466Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Add response step 1",
+      "title": "Add response step 1",
+      "method": "POST",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks/1/actions",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "description": "Synthetic response step 1",
+        "step_number": 1,
+        "assigned_user_id": "2"
+      },
+      "response": {
+        "id": 1,
+        "playbook_id": 1,
+        "description": "Synthetic response step 1",
+        "step_number": 1,
+        "status": "Pending",
+        "assigned_user_id": 2,
+        "completed_at": null
+      },
+      "request_file": "174-joe-dib-add-response-step-1-request.png",
+      "response_file": "174-joe-dib-add-response-step-1-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:45.245Z",
+      "database_snapshots": [
+        "174-joe-dib-add-response-step-1-before",
+        "174-joe-dib-add-response-step-1-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Add response step 2",
+      "title": "Add response step 2",
+      "method": "POST",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks/1/actions",
+      "status": 201,
+      "expected": 201,
+      "request": {
+        "description": "Synthetic response step 2",
+        "step_number": 2,
+        "assigned_user_id": "2"
+      },
+      "response": {
+        "id": 2,
+        "playbook_id": 1,
+        "description": "Synthetic response step 2",
+        "step_number": 2,
+        "status": "Pending",
+        "assigned_user_id": 2,
+        "completed_at": null
+      },
+      "request_file": "175-joe-dib-add-response-step-2-request.png",
+      "response_file": "175-joe-dib-add-response-step-2-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:46.929Z",
+      "database_snapshots": [
+        "175-joe-dib-add-response-step-2-before",
+        "175-joe-dib-add-response-step-2-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject duplicate action step",
+      "title": "Reject duplicate action step",
+      "method": "POST",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks/1/actions",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "description": "Duplicate",
+        "step_number": 2
+      },
+      "response": {
+        "status": "error",
+        "message": "Step number must be the next consecutive number"
+      },
+      "request_file": "176-joe-dib-reject-duplicate-action-step-request.png",
+      "response_file": "176-joe-dib-reject-duplicate-action-step-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:48.025Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject out-of-order execution",
+      "title": "Reject out-of-order execution",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55673/Joe-Dib/actions/2/status",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "status": "In Progress"
+      },
+      "response": {
+        "status": "error",
+        "message": "Complete earlier actions before starting this step"
+      },
+      "request_file": "177-joe-dib-reject-out-of-order-execution-request.png",
+      "response_file": "177-joe-dib-reject-out-of-order-execution-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:49.116Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject skipped action lifecycle",
+      "title": "Reject skipped action lifecycle",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55673/Joe-Dib/actions/1/status",
+      "status": 409,
+      "expected": 409,
+      "request": {
+        "status": "Completed"
+      },
+      "response": {
+        "status": "error",
+        "message": "Allowed action lifecycle: Pending → In Progress → Completed"
+      },
+      "request_file": "178-joe-dib-reject-skipped-action-lifecycle-request.png",
+      "response_file": "178-joe-dib-reject-skipped-action-lifecycle-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:50.176Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Step 1 In Progress",
+      "title": "Step 1 In Progress",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55673/Joe-Dib/actions/1/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "In Progress"
+      },
+      "response": {
+        "id": 1,
+        "playbook_id": 1,
+        "description": "Synthetic response step 1",
+        "step_number": 1,
+        "status": "In Progress",
+        "assigned_user_id": 2,
+        "completed_at": null
+      },
+      "request_file": "179-joe-dib-step-1-in-progress-request.png",
+      "response_file": "179-joe-dib-step-1-in-progress-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:51.828Z",
+      "database_snapshots": [
+        "179-joe-dib-step-1-in-progress-before",
+        "179-joe-dib-step-1-in-progress-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Step 1 Completed",
+      "title": "Step 1 Completed",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55673/Joe-Dib/actions/1/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Completed"
+      },
+      "response": {
+        "id": 1,
+        "playbook_id": 1,
+        "description": "Synthetic response step 1",
+        "step_number": 1,
+        "status": "Completed",
+        "assigned_user_id": 2,
+        "completed_at": "2026-10-20T08:42:52.709094Z"
+      },
+      "request_file": "180-joe-dib-step-1-completed-request.png",
+      "response_file": "180-joe-dib-step-1-completed-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:53.455Z",
+      "database_snapshots": [
+        "180-joe-dib-step-1-completed-before",
+        "180-joe-dib-step-1-completed-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Step 2 In Progress",
+      "title": "Step 2 In Progress",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55673/Joe-Dib/actions/2/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "In Progress"
+      },
+      "response": {
+        "id": 2,
+        "playbook_id": 1,
+        "description": "Synthetic response step 2",
+        "step_number": 2,
+        "status": "In Progress",
+        "assigned_user_id": 2,
+        "completed_at": null
+      },
+      "request_file": "181-joe-dib-step-2-in-progress-request.png",
+      "response_file": "181-joe-dib-step-2-in-progress-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:55.058Z",
+      "database_snapshots": [
+        "181-joe-dib-step-2-in-progress-before",
+        "181-joe-dib-step-2-in-progress-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Step 2 Completed",
+      "title": "Step 2 Completed",
+      "method": "PUT",
+      "url": "http://127.0.0.1:55673/Joe-Dib/actions/2/status",
+      "status": 200,
+      "expected": 200,
+      "request": {
+        "status": "Completed"
+      },
+      "response": {
+        "id": 2,
+        "playbook_id": 1,
+        "description": "Synthetic response step 2",
+        "step_number": 2,
+        "status": "Completed",
+        "assigned_user_id": 2,
+        "completed_at": "2026-10-20T08:42:55.933637Z"
+      },
+      "request_file": "182-joe-dib-step-2-completed-request.png",
+      "response_file": "182-joe-dib-step-2-completed-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:56.703Z",
+      "database_snapshots": [
+        "182-joe-dib-step-2-completed-before",
+        "182-joe-dib-step-2-completed-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Retrieve playbook with history",
+      "title": "Retrieve playbook with history",
+      "method": "GET",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks/1",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": null,
+      "request_file": "183-joe-dib-retrieve-playbook-with-history-request.png",
+      "response_file": "183-joe-dib-retrieve-playbook-with-history-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:57.753Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject employee playbook access",
+      "title": "Reject employee playbook access",
+      "method": "GET",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "184-joe-dib-reject-employee-playbook-access-request.png",
+      "response_file": "184-joe-dib-reject-employee-playbook-access-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:58.742Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Reject analyst playbook deletion",
+      "title": "Reject analyst playbook deletion",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks/2",
+      "status": 403,
+      "expected": 403,
+      "request": null,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "request_file": "185-joe-dib-reject-analyst-playbook-deletion-request.png",
+      "response_file": "185-joe-dib-reject-analyst-playbook-deletion-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:42:59.749Z",
+      "database_snapshots": []
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Delete second playbook",
+      "title": "Delete second playbook",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:55673/Joe-Dib/playbooks/2",
+      "status": 204,
+      "expected": 204,
+      "request": null,
+      "response": null,
+      "request_file": "186-joe-dib-delete-second-playbook-request.png",
+      "response_file": "186-joe-dib-delete-second-playbook-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:43:01.361Z",
+      "database_snapshots": [
+        "186-joe-dib-delete-second-playbook-before",
+        "186-joe-dib-delete-second-playbook-after"
+      ]
+    },
+    {
+      "owner": "Joe Dib",
+      "caption": "Joe Dib — Generate integrated vulnerability report",
+      "title": "Generate integrated vulnerability report",
+      "method": "GET",
+      "url": "http://127.0.0.1:55670/Tamer-Lammam/reports/vulnerabilities",
+      "status": 200,
+      "expected": 200,
+      "request": null,
+      "response": {
+        "generated_at": "2026-10-20T08:43:01.909233Z",
+        "total_vulnerabilities": 3,
+        "by_severity": {
+          "Critical": 1,
+          "High": 1,
+          "Medium": 1
+        },
+        "by_status": {
+          "Closed": 1,
+          "Open": 1,
+          "Under Investigation": 1
+        },
+        "critical_vulnerabilities": 1
+      },
+      "request_file": "187-joe-dib-generate-integrated-vulnerability-report-request.png",
+      "response_file": "187-joe-dib-generate-integrated-vulnerability-report-response.png",
+      "credential_body_excluded": false,
+      "token_body_excluded": false,
+      "captured_at": "2026-10-20T08:43:02.412Z",
+      "database_snapshots": []
+    }
+  ]
+}

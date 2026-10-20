@@ -54,7 +54,7 @@ def test_authentication_denial_fails_closed_when_logging_is_unavailable(system, 
     def unavailable():
         raise OperationalError('unavailable', {}, Exception('offline'))
 
-    monkeypatch.setattr(errors, 'SessionLocal', unavailable)
+    monkeypatch.setattr(errors, 'audit_session', unavailable)
     response = system['users'].get('/Joseph-Ghanem/users')
     assert response.status_code == 503
     assert response.json() == {'status': 'error', 'message': 'Security logging is unavailable'}

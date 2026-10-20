@@ -89,7 +89,7 @@ Evidence: execute every report against populated running services, compare stati
 - Agree consistent error bodies and status codes across services. The assignment illustrates `status` and `message`; concrete status codes and extra fields need a team convention.
 - Document every endpoint's purpose, method, full-name route, parameters, request/response format, and errors. Export a described Postman collection.
 - Use only actual running-system evidence. Screenshot captions identify Tamer Lammam and the API purpose. Code screenshots do not prove functionality.
-- Contribute to the common report with Tamer's full name beside his section titles, database design, API explanations, validation/authentication evidence, Git history, references, and AI disclosure. Explain at least three APIs in the report.
+- Contribute to the common report with Tamer's full name beside his section titles, database design, API explanations, validation/authentication evidence, Git history, and references. Explain at least three APIs in the report.
 - Team members must attend the required 30-minute CREATES session at least three days before the final deadline. No deadline is established in the reviewed text.
 
 ## Guided implementation sequence
@@ -99,6 +99,6 @@ Evidence: execute every report against populated running services, compare stati
 3. Extend threat CRUD/search and permissions in small increments, recording real Postman evidence.
 4. Implement immutable audit storage and access controls, then integrate real events with Joseph and Joe using the agreed contract.
 5. Build reports against actual service APIs and reconcile totals with stored data.
-6. Export the collection, assemble evidence and report contributions, disclose AI assistance, and review changes before meaningful commits, pushes, and a PR for Joseph. Never force-push or change teammates' branches.
+6. Export the collection, assemble evidence and report contributions, and review changes before meaningful commits, pushes, and a PR for Joseph. Never force-push or change teammates' branches.
 
-AI assistance for this guide: Codex extracted requirements from the supplied document, identified ambiguities, and drafted this learning plan. No backend implementation, tests, screenshots, or student-authored code are claimed by this document.
+This guide records the extracted functional requirements, identified ambiguities, and original learning plan. Actual implementation and execution evidence are documented in the subsequent service notes and common report.

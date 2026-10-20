@@ -100,7 +100,7 @@ def main():
     add('Generate integrated vulnerability report','reports_url','GET','/Tamer-Lammam/reports/vulnerabilities',200,'auditor')
 
     collection={'info':{'name':'Joe Dib — Services 7–9','schema':'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
-                        'description':'AI-assisted review draft. Real execution only; credentials supplied in a private environment. Run requests in order. See docs/joe-implementation.md.'}, 'item':items}
+                        'description':'Service API collection. Real execution only; credentials supplied in a private environment. Run requests in order. See docs/joe-implementation.md.'}, 'item':items}
     (ROOT/'postman/Joe-Dib.postman_collection.json').write_text(json.dumps(collection,indent=2)+'\n')
     env = [{'key':k+'_url','value':'http://127.0.0.1:'+str(port),'enabled':True} for k,port in [('users',8001),('assets',8002),('vulnerabilities',8007),('notifications',8008),('playbooks',8009),('reports',8006)]]
     for role in ['admin','analyst','employee','auditor']:

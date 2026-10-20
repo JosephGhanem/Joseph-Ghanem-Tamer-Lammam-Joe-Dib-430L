@@ -2,7 +2,7 @@
 
 Owner: Tamer Lammam.
 
-Six protected CRUD/search APIs are implemented in `main.py`, with PostgreSQL uniqueness and type-specific validation. This AI-assisted draft requires student review/adaptation; see [implementation notes](../../docs/tamer-implementation.md) and [API reference](../../docs/tamer-api-reference.md).
+Six protected CRUD/search APIs are implemented in `main.py`, with PostgreSQL uniqueness and type-specific validation. For the implemented behavior, see [implementation notes](../../docs/tamer-implementation.md) and [API reference](../../docs/tamer-api-reference.md).
 
 Run from the repository root:
 

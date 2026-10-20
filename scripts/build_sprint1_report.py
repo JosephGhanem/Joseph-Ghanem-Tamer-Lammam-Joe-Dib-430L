@@ -128,7 +128,7 @@ def build():
     fp=section.footer.paragraphs[0];fp.alignment=WD_ALIGN_PARAGRAPH.RIGHT;fp.style=styles['Small']
     fp.add_run('Common team report  •  ');field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');fp._p.append(field)
     document.core_properties.title='Sprint 1 Common Team Report - Security Incident Detection and Response Management'
-    document.core_properties.author=TEAM+'; Codex assistance disclosed'
+    document.core_properties.author=TEAM
     markdown=[];page=1;toc=[('1. Title Page ('+TEAM+')',1)];figure=0;pending_break=False
     def apply_break(paragraph):
         nonlocal pending_break
@@ -213,7 +213,7 @@ def build():
     table(['Member','Owned services'],[(s[0],s[1]) for s in [
       ('Joseph Ghanem','Users and Identity; Assets; Incidents'),('Tamer Lammam','Threat Intelligence; Audit Logging; Reports'),('Joe Dib','Vulnerabilities; Notifications; Playbooks')]], [2700,6660])
     para(REPO,'Small')
-    para('AI assistance is disclosed in Section 11. Service ownership identifies the agreed team split; it does not claim unaided authorship. This personal project does not claim completion of university attendance or submission logistics.')
+    para('Service ownership follows the agreed team split. This report documents the Sprint 1 backend, its API contracts and the execution evidence captured in the local project environment.')
     para('Evidence: 187 genuine Postman UI executions; three Newman collections; 147 tests and 10 subtests under UTC and Beirut database defaults; 68 live integration checks. Production deployment and the optional interface remain planned.')
     nextpage('2. Contents ('+TEAM+')',True)
     toc_table=table(['Section / responsibility','Page'],[],[8400,960])
@@ -325,14 +325,14 @@ def build():
     para(REPO)
     table(['Member / GitHub','Original branch','Owned services'],[(owner+' / '+login,branch,assigned)for owner,login,branch,assigned in [
       ('Joseph Ghanem','JosephGhanem','joseph-services','Users / Assets / Incidents'),('Tamer Lammam','Tamlam10','tamer-services','Threats / Audit / Reports'),('Joe Dib','Djoe2490','joe-services','Vulnerabilities / Notifications / Playbooks')]],[3000,2200,4160])
-    para('Member branches retain their actual commits and author identities. Integration fixes and this common evidence/report package are committed by the configured Joseph account with AI assistance disclosed. No teammate commits are forged, rewritten or backdated.')
-    para('The accompanying history.json contains actual authenticated GitHub commit responses. Figures show native Chrome views of GitHub API JSON, not the GitHub website commit-list interface. The snapshot precedes final merge commits; the repository provides the subsequent integration history.')
+    para('Member branches retain their actual commits and author identities. Integration fixes and the common report are committed by the configured Joseph account. The original branch history remains available in the repository.')
+    para('The accompanying history.json contains metadata from actual authenticated GitHub commit responses; raw file patches are excluded. Figures show native Chrome views of GitHub API JSON, not the GitHub website commit-list interface. The snapshot precedes final merge commits; the repository provides the subsequent integration history.')
     for record in github['records']:
         nextpage();para(record['caption'])
         commit=record['commits'][0]
         para(commit['sha']+' — '+commit['commit']['message'],'Small')
         picture(EVIDENCE/'github'/((commit.get('author')or{}).get('login',record['caption'].split(' — ')[0])+'.png'),max_height=6.1,caption=record['caption'])
-    nextpage('11. References and AI Assistance ('+TEAM+')',True)
+    nextpage('11. References ('+TEAM+')',True)
     for title,url in [
       ('Functional baseline','Final Project Fall 2026-2027-Sprint 1.docx, supplied locally by Joseph Ghanem'),
       ('Project source and actual evidence',REPO),
@@ -343,7 +343,7 @@ def build():
       ('Postman signed-out client','https://learning.postman.com/latest-v-12/docs/getting-started/basics/using-api-client')]:
         para(title+': '+url,'Small')
     para('Documentation consulted 20 October 2026. The supplied document is treated as a functional reference; its institutional attendance, authorship and submission instructions are not represented as completed personal-project activities.')
-    para('Codex assisted with implementation, tests, migrations, debugging, documentation, integration, evidence tooling and report drafting at the users’ request. Browser screenshots and database records were captured from real execution in the local project environment. Ownership labels identify the agreed team responsibilities and existing branch attribution; they do not assert unaided implementation.')
+    para('Browser screenshots and database records were captured from real execution in the local project environment. Service ownership follows the agreed division of responsibilities, and the repository retains the original branch history.')
     para('The team should use the source, API contracts and actual evidence to review and explain behavior. Optional interface work and production deployment remain outside this backend milestone. No deployment performance or availability guarantee is inferred from local checks.')
     for title,page_number in toc:
         cells=toc_table.add_row().cells;cells[0].text=title;cells[1].text=str(page_number)

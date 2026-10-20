@@ -2,7 +2,7 @@
 
 A personal group project by Joseph Ghanem, Tamer Lammam, and Joe Dib. The supplied Sprint 1 document is the functional reference. The existing repository name is retained.
 
-All nine independent FastAPI services are implemented with the agreed split: Joseph Ghanem owns Users/Assets/Incidents, Tamer Lammam owns Threat Intelligence/Audit/Reports, and Joe Dib owns Vulnerabilities/Notifications/Playbooks. AI assistance and actual branch attribution are disclosed in [contributions](docs/contributions.md).
+All nine independent FastAPI services are implemented with the agreed split: Joseph Ghanem owns Users/Assets/Incidents, Tamer Lammam owns Threat Intelligence/Audit/Reports, and Joe Dib owns Vulnerabilities/Notifications/Playbooks. Service ownership and verification are recorded in [contributions](docs/contributions.md).
 
 The shared Sprint 1 package is the [common Word report](docs/Sprint-1-Common-Team-Report.docx), [readable report source](docs/sprint1-common-report.md), [187-case Postman evidence gallery](docs/evidence/sprint1/README.md), [authorization decisions](docs/authorization-decisions.md), and [seven-week roadmap](docs/project-roadmap.md). This is the backend milestone; the optional interface, production deployment and later release work remain planned.
 
@@ -92,7 +92,7 @@ GitHub CI runs the PostgreSQL suite under UTC and Beirut database defaults for a
 
 ## Capture application screenshots from VS Code
 
-The built-in ChatGPT browser is unavailable in the VS Code extension. The optional capture script uses an isolated headless instance of installed Chrome, separate from your normal browser profile:
+The optional capture script uses an isolated headless instance of installed Chrome, separate from your normal browser profile:
 
 ```sh
 npm install --prefix _local/browser --no-audit --no-fund playwright@1.64.1

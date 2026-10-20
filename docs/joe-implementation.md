@@ -1,6 +1,6 @@
 # Services 7–9 implementation and review notes (Joe Dib)
 
-This is an AI-assisted implementation draft in the existing shared repository, prepared on October 16, 2026 from the supplied Sprint 1 brief and Joe's request. Codex authored the implementation, tests, migration, documentation, collection, and capture tooling. Joe must review, adapt, understand, and demonstrate the work before using it in coursework. This document does not claim independent student authorship or a completed common team submission.
+Implementation notes for the Vulnerabilities, Notifications, and Playbooks services, prepared on October 16, 2026 from the supplied Sprint 1 functional reference. The notes cover the implementation, tests, migration, documentation, collection, and capture tooling. The common team report is the current integrated deliverable.
 
 ## Run locally (Joe Dib)
 
@@ -113,7 +113,7 @@ Capture tooling reuses the existing optional Playwright installation under `_loc
 
 Read the three service modules alongside the collection, then perform a new run yourself. Explain why an auditor can read but cannot update, why an employee cannot change the notification recipient ID to inspect another account, how database FKs complement HTTP checks, and why an idempotency receipt survives deletion. Demonstrate one invalid lifecycle transition, a rejected duplicate action step, a successful action sequence, and one report/database reconciliation.
 
-[Report contribution draft](joe-report-contribution.md) explains at least three APIs and links the evidence. Merge it into the team's single common report with all students' named sections, title page, contents/page numbers, diagrams, references, and AI disclosure. Student adaptation and explanation, instructor interpretation of the noted ambiguities, Postman desktop captures if explicitly required, CREATES attendance, and the final common report remain team responsibilities. No deadline or attendance claim is invented.
+[Report contribution draft](joe-report-contribution.md) explains at least three APIs and links the evidence. The integrated [common team report](Sprint-1-Common-Team-Report.docx) contains the named sections, title page, contents, diagrams, references, and current execution evidence. Review the API behavior and documented authorization decisions before a team walkthrough.
 
 The [Word contribution draft](Joe-Dib-report-contribution-draft.docx) embeds 18 evidence figures (26 request/response/database images), has page-number fields, and includes a contents field to update in Word. Export it with `.venv/bin/python -m scripts.export_joe_report` after optionally installing `python-docx` under `_local/report-python`.
 

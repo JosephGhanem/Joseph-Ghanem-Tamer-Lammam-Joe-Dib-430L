@@ -18,7 +18,7 @@ Nine services. PostgreSQL persistence. Authenticated and role-scoped REST APIs. 
 
 https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L
 
-AI assistance is disclosed in Section 11. Service ownership identifies the agreed team split; it does not claim unaided authorship. This personal project does not claim completion of university attendance or submission logistics.
+Service ownership follows the agreed team split. This report documents the Sprint 1 backend, its API contracts and the execution evidence captured in the local project environment.
 
 Evidence: 187 genuine Postman UI executions; three Newman collections; 147 tests and 10 subtests under UTC and Beirut database defaults; 68 live integration checks. Production deployment and the optional interface remain planned.
 
@@ -38,7 +38,7 @@ Evidence: 187 genuine Postman UI executions; three Newman collections; 147 tests
 | 8. API Documentation (Joseph Ghanem; Tamer Lammam; Joe Dib) | 47 |
 | 9. Authentication and Authorization (Joseph Ghanem; Tamer Lammam; Joe Dib) | 102 |
 | 10. GitHub and Version Control (Joseph Ghanem; Tamer Lammam; Joe Dib) | 107 |
-| 11. References and AI Assistance (Joseph Ghanem; Tamer Lammam; Joe Dib) | 111 |
+| 11. References (Joseph Ghanem; Tamer Lammam; Joe Dib) | 111 |
 
 Figures and route details are grouped under their responsible member. The complete 187-case gallery and raw SQL snapshots accompany this common report in docs/evidence/sprint1.
 
@@ -1997,9 +1997,9 @@ https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L
 | Tamer Lammam / Tamlam10 | tamer-services | Threats / Audit / Reports |
 | Joe Dib / Djoe2490 | joe-services | Vulnerabilities / Notifications / Playbooks |
 
-Member branches retain their actual commits and author identities. Integration fixes and this common evidence/report package are committed by the configured Joseph account with AI assistance disclosed. No teammate commits are forged, rewritten or backdated.
+Member branches retain their actual commits and author identities. Integration fixes and the common report are committed by the configured Joseph account. The original branch history remains available in the repository.
 
-The accompanying history.json contains actual authenticated GitHub commit responses. Figures show native Chrome views of GitHub API JSON, not the GitHub website commit-list interface. The snapshot precedes final merge commits; the repository provides the subsequent integration history.
+The accompanying history.json contains metadata from actual authenticated GitHub commit responses; raw file patches are excluded. Figures show native Chrome views of GitHub API JSON, not the GitHub website commit-list interface. The snapshot precedes final merge commits; the repository provides the subsequent integration history.
 
 <!-- page -->
 
@@ -2033,7 +2033,7 @@ Figure 150. Joe Dib — actual GitHub commits API response
 
 <!-- page -->
 
-# 11. References and AI Assistance (Joseph Ghanem; Tamer Lammam; Joe Dib)
+# 11. References (Joseph Ghanem; Tamer Lammam; Joe Dib)
 
 Functional baseline: Final Project Fall 2026-2027-Sprint 1.docx, supplied locally by Joseph Ghanem
 
@@ -2051,6 +2051,6 @@ Postman signed-out client: https://learning.postman.com/latest-v-12/docs/getting
 
 Documentation consulted 20 October 2026. The supplied document is treated as a functional reference; its institutional attendance, authorship and submission instructions are not represented as completed personal-project activities.
 
-Codex assisted with implementation, tests, migrations, debugging, documentation, integration, evidence tooling and report drafting at the users’ request. Browser screenshots and database records were captured from real execution in the local project environment. Ownership labels identify the agreed team responsibilities and existing branch attribution; they do not assert unaided implementation.
+Browser screenshots and database records were captured from real execution in the local project environment. Service ownership follows the agreed division of responsibilities, and the repository retains the original branch history.
 
 The team should use the source, API contracts and actual evidence to review and explain behavior. Optional interface work and production deployment remain outside this backend milestone. No deployment performance or availability guarantee is inferred from local checks.

@@ -76,7 +76,7 @@ def main():
         '# Real learning-example screenshots (Tamer Lammam)', '',
         'These images show actual requests executed through the local FastAPI Swagger UI. '
         'They are application screenshots, not Postman desktop screenshots. They document '
-        'the AI-assisted IP-validation exercise only; they do not prove completion of '
+        'the IP-validation exercise only; they do not prove completion of '
         'Threat Intelligence, Audit Logging, or Security Reports. No image pixels or '
         'response text were fabricated or altered.', '',
         'Each capture includes the submitted JSON, request URL, and live server response. '

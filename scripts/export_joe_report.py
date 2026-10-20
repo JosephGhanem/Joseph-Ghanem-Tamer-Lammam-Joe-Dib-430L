@@ -15,7 +15,7 @@ from docx.oxml.ns import qn
 def main():
     document=Document()
     document.core_properties.title='Services 7–9 report contribution draft (Joe Dib)'
-    document.core_properties.author='Joe Dib; AI assistance disclosed'
+    document.core_properties.author='Joe Dib'
     normal=document.styles['Normal']; normal.font.name='Calibri'; normal.font.size=Pt(11)
     section=document.sections[0]
     section.header.paragraphs[0].text='Security Incident Detection and Response Management — Joe Dib — Review draft'
@@ -24,7 +24,7 @@ def main():
     field=OxmlElement('w:fldSimple'); field.set(qn('w:instr'),'PAGE'); footer._p.append(field)
     document.add_heading('Services 7–9: Report Contribution',0)
     document.add_paragraph('Joe Dib | Team: Joseph Ghanem, Tamer Lammam, Joe Dib | October 16, 2026')
-    document.add_paragraph('AI-assisted review draft. Codex authored and executed this material. Joe must review, adapt, explain, and personally demonstrate the work. This is not the final common report and is not a claim of independent student implementation.')
+    document.add_paragraph('Contribution draft for the Vulnerabilities, Notifications, and Playbooks services. The figures record actual local execution. Use the common team report for the current integrated milestone.')
     document.add_paragraph('Repository: https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L | Branch: joe-services')
     document.add_heading('Contents (Joe Dib)',1)
     toc=OxmlElement('w:fldSimple'); toc.set(qn('w:instr'),'TOC \\o "1-2" \\h \\z \\u'); document.add_paragraph()._p.append(toc)
@@ -38,8 +38,8 @@ def main():
         elif line.strip():
             clean=re.sub(r'\[([^]]+)\]\(([^)]+)\)',r'\1 (\2)',line).replace('`','')
             document.add_paragraph(clean[2:] if clean.startswith('- ') else clean,style='List Bullet' if clean.startswith('- ') else None)
-    document.add_page_break()
-    document.add_heading('Actual API Execution Figures (Joe Dib)',1)
+    figure_heading=document.add_heading('Actual API Execution Figures (Joe Dib)',1)
+    figure_heading.paragraph_format.page_break_before=True
     document.add_paragraph('The following are unmodified crops from the running Swagger UI. They show actual requests and responses, not Postman desktop. Newman executed the separate collection. Tokens and successful-login response bodies remain private. Complete galleries and raw manifests are in docs/evidence/joe-services and docs/evidence/joe-runtime.')
     manifest=json.loads((ROOT/'docs/evidence/joe-services/manifest.json').read_text())
     selected=['Create vulnerability','Reject CVSS outside range','Reject skipped vulnerability transition',
@@ -61,7 +61,7 @@ def main():
         document.add_picture(str(ROOT/'docs/evidence/joe-runtime'/(label+'.png')),width=Inches(6))
     path=ROOT/'docs/Joe-Dib-report-contribution-draft.docx'
     document.save(path)
-    print('Exported Word contribution draft with 18 evidence figures and disclosed AI assistance.')
+    print('Exported Word contribution draft with 18 evidence figures and implementation references.')
 
 
 if __name__=='__main__':

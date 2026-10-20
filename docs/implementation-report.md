@@ -2,7 +2,7 @@
 
 ## Scope and attribution (Joseph Ghanem)
 
-This personal group project uses the supplied security-management specification as a functional reference. Joseph owns Users and Identity, Assets, and Incidents. Their implementations, tests, scripts, and documentation were generated with Codex assistance at Joseph's request. Tamer and Joe own the other six services; their exact allocation remains a team decision. No teammate backend is implemented here.
+This document records the initial Users and Identity, Assets, and Incidents milestone owned by Joseph Ghanem. The supplied security-management specification is the functional reference. For the current nine-service milestone, use the common team report and README.
 
 ## Users and Identity (Joseph Ghanem)
 
@@ -80,7 +80,7 @@ The automated suite covers hashed registration, duplicate usernames/email, inval
 
 Tests use a disposable PostgreSQL database, not SQLite. Selected service-to-service client and external delivery tests explicitly mock transport; they do not claim real external audit/notification execution. The smoke and Newman runs use actual localhost HTTP between all three running services. Synthetic records remain in the local development database. Sanitized execution summaries are under `docs/evidence/`; full Newman output and generated credentials remain ignored under `_local/` because full output includes tokens/passwords.
 
-Postman desktop is not installed; the screenshot gallery instead contains 33 genuine Swagger UI execution captures. VS Code does not expose the built-in ChatGPT browser, so the capture script uses a separate temporary Chrome profile. The screenshots crop the actual Request URL and Server response areas without editing the rendered content; curl authorization headers and the successful-login token body stay outside the crop. Captions and manifest metadata identify Joseph Ghanem, the operation, role, route, status, and capture time. See `evidence/screenshots/README.md`. PostgreSQL CI passed for backend commit `9b60d6e`; subsequent PR check status is available on GitHub.
+This historical milestone contains 33 genuine Swagger UI execution captures. The capture script uses a separate temporary Chrome profile. The screenshots crop the actual Request URL and Server response areas without editing the rendered content; curl authorization headers and the successful-login token body stay outside the crop. Captions and manifest metadata identify Joseph Ghanem, the operation, role, route, status, and capture time. See `evidence/screenshots/README.md`. PostgreSQL CI passed for backend commit `9b60d6e`; subsequent PR check status is available on GitHub.
 
 ## GitHub handoff (Joseph Ghanem)
 

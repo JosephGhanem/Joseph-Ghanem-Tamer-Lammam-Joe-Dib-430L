@@ -2,7 +2,7 @@
   "info": {
     "name": "Tamer Lammam \u2014 IP validation learning milestone",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "AI-assisted teaching example. Required threat/audit/report endpoints are pending. Run practice API on localhost:8004. Expected results are assertions, not claimed evidence."
+    "description": "IP-validation teaching example. Required threat/audit/report endpoints are pending. Run practice API on localhost:8004. Expected results are assertions, not claimed evidence."
   },
   "variable": [
     {

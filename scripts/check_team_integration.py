@@ -151,6 +151,19 @@ def main():
             for service in SERVICES:
                 ready(service)
                 request(service, 'GET', '/health', role=None)
+            protected = {'users': '/users', 'threats': '/threats', 'logs': '/logs',
+                         'reports': '/reports/summary', 'notifications': '/notifications/search'}
+            for service in SERVICES:
+                request(service, 'GET', protected.get(service, '/' + service),
+                        role=None, expected=401,
+                        label=service + ': missing authentication is rejected and audited')
+            with SessionLocal() as db:
+                rejected = db.scalars(select(OutboxEvent).where(
+                    OutboxEvent.target == 'audit')).all()
+                sources = [event.source_service for event in rejected
+                           if event.payload.get('action') == 'authentication_rejected']
+                if sorted(sources) != sorted(SERVICES):
+                    raise AssertionError('Each service must record one authentication rejection')
             for role in ids:
                 token = request('users', 'POST', '/users/login', role=None,
                                 body={'identifier': 'integration_' + role, 'password': password})
@@ -291,6 +304,7 @@ def main():
                   'checks': checks, 'report_database_counts': counts,
                   'all_five_notification_types_delivered': True,
                   'notification_recovery_verified': True, 'identity_outage_rejected': True}
+        report['authentication_denials_audited_in_all_nine_services'] = True
         target = ROOT / '_local' / 'team-integration-results.json'
         target.write_text(json.dumps(report, indent=2) + '\n')
         print(f'Passed {len(checks)} live checks across nine services. Safe summary: {target}', flush=True)

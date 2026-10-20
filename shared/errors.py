@@ -3,11 +3,28 @@ from starlette.exceptions import HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from shared.db import SessionLocal
+from shared.events import audit
 
 
 def install_errors(app):
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
+        # Login records its own login_failed event, including a known actor.
+        # All other authentication failures need an event at the rejecting
+        # service boundary. Never persist credentials or untrusted input.
+        route = request.scope.get('route')
+        is_login = getattr(route, 'path', '').endswith('/users/login')
+        if exc.status_code == 401 and not is_login:
+            try:
+                with SessionLocal() as db:
+                    audit(db, request.app.state.service, 'authentication_rejected',
+                          None, 'Protected request rejected: invalid or missing authentication',
+                          'Warning')
+                    db.commit()
+            except SQLAlchemyError:
+                return JSONResponse(status_code=503, content={
+                    'status': 'error', 'message': 'Security logging is unavailable'})
         return JSONResponse(status_code=exc.status_code, content={'status': 'error', 'message': str(exc.detail)}, headers=exc.headers)
 
     @app.exception_handler(RequestValidationError)

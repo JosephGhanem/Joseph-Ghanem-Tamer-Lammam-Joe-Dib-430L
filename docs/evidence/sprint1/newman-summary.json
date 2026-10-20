@@ -1,0 +1,24 @@
+{
+  "source": "Actual Newman execution against the same disposable nine-service evidence environment; all credentials excluded.",
+  "executed_at": "2026-10-20T08:46:17.077Z",
+  "collections": [
+    {
+      "owner": "Joseph-Ghanem",
+      "requests": 63,
+      "assertions": 63,
+      "failures": []
+    },
+    {
+      "owner": "Tamer-Lammam",
+      "requests": 63,
+      "assertions": 65,
+      "failures": []
+    },
+    {
+      "owner": "Joe-Dib",
+      "requests": 61,
+      "assertions": 61,
+      "failures": []
+    }
+  ]
+}

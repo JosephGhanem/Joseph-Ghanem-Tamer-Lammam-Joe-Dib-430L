@@ -7,10 +7,10 @@ Visibility verified private; default branch is `main`.
 | Student | GitHub | Working branch | Services |
 | --- | --- | --- | --- |
 | Joseph Ghanem | JosephGhanem | joseph-services | Users, Assets, Incidents |
-| Tamer Lammam | Tamlam10 | tamer-services | Pending team allocation |
-| Joe Dib | Djoe2490 | joe-services | Pending team allocation |
+| Tamer Lammam | Tamlam10 | tamer-services | Threat Intelligence, Audit Logging, Security Reports |
+| Joe Dib | Djoe2490 | joe-services | Vulnerabilities, Notifications, Playbooks |
 
-Write invitations were sent to both teammates. Each must accept the invitation before contributing. An invitation is not proof of accepted access.
+The original invitations were followed by actual teammate commits. The current common report and docs/evidence/sprint1/github/history.json preserve verified GitHub attribution for JosephGhanem, Tamlam10 and Djoe2490. Integration/report work is committed by the configured Joseph account; no teammate identity is impersonated.
 
 ## Contributing
 
@@ -33,3 +33,7 @@ GitHub rejected main branch protection with HTTP 403: this private repository re
 ## Verified initial milestone
 
 Initial scaffold commit: `ba7efa5`. All four branches were pushed. Checks verified nine service directories, readable Markdown, ignored secrets and virtual environment, and a clean staged diff. No application tests exist; no API, database, or Postman execution is claimed.
+
+## Current common milestone
+
+The current backend has all nine services, 147 tests plus 10 subtests, 68 live integration checks, 187 actual Postman UI cases, and a common Word report. The initial scaffold verification below is historical. The main branch is the shared deliverable after integration; personal branches remain available for subsequent sprint work.

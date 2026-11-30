@@ -1,0 +1,10 @@
+**
+!requirements.lock.txt
+!services/
+!services/**/*.py
+!shared/
+!shared/**/*.py
+!migrations/
+!migrations/**/*.py
+!migrations/script.py.mako
+!alembic.ini

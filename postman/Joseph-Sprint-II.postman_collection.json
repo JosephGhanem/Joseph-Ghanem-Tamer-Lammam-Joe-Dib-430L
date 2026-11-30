@@ -1,0 +1,697 @@
+{
+  "info": {
+    "name": "Joseph Ghanem \u2014 Sprint II HTTP and rate limits",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lab setup: admin logs in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identifier\": \"labadmin\", \"password\": \"{{labPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('adminToken', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lab setup: employee logs in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identifier\": \"labemployee\", \"password\": \"{{labPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('employeeToken', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 400 malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Malformed JSON request\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 401 no credentials",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 403 insufficient role",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employeeToken}}"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 404 missing record",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users/missing-user"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 500 controlled exception",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "X-Lab-Scenario",
+            "value": "unexpected"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 500', () => pm.response.to.have.status(500));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Internal server error\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 503 controlled database failure",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "X-Lab-Scenario",
+            "value": "unavailable"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 503', () => pm.response.to.have.status(503));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Database operation is unavailable\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asset Management | 400 malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8302/Joseph-Ghanem/assets",
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Malformed JSON request\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asset Management | 401 no credentials",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8302/Joseph-Ghanem/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asset Management | 403 insufficient role",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employeeToken}}"
+          }
+        ],
+        "url": "http://127.0.0.1:8302/Joseph-Ghanem/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asset Management | 404 missing record",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "http://127.0.0.1:8302/Joseph-Ghanem/assets/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asset Management | 500 controlled exception",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "X-Lab-Scenario",
+            "value": "unexpected"
+          }
+        ],
+        "url": "http://127.0.0.1:8302/Joseph-Ghanem/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 500', () => pm.response.to.have.status(500));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Internal server error\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Asset Management | 503 controlled database failure",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "X-Lab-Scenario",
+            "value": "unavailable"
+          }
+        ],
+        "url": "http://127.0.0.1:8302/Joseph-Ghanem/assets"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 503', () => pm.response.to.have.status(503));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Database operation is unavailable\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incident Management | 400 malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8303/Joseph-Ghanem/incidents",
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Malformed JSON request\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incident Management | 401 no credentials",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://127.0.0.1:8303/Joseph-Ghanem/incidents"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incident Management | 403 insufficient role",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{employeeToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8303/Joseph-Ghanem/incidents/999999/assign",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"analyst_id\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incident Management | 404 missing record",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "http://127.0.0.1:8303/Joseph-Ghanem/incidents/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incident Management | 500 controlled exception",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "X-Lab-Scenario",
+            "value": "unexpected"
+          }
+        ],
+        "url": "http://127.0.0.1:8303/Joseph-Ghanem/incidents"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 500', () => pm.response.to.have.status(500));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Internal server error\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incident Management | 503 controlled database failure",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "X-Lab-Scenario",
+            "value": "unavailable"
+          }
+        ],
+        "url": "http://127.0.0.1:8303/Joseph-Ghanem/incidents"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 503', () => pm.response.to.have.status(503));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    pm.expect(body.message).to.equal(\"Database operation is unavailable\");",
+              "    console.log(JSON.stringify(body));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 200 configured login rate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identifier\": \"labadmin\", \"password\": \"{{labPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users and Identity | 429 configured login rate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8301/Joseph-Ghanem/users/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identifier\": \"labadmin\", \"password\": \"{{labPassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 429', () => pm.response.to.have.status(429));",
+              "pm.test('Safe JSON error', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.equal('error');",
+              "    pm.expect(body.message).to.be.a('string');",
+              "    console.log(JSON.stringify(body));",
+              "});",
+              "pm.test('Retry-After supplied', () => pm.expect(Number(pm.response.headers.get('Retry-After'))).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

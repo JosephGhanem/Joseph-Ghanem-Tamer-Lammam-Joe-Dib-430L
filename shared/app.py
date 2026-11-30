@@ -6,10 +6,10 @@ from shared.db import SessionLocal
 from shared.errors import install_errors
 
 
-def application(service, title, prefix=PREFIX):
+def application(service, title, prefix=PREFIX, *, sprint2=False):
     app = FastAPI(title=title, version='1.0.0', docs_url=prefix+'/docs', redoc_url=None, openapi_url=prefix+'/openapi.json')
     app.state.service = service
-    install_errors(app)
+    install_errors(app, sprint2=sprint2)
 
     @app.get(prefix+'/health', tags=['Operations'])
     def health():
@@ -32,6 +32,15 @@ def application(service, title, prefix=PREFIX):
                 if isinstance(operation, dict):
                     for code, description in [('401','Authentication required or invalid'),('403','Permission denied'),('404','Record not found'),('409','Conflict or invalid transition'),('422','Input validation failed'),('503','Dependency unavailable')]:
                         operation['responses'][code] = {'description':description, 'content':{'application/json': {'schema':{'$ref':'#/components/schemas/APIError'}}}}
+                    if sprint2:
+                        codes = {400: 'Malformed request', 500: 'Internal server error'}
+                        if path.endswith(('/users/login', '/users/register')):
+                            codes[429] = 'Too many authentication requests'
+                        for code, description in codes.items():
+                            operation['responses'][str(code)] = {
+                                'description': description,
+                                'content': {'application/json': {'schema': {'$ref': '#/components/schemas/APIError'}}},
+                            }
                     if not path.endswith(('/health', '/users/login', '/users/register')):
                         operation['security'] = [{'BearerAuth': []}]
         app.openapi_schema = schema

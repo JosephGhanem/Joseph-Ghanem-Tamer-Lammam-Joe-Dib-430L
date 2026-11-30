@@ -1,0 +1,11 @@
+Name                                    Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------
+services/assets/__init__.py                 0      0      0      0   100%
+services/assets/main.py                    93      1     22      1    98%   102
+services/incidents/__init__.py              0      0      0      0   100%
+services/incidents/main.py                105      3     30      3    96%   34, 67, 86
+services/users_identity/__init__.py         0      0      0      0   100%
+services/users_identity/main.py           116      0     22      3    98%   105->exit, 122->124, 138->140
+services/users_identity/rate_limit.py      34      1     10      1    95%   26
+-----------------------------------------------------------------------------------
+TOTAL                                     348      5     84      8    97%

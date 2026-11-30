@@ -1,0 +1,139 @@
+/Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/bin/python -m pip install -r ../../requirements.lock.txt -r ../../scripts/sprint2/requirements-tools.txt
+Requirement already satisfied: alembic==1.20.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 1)) (1.20.0)
+Requirement already satisfied: annotated-doc==0.0.5 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 2)) (0.0.5)
+Requirement already satisfied: annotated-types==0.8.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 3)) (0.8.0)
+Requirement already satisfied: anyio==4.15.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 4)) (4.15.1)
+Requirement already satisfied: argon2-cffi==25.1.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 5)) (25.1.0)
+Requirement already satisfied: argon2-cffi-bindings==26.1.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 6)) (26.1.0)
+Requirement already satisfied: certifi==2026.7.22 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 7)) (2026.7.22)
+Requirement already satisfied: cffi==2.1.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 8)) (2.1.1)
+Requirement already satisfied: click==8.5.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 9)) (8.5.0)
+Requirement already satisfied: dnspython==2.9.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 10)) (2.9.0)
+Requirement already satisfied: email-validator==2.3.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 11)) (2.3.0)
+Requirement already satisfied: fastapi==0.143.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 12)) (0.143.1)
+Requirement already satisfied: h11==0.16.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 13)) (0.16.0)
+Requirement already satisfied: httpcore==1.0.9 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 14)) (1.0.9)
+Requirement already satisfied: httptools==0.9.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 15)) (0.9.0)
+Requirement already satisfied: httpx==0.28.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 16)) (0.28.1)
+Requirement already satisfied: idna==3.20 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 17)) (3.20)
+Requirement already satisfied: iniconfig==2.3.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 18)) (2.3.1)
+Requirement already satisfied: Mako==1.4.3 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 19)) (1.4.3)
+Requirement already satisfied: MarkupSafe==3.0.4 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 20)) (3.0.4)
+Requirement already satisfied: opentelemetry-api==1.45.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 21)) (1.45.1)
+Requirement already satisfied: packaging==26.3 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 22)) (26.3)
+Requirement already satisfied: pluggy==1.6.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 23)) (1.6.0)
+Requirement already satisfied: psycopg==3.3.6 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 24)) (3.3.6)
+Requirement already satisfied: psycopg-binary==3.3.6 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 25)) (3.3.6)
+Requirement already satisfied: pwdlib==0.3.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 26)) (0.3.1)
+Requirement already satisfied: pycparser==3.11 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 27)) (3.11)
+Requirement already satisfied: pydantic==2.14.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 28)) (2.14.1)
+Requirement already satisfied: pydantic-settings==2.16.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 29)) (2.16.0)
+Requirement already satisfied: pydantic_core==2.50.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 30)) (2.50.1)
+Requirement already satisfied: Pygments==2.21.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 31)) (2.21.0)
+Requirement already satisfied: PyJWT==2.15.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 32)) (2.15.1)
+Requirement already satisfied: pytest==9.1.1 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 33)) (9.1.1)
+Requirement already satisfied: python-dotenv==1.2.4 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 34)) (1.2.4)
+Requirement already satisfied: PyYAML==6.0.3 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 35)) (6.0.3)
+Requirement already satisfied: SQLAlchemy==2.1.4 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 36)) (2.1.4)
+Requirement already satisfied: starlette==1.8.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 37)) (1.8.0)
+Requirement already satisfied: typing-inspection==0.4.4 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 38)) (0.4.4)
+Requirement already satisfied: typing_extensions==4.16.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 39)) (4.16.0)
+Requirement already satisfied: uvicorn==0.54.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 40)) (0.54.0)
+Requirement already satisfied: uvloop==0.23.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 41)) (0.23.0)
+Requirement already satisfied: watchfiles==1.3.0 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 42)) (1.3.0)
+Requirement already satisfied: websockets==17.2 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../requirements.lock.txt (line 43)) (17.2)
+Requirement already satisfied: pybuilder==0.13.18 in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../scripts/sprint2/requirements-tools.txt (line 1)) (0.13.18)
+Requirement already satisfied: coverage in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../scripts/sprint2/requirements-tools.txt (line 2)) (7.18.0)
+Requirement already satisfied: line_profiler in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../scripts/sprint2/requirements-tools.txt (line 3)) (5.1.0)
+Requirement already satisfied: memory_profiler in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from -r ../../scripts/sprint2/requirements-tools.txt (line 4)) (0.61.0)
+Requirement already satisfied: psutil in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages (from memory_profiler->-r ../../scripts/sprint2/requirements-tools.txt (line 4)) (7.2.2)
+
+[notice] A new release of pip is available: 26.2 -> 26.3
+[notice] To update, run: /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/bin/python -m pip install --upgrade pip
+/Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/bin/pyb build
+PyBuilder version 0.13.18
+Build started at 2026-11-30 11:06:07
+------------------------------------------------------------
+[INFO]  Building joseph-users-identity version 2.0.0
+[INFO]  Executing build in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity
+[INFO]  Going to execute task build
+[INFO]  Compiled service and shared Python sources for joseph-users-identity
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: joseph-users-identity
+             Version: 2.0.0
+      Base directory: /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity
+        Environments:
+               Tasks: build [12 ms]
+Build finished at 2026-11-30 11:06:08
+Build took 0 seconds (696 ms)
+cd ../.. && /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/bin/python -m scripts.run_tests tests/test_sprint2.py -k users_identity
+Testing against database timezone: Asia/Beirut
+No new upgrade operations detected.
+...                                                                      [100%]
+=============================== warnings summary ===============================
+_local/sprint2-venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 4 deselected, 1 warning in 0.44s
+/Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/bin/pyb clean
+PyBuilder version 0.13.18
+Build started at 2026-11-30 11:06:14
+------------------------------------------------------------
+[INFO]  Building joseph-users-identity version 2.0.0
+[INFO]  Executing build in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity
+[INFO]  Going to execute task clean
+[INFO]  Removing target directory /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity/target
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: joseph-users-identity
+             Version: 2.0.0
+      Base directory: /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity
+        Environments:
+               Tasks: clean [1 ms]
+Build finished at 2026-11-30 11:06:15
+Build took 0 seconds (571 ms)
+/Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/_local/sprint2-venv/bin/pyb package
+PyBuilder version 0.13.18
+Build started at 2026-11-30 11:06:15
+------------------------------------------------------------
+[INFO]  Building joseph-users-identity version 2.0.0
+[INFO]  Executing build in /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity
+[INFO]  Going to execute task package
+[INFO]  Compiled service and shared Python sources for joseph-users-identity
+[INFO]  Created /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity/target/joseph-users-identity-2.0.0.tar.gz
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: joseph-users-identity
+             Version: 2.0.0
+      Base directory: /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/users_identity
+        Environments:
+               Tasks: prepare [6 ms] compile_sources [0 ms] run_unit_tests [0 ms] build [10 ms] package [8 ms]
+Build finished at 2026-11-30 11:06:16
+Build took 0 seconds (510 ms)
+services/__init__.py
+services/users_identity/__init__.py
+services/users_identity/build.py
+services/users_identity/main.py
+services/users_identity/rate_limit.py
+shared/__init__.py
+shared/app.py
+shared/auth.py
+shared/clients.py
+shared/config.py
+shared/db.py
+shared/errors.py
+shared/events.py
+shared/models.py
+shared/permissions.py
+shared/schemas.py
+shared/security.py
+requirements.lock.txt

@@ -25,7 +25,7 @@ from httpx import Client
 prefix = '/Joseph-Ghanem'
 with Client(timeout=10) as api:
     username = 'docker_' + token_hex(6)
-    password = token_urlsafe(24)
+    password = "Aa9!" + token_urlsafe(24)
     record = api.post(f'http://users:8001{prefix}/users/register', json={
         'username': username, 'password': password, 'full_name': 'Docker reporter',
         'email': username + '@example.com', 'department': 'Lab'})

@@ -80,3 +80,19 @@ Authentication limits use per-IP, per-route fixed windows. Set
 `AUTH_RATE_LIMIT` and `AUTH_RATE_WINDOW_SECONDS` before starting the service.
 The identity image uses one worker and ignores forwarded IP headers. In a
 multi-worker deployment, use a shared atomic limiter.
+
+## Verified JWT replacement
+
+With the isolated Compose stack already running, execute:
+
+```sh
+.venv/bin/python -m scripts.sprint2.verify_rotation
+```
+
+The script registers a synthetic account, records successful bearer access
+before rotation, atomically replaces the mounted JWT key, recreates the three
+application containers and checks the original and newly issued tokens.
+The original bearer returned 401 and the replacement bearer returned 200
+from Users and Identity and Incident Management. Signing keys and bearer
+values are omitted from `rotation.txt`. This demonstration rotates the JWT
+key. The service-key and PostgreSQL password procedures are documented above.

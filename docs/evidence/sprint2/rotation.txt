@@ -1,0 +1,31 @@
+Before rotation using original token | GET /users/rotation_64621f663a4b | HTTP 200
+Before rotation using original token | GET /incidents | HTTP 200
+Replaced the local mounted JWT signing key
+ Container joseph-sprint2-postgres-1  Running
+ Container joseph-sprint2-incidents-1  Recreate
+ Container joseph-sprint2-users-1  Recreate
+ Container joseph-sprint2-assets-1  Recreate
+ Container joseph-sprint2-incidents-1  Recreated
+ Container joseph-sprint2-assets-1  Recreated
+ Container joseph-sprint2-users-1  Recreated
+ Container joseph-sprint2-postgres-1  Waiting
+ Container joseph-sprint2-postgres-1  Healthy
+ Container joseph-sprint2-migrate-1  Starting
+ Container joseph-sprint2-migrate-1  Started
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-assets-1  Starting
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-users-1  Starting
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-incidents-1  Starting
+ Container joseph-sprint2-incidents-1  Started
+ Container joseph-sprint2-users-1  Started
+ Container joseph-sprint2-assets-1  Started
+After rotation using original token | GET /users/rotation_64621f663a4b | HTTP 401
+After rotation using original token | GET /incidents | HTTP 401
+After rotation using newly issued token | GET /users/rotation_64621f663a4b | HTTP 200
+After rotation using newly issued token | GET /incidents | HTTP 200
+JWT replacement verified. Signing keys and tokens were omitted.

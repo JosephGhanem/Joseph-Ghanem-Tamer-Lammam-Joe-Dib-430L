@@ -96,3 +96,9 @@ The original bearer returned 401 and the replacement bearer returned 200
 from Users and Identity and Incident Management. Signing keys and bearer
 values are omitted from `rotation.txt`. This demonstration rotates the JWT
 key. The service-key and PostgreSQL password procedures are documented above.
+
+The updated Word report embeds direct macOS Terminal captures for all three
+services. The history captures show the verified responses from GitHub's
+authenticated REST API for the `sprint1-final` tag and the `sprint2` branch.
+The HTTP captures show Postman CLI requests, response statuses and bodies
+from the running services, plus the live repeat-run assertion summary.

@@ -5,4 +5,4 @@ PREFIX = '/Tamer-Lammam'
 
 
 def application(service, title):
-    return shared_application(service, 'Tamer Lammam — ' + title, prefix=PREFIX)
+    return shared_application(service, 'Tamer Lammam — ' + title, prefix=PREFIX, validation_status=400)

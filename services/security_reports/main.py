@@ -1,15 +1,20 @@
 from collections import Counter
-from datetime import datetime
+from datetime import date
+from hashlib import sha256
+from heapq import nlargest
 
-from fastapi import Depends, HTTPException, Request
+from fastapi import Depends, HTTPException, Request, Response
 from pydantic import ValidationError
 
 from services.audit_logging.schemas import LogView
-from services.security_reports.data import records
+from services.security_reports.data import records, report_cache, report_settings, threat_trend
 from services.security_reports.schemas import ActivityReport, AssetReport, IncidentReport, Summary, ThreatReport, VulnerabilityReport
 from services.tamer_common import PREFIX, application
+from services.threat_intelligence.analytics import SeverityTrend, validate_range
+from services.threat_intelligence.models import ThreatRevision
 from services.threat_intelligence.schemas import ThreatView
 from shared.auth import require
+from shared.db import get_db
 from shared.models import Role, now
 from shared.security import bearer
 
@@ -23,11 +28,14 @@ def groups(rows, key):
 
 
 def recent(rows, schema, field):
-    try:
-        validated = [schema.model_validate(row) for row in rows]
-        if any(getattr(row, field).tzinfo is None for row in validated):
+    def sort_key(row):
+        stamp = getattr(row, field)
+        if stamp.tzinfo is None:
             raise ValueError('Source timestamps must include a timezone')
-        return sorted(validated, key=lambda row: (getattr(row, field), row.id), reverse=True)[:10]
+        return stamp, row.id
+
+    try:
+        return nlargest(10, (schema.model_validate(row) for row in rows), key=sort_key)
     except (ValidationError, ValueError, TypeError):
         raise HTTPException(503, 'Report source returned invalid records or timestamps')
 
@@ -59,9 +67,33 @@ def assets(request: Request, actor=Depends(authorized)):
 
 
 @app.get(BASE + '/threats', response_model=ThreatReport, tags=['Reports'], summary='Count threats by type and severity; include ten most recent')
-def threats(request: Request, actor=Depends(authorized)):
-    rows = records('threats', bearer(request))
+def threats(request: Request, response: Response, actor=Depends(authorized), db=Depends(get_db)):
+    token = bearer(request)
+    cfg = report_settings()
+    response.headers['Cache-Control'] = 'private, no-store'
+    if not cfg.report_cache_ttl:
+        response.headers['X-Report-Cache'] = 'BYPASS'
+        return threat_report(token)
+    revision = db.get(ThreatRevision, 1)
+    key = (cfg.threats_url, sha256(token.encode()).digest(), revision.revision if revision else 0)
+    cache = report_cache(cfg.report_cache_ttl)
+    result = cache.get(key)
+    response.headers['X-Report-Cache'] = 'HIT' if result is not None else 'MISS'
+    if result is None:
+        result = threat_report(token)
+        cache.put(key, result)
+    return result
+
+
+def threat_report(token):
+    rows = records('threats', token)
     return ThreatReport(generated_at=now(), total_threats=len(rows), by_severity=groups(rows, 'severity'), by_type=groups(rows, 'threat_type'), recent_threats=recent(rows, ThreatView, 'date_added'))
+
+
+@app.get(BASE + '/analytics/threat-severity-trend', response_model=SeverityTrend, tags=['Analytics'])
+def trend(request: Request, start: date, end: date, actor=Depends(authorized)):
+    validate_range(start, end)
+    return threat_trend(bearer(request), start, end)
 
 
 @app.get(BASE + '/vulnerabilities', response_model=VulnerabilityReport, tags=['Reports'], summary='Count actual vulnerabilities; fail explicitly if source is unavailable')

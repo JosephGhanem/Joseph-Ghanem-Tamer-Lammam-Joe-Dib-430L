@@ -6,10 +6,10 @@ from shared.db import SessionLocal
 from shared.errors import install_errors
 
 
-def application(service, title, prefix=PREFIX):
+def application(service, title, prefix=PREFIX, *, validation_status=422):
     app = FastAPI(title=title, version='1.0.0', docs_url=prefix+'/docs', redoc_url=None, openapi_url=prefix+'/openapi.json')
     app.state.service = service
-    install_errors(app)
+    install_errors(app, validation_status=validation_status)
 
     @app.get(prefix+'/health', tags=['Operations'])
     def health():
@@ -30,7 +30,11 @@ def application(service, title, prefix=PREFIX):
         for path, methods in schema['paths'].items():
             for operation in methods.values():
                 if isinstance(operation, dict):
-                    for code, description in [('401','Authentication required or invalid'),('403','Permission denied'),('404','Record not found'),('409','Conflict or invalid transition'),('422','Input validation failed'),('503','Dependency unavailable')]:
+                    errors = [('401','Authentication required or invalid'),('403','Permission denied'),('404','Record not found'),('409','Conflict or invalid transition'),(str(validation_status),'Input validation failed'),('503','Dependency unavailable')]
+                    if validation_status == 400:
+                        operation['responses'].pop('422', None)
+                        errors.append(('500', 'Unexpected server error'))
+                    for code, description in errors:
                         operation['responses'][code] = {'description':description, 'content':{'application/json': {'schema':{'$ref':'#/components/schemas/APIError'}}}}
                     if not path.endswith(('/health', '/users/login', '/users/register')):
                         operation['security'] = [{'BearerAuth': []}]

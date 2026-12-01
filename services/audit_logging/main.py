@@ -54,11 +54,11 @@ def replay(db, key, digest, response):
 def create(body: LogCreate, response: Response, actor=Depends(writer), db=Depends(get_db),
            idempotency_key: str | None = Header(None, min_length=1, max_length=200)):
     if actor['service'] and not idempotency_key:
-        raise HTTPException(422, 'Service audit delivery requires Idempotency-Key')
+        raise HTTPException(400, 'Service audit delivery requires Idempotency-Key')
     if not actor['service'] and (body.user_id is None or body.timestamp is not None):
-        raise HTTPException(422, 'Administrator-created logs require a user and use the server timestamp')
+        raise HTTPException(400, 'Administrator-created logs require a user and use the server timestamp')
     if not actor['service'] and not body.description.strip():
-        raise HTTPException(422, 'Administrator-created logs require a description')
+        raise HTTPException(400, 'Administrator-created logs require a description')
     digest = hashlib.sha256(json.dumps(body.model_dump(mode='json'), sort_keys=True).encode()).hexdigest()
     if idempotency_key:
         result = replay(db, idempotency_key, digest, response)
@@ -110,7 +110,9 @@ def search(user_id: int | None = Query(None, gt=0), date: Date | None = None,
         query = query.where((AuditLog.user_id == user_id) | (AuditLog.original_user_id == user_id))
     if date is not None:
         start = datetime.combine(date, time.min, tzinfo=timezone.utc)
-        query = query.where(AuditLog.timestamp >= start, AuditLog.timestamp < start + timedelta(days=1))
+        query = query.where(AuditLog.timestamp >= start)
+        if date != Date.max:
+            query = query.where(AuditLog.timestamp < start + timedelta(days=1))
     for column, value in [(AuditLog.action, action), (AuditLog.severity, severity.value if severity else None),
                           (AuditLog.related_service, related_service)]:
         if value is not None:
@@ -122,9 +124,10 @@ def search(user_id: int | None = Query(None, gt=0), date: Date | None = None,
 def by_user(user_id: int = Path(gt=0), limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
             actor=Depends(require(Role.ADMIN, Role.AUDITOR)), db=Depends(get_db)):
     query = select(AuditLog).where((AuditLog.user_id == user_id) | (AuditLog.original_user_id == user_id))
-    if db.scalar(query.limit(1)) is None:
+    rows = db.scalars(query.order_by(AuditLog.id).limit(limit).offset(offset)).all()
+    if not rows and (not offset or db.scalar(query.with_only_columns(AuditLog.id).limit(1)) is None):
         lookup_user(user_id)
-    return db.scalars(query.order_by(AuditLog.id).limit(limit).offset(offset)).all()
+    return rows
 
 
 @app.get(BASE + '/{log_id}', response_model=LogView, tags=['Logs'], summary='Retrieve an audit record')

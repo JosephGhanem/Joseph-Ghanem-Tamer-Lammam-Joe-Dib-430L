@@ -1,0 +1,549 @@
+{
+  "info": {
+    "name": "Tamer Lammam Sprint II",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run Normal against the live stack. Database outage assumes the disposable Compose PostgreSQL service is stopped. Controlled 500 uses the isolated fault fixture."
+  },
+  "item": [
+    {
+      "name": "Normal",
+      "item": [
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "url": "{{users_base}}/Joseph-Ghanem/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{admin_identifier}}\", \"password\": \"{{admin_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"admin_token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Employee login",
+          "request": {
+            "method": "POST",
+            "url": "{{users_base}}/Joseph-Ghanem/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{employee_identifier}}\", \"password\": \"{{employee_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"employee_token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Threat Intelligence",
+          "item": [
+            {
+              "name": "400 invalid request",
+              "request": {
+                "method": "GET",
+                "url": "{{threats_base}}/Tamer-Lammam/threats/search?limit=0",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "401 missing authentication",
+              "request": {
+                "method": "GET",
+                "url": "{{threats_base}}/Tamer-Lammam/threats",
+                "header": []
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "403 employee access denied",
+              "request": {
+                "method": "GET",
+                "url": "{{threats_base}}/Tamer-Lammam/threats",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{employee_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "404 unknown resource",
+              "request": {
+                "method": "GET",
+                "url": "{{threats_base}}/Tamer-Lammam/threats/2147483647",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Security Audit Logging",
+          "item": [
+            {
+              "name": "400 invalid request",
+              "request": {
+                "method": "GET",
+                "url": "{{audit_base}}/Tamer-Lammam/logs/search?date=invalid",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "401 missing authentication",
+              "request": {
+                "method": "GET",
+                "url": "{{audit_base}}/Tamer-Lammam/logs",
+                "header": []
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "403 employee access denied",
+              "request": {
+                "method": "GET",
+                "url": "{{audit_base}}/Tamer-Lammam/logs",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{employee_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "404 unknown resource",
+              "request": {
+                "method": "GET",
+                "url": "{{audit_base}}/Tamer-Lammam/logs/2147483647",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Security Reports",
+          "item": [
+            {
+              "name": "400 invalid request",
+              "request": {
+                "method": "GET",
+                "url": "{{reports_base}}/Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-02&end=2026-12-01",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "401 missing authentication",
+              "request": {
+                "method": "GET",
+                "url": "{{reports_base}}/Tamer-Lammam/reports/summary",
+                "header": []
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "403 employee access denied",
+              "request": {
+                "method": "GET",
+                "url": "{{reports_base}}/Tamer-Lammam/reports/summary",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{employee_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "404 unknown resource",
+              "request": {
+                "method": "GET",
+                "url": "{{reports_base}}/Tamer-Lammam/reports/does-not-exist",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                      "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Controlled 500",
+      "item": [
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "url": "{{users_base}}/Joseph-Ghanem/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{admin_identifier}}\", \"password\": \"{{admin_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"admin_token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Threat Intelligence 500 controlled unexpected error",
+          "request": {
+            "method": "GET",
+            "url": "http://tamer-sprint2-faults:8080/threats/Tamer-Lammam/threats",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Internal details withheld\", () => pm.expect(pm.response.json().message).to.eql(\"Internal server error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Security Audit Logging 500 controlled unexpected error",
+          "request": {
+            "method": "GET",
+            "url": "http://tamer-sprint2-faults:8080/audit/Tamer-Lammam/logs",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Internal details withheld\", () => pm.expect(pm.response.json().message).to.eql(\"Internal server error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Security Reports 500 controlled unexpected error",
+          "request": {
+            "method": "GET",
+            "url": "http://tamer-sprint2-faults:8080/reports/Tamer-Lammam/reports/summary",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Internal details withheld\", () => pm.expect(pm.response.json().message).to.eql(\"Internal server error\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Database outage",
+      "item": [
+        {
+          "name": "Threat Intelligence 503 database outage",
+          "request": {
+            "method": "GET",
+            "url": "{{threats_base}}/Tamer-Lammam/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Security Audit Logging 503 database outage",
+          "request": {
+            "method": "GET",
+            "url": "{{audit_base}}/Tamer-Lammam/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Security Reports 503 database outage",
+          "request": {
+            "method": "GET",
+            "url": "{{reports_base}}/Tamer-Lammam/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Consistent error envelope\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

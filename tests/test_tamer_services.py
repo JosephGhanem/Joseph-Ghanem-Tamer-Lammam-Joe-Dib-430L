@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 import httpx
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
@@ -12,11 +13,12 @@ from services.audit_logging.main import app as logs_app
 from services.audit_logging.models import AuditLog, AuditReceipt
 from services.security_reports import data as report_data
 from services.security_reports.main import app as reports_app
+from services.security_reports.resilience import Circuit
 from services.threat_intelligence.main import app as threats_app
 from services.threat_intelligence.models import Threat
 from services.vulnerabilities.main import app as vulnerabilities_app
 from shared.config import settings
-from shared.db import SessionLocal
+from shared.db import SessionLocal, get_db
 from shared.models import OutboxEvent, User
 
 P = '/Tamer-Lammam'
@@ -25,6 +27,8 @@ THREAT = {'threat_type': 'Domain', 'threat_value': 'EXAMPLE.COM.', 'description'
 
 @pytest.fixture
 def tamer(system):
+    report_data._circuit.cache_clear()
+    report_data._report_cache.cache_clear()
     with TestClient(threats_app) as threats, TestClient(logs_app) as logs, TestClient(reports_app) as reports, TestClient(vulnerabilities_app) as vulnerabilities:
         yield {**system, 'threats': threats, 'logs': logs, 'reports': reports, 'vulnerabilities': vulnerabilities}
 
@@ -69,7 +73,7 @@ def test_type_specific_normalization(tamer,kind,value,expected):
     {**THREAT,'source':'   '}, {**THREAT,'description':''}, {**THREAT,'unexpected':True}, {}])
 def test_invalid_threat_input(tamer,body):
     response=tamer['threats'].post(P+'/threats',headers=tamer['headers']['admin'],json=body)
-    assert response.status_code==422,response.text
+    assert response.status_code==400,response.text
 
 
 def test_threat_crud_uniqueness_filters_and_audit(tamer):
@@ -83,7 +87,7 @@ def test_threat_crud_uniqueness_filters_and_audit(tamer):
     assert client.get(P+'/threats/search',headers=headers,params={'source':"%' OR 1=1 --"}).json()==[]
     assert len(client.get(P+'/threats',headers=headers,params={'limit':1,'offset':1}).json())==1
     for body in [{}, {'severity':None}, {'threat_value':'different.example'}]:
-        assert client.put(route,headers=headers,json=body).status_code==422
+        assert client.put(route,headers=headers,json=body).status_code==400
     assert client.put(route,headers=s['headers']['analyst'],json={'severity':'Low'}).status_code==403
     updated=client.put(route,headers=headers,json={'severity':'Critical','description':'Updated','source':'Reviewed'})
     assert updated.status_code==200 and updated.json()['severity']=='Critical'
@@ -221,12 +225,12 @@ def test_log_filters_empty_unknown_actor_and_creation_rules(tamer):
     assert s['logs'].get(P+'/logs/999999',headers=h).status_code==404
     unknown=ingest(s,'unknown',{**event(s),'user_id':None})
     assert unknown.status_code==201 and unknown.json()['user_id'] is None
-    for headers,status in [({'X-Service-Key':'invalid','Idempotency-Key':'x'},401),({'X-Service-Key':settings().service_secret},422),(s['headers']['analyst'],403)]:
+    for headers,status in [({'X-Service-Key':'invalid','Idempotency-Key':'x'},401),({'X-Service-Key':settings().service_secret},400),(s['headers']['analyst'],403)]:
         assert s['logs'].post(P+'/logs',headers=headers,json=event(s)).status_code==status
     body={key:value for key,value in event(s).items() if key!='timestamp'}
     assert s['logs'].post(P+'/logs',headers=s['headers']['admin'],json=body).status_code==201
-    assert s['logs'].post(P+'/logs',headers=s['headers']['admin'],json=event(s)).status_code==422
-    assert ingest(s,'invalid-time',{**event(s),'timestamp':'2026-10-16T12:00:00'}).status_code==422
+    assert s['logs'].post(P+'/logs',headers=s['headers']['admin'],json=event(s)).status_code==400
+    assert ingest(s,'invalid-time',{**event(s),'timestamp':'2026-10-16T12:00:00'}).status_code==400
 
 
 @pytest.fixture
@@ -326,3 +330,111 @@ def test_report_pagination_and_source_failures(tamer,monkeypatch,mode):
     assert response.status_code==(200 if mode=='pagination' else 503),response.text
     if mode=='pagination':
         assert response.json()['total_assets']==201 and calls==[0,200]
+
+
+def test_threat_and_report_severity_trend_uses_utc_half_open_range(report_transport):
+    s = report_transport
+    with SessionLocal.begin() as db:
+        for number, stamp, severity in [
+            (1, '2026-10-15T23:59:59+00:00', 'Critical'),
+            (2, '2026-10-16T01:30:00+02:00', 'High'),
+            (3, '2026-10-16T00:00:00+00:00', 'High'),
+            (4, '2026-10-16T23:59:59+00:00', 'High'),
+            (5, '2026-10-17T00:00:00+00:00', 'Critical'),
+        ]:
+            db.add(Threat(threat_type='Domain', threat_value=f'test{number}.example',
+                          severity=severity, description='Fixture', source='Fixture',
+                          date_added=datetime.fromisoformat(stamp)))
+    params = {'start': '2026-10-16', 'end': '2026-10-17'}
+    for name, path in [('threats', '/threats/analytics/severity-trend'),
+                       ('reports', '/reports/analytics/threat-severity-trend')]:
+        ok = s[name].get(P + path, headers=s['headers']['auditor'], params=params)
+        assert ok.status_code == 200, ok.text
+        assert ok.json() == {**params, 'total': 2, 'counts': [
+            {'day': params['start'], 'severity': 'High', 'count': 2},
+        ]}
+        empty = s[name].get(P + path, headers=s['headers']['admin'],
+                            params={'start': '2026-10-18', 'end': '2026-10-19'})
+        assert empty.json()['counts'] == []
+        for invalid in [{**params, 'end': params['start']}, {**params, 'start': 'bad'},
+                        {**params, 'end': '2028-01-01'}]:
+            assert s[name].get(P + path, headers=s['headers']['admin'], params=invalid).status_code == 400
+        assert s[name].get(P + path, headers=s['headers']['employee'], params=params).status_code == 403
+
+
+def test_report_cache_expires_and_invalidates_after_committed_changes(report_transport, monkeypatch):
+    s = report_transport
+    ttl = report_data.report_settings().report_cache_ttl
+    now = [100]
+    monkeypatch.setattr(report_data.report_cache(ttl), 'clock', lambda: now[0])
+
+    def report(headers, expected, total):
+        response = s['reports'].get(P + '/reports/threats', headers=headers)
+        assert response.status_code == 200, response.text
+        assert response.headers['X-Report-Cache'] == expected
+        assert response.json()['total_threats'] == total
+        return response.json()
+
+    headers = s['headers']['admin']
+    original = report(headers, 'MISS', 0)
+    assert report(headers, 'HIT', 0) == original
+    report(s['headers']['auditor'], 'MISS', 0)
+    now[0] += ttl
+    report(headers, 'MISS', 0)
+    created = s['threats'].post(P + '/threats', headers=headers, json=THREAT)
+    assert created.status_code == 201
+    path = P + '/threats/' + str(created.json()['id'])
+    assert report(headers, 'MISS', 1)['by_severity'] == {'High': 1}
+    assert s['threats'].put(path, headers=headers, json={'severity': 'Critical'}).status_code == 200
+    assert report(headers, 'MISS', 1)['by_severity'] == {'Critical': 1}
+    assert s['threats'].delete(path, headers=headers).status_code == 204
+    report(headers, 'MISS', 0)
+
+
+def test_report_circuit_handles_timeout_throttle_and_recovery(tamer, monkeypatch):
+    clock = [0]
+    breaker = Circuit(failures=2, cooldown=10, clock=lambda: clock[0])
+    monkeypatch.setattr(report_data, 'circuit', lambda *_: breaker)
+    calls = []
+    original = httpx.Client
+    endpoint = P + '/reports/assets'
+
+    def handler(request):
+        calls.append(request)
+        if len(calls) <= 2:
+            raise httpx.ReadTimeout('fixture timeout', request=request)
+        return httpx.Response(200, json=[])
+
+    monkeypatch.setattr(httpx, 'Client', lambda **kw: original(transport=httpx.MockTransport(handler), **kw))
+    for _ in range(2):
+        response = tamer['reports'].get(endpoint, headers=tamer['headers']['admin'])
+        assert response.status_code == 503
+        assert 'could not be reached' in response.json()['message']
+    response = tamer['reports'].get(endpoint, headers=tamer['headers']['admin'])
+    assert response.status_code == 503
+    assert response.headers['Retry-After'] == '10'
+    assert len(calls) == 2
+
+    clock[0] += 10
+    probe = breaker.begin()
+    with pytest.raises(HTTPException, match='circuit is open'):
+        breaker.begin()
+    breaker.complete(probe, False)
+    clock[0] += 10
+    assert tamer['reports'].get(endpoint, headers=tamer['headers']['admin']).status_code == 200
+    assert tamer['reports'].get(endpoint, headers=tamer['headers']['admin']).status_code == 200
+    assert len(calls) == 4
+
+
+@pytest.mark.parametrize('app,path', [
+    (threats_app, '/threats'), (logs_app, '/logs'), (reports_app, '/reports/threats'),
+], ids=['threat', 'log', 'report'])
+def test_unexpected_exception_is_sanitized(tamer, monkeypatch, app, path):
+    def fail():
+        raise RuntimeError('private fixture value')
+
+    monkeypatch.setitem(app.dependency_overrides, get_db, fail)
+    with TestClient(app, raise_server_exceptions=False) as client:
+        response = client.get(P + path, headers=tamer['headers']['admin'])
+    assert response.status_code == 500
+    assert response.json() == {'status': 'error', 'message': 'Internal server error'}

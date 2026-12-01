@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import Request
 from starlette.exceptions import HTTPException
 from fastapi.exceptions import RequestValidationError
@@ -13,7 +15,7 @@ def audit_session():
     return SessionLocal()
 
 
-def install_errors(app):
+def install_errors(app, *, validation_status=422):
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
         # Login records its own login_failed event, including a known actor.
@@ -37,7 +39,7 @@ def install_errors(app):
     async def validation_error(request, exc):
         # Avoid echoing submitted passwords, tokens, or arbitrary raw input.
         errors = [{'field': '.'.join(str(p) for p in e['loc']), 'message': e['msg']} for e in exc.errors()]
-        return JSONResponse(status_code=422, content={'status': 'error', 'message': 'Request validation failed', 'errors': errors})
+        return JSONResponse(status_code=validation_status, content={'status': 'error', 'message': 'Request validation failed', 'errors': errors})
 
     @app.exception_handler(IntegrityError)
     async def integrity_error(request, exc):
@@ -46,3 +48,10 @@ def install_errors(app):
     @app.exception_handler(SQLAlchemyError)
     async def database_error(request, exc):
         return JSONResponse(status_code=503, content={'status': 'error', 'message': 'Database operation is unavailable'})
+
+    if validation_status == 400:
+        @app.exception_handler(Exception)
+        async def unexpected_error(request, exc):
+            route = getattr(request.scope.get('route'), 'path', '<unknown>')
+            logging.getLogger(__name__).error('%s %s failed with %s', request.method, route, type(exc).__name__)
+            return JSONResponse(status_code=500, content={'status': 'error', 'message': 'Internal server error'})

@@ -1,0 +1,17 @@
+**
+!requirements.lock.txt
+!alembic.ini
+!migrations
+!migrations/**
+!shared
+!shared/**
+!services
+!services/**
+!scripts
+!scripts/__init__.py
+!scripts/deliver_events.py
+!scripts/tamer_audit_worker.py
+!scripts/seed_demo.py
+!scripts/create_admin.py
+**/__pycache__
+**/target

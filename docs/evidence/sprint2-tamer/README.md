@@ -35,3 +35,9 @@ The runtime script creates synthetic logins and an indicator, restarts test serv
 Use a throwaway database whose name begins with `tamer_sprint2_profile_`. Set `DATABASE_URL`, `JWT_SECRET`, and `SERVICE_SECRET` for that database. Run the baseline migrations in a checkout of `sprint1-final`, then point `PYTHONPATH` to that checkout while executing `scripts/tamer_sprint2/profile_services.py` from the Sprint II branch. Run the script with `--seed` once and capture the baseline with `--output`. Upgrade the same database with Sprint II migrations and repeat with `PYTHONPATH` set to the Sprint II checkout.
 
 The workload uses 60,000 threats, 60,000 audit rows, and a 15,000-row report input. It records cProfile, line profiler and memory profiler output, median uninstrumented timings, PostgreSQL's execution plan for the threat query, and returned IDs. The synthetic data distribution, process memory, and concurrent activity can affect measurements.
+
+## Postman desktop and GitHub screenshots
+
+The [Postman manifest](postman/manifest.json) indexes all 18 desktop captures, with six HTTP responses for each service. Each capture shows the request URL, returned status and response body. The normal cases ran against the Compose services. The 500 cases used the temporary exception fixture, and the 503 cases ran while the isolated PostgreSQL container was stopped. PostgreSQL was restarted afterward. The Word report presents the same captures with unused editor space cropped out for readability.
+
+The [Sprint I baseline capture](github/sprint1-github-history.png) and [Sprint II branch capture](github/sprint2-github-history.png) show authenticated GitHub Commits API responses for `sprint1-final` and `sprint2-tamer`. Those requests returned the verified baseline `fe7466f` and the implementation and report commits `26a4eee` and `4897ce1` before the screenshot evidence was committed.

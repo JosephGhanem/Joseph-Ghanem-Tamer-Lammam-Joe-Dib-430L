@@ -1,0 +1,37 @@
+# Tamer Lammam Sprint II evidence
+
+The Sprint I comparison uses the `sprint1-final` tag at `fe7466f`. Test and profiling data came from disposable PostgreSQL databases. The standalone Docker demonstration used its own Compose project and persistent volume. The execution logs contain synthetic records and omit credentials.
+
+## Build and test
+
+Create a virtual environment at `.venv`, then run these commands from each service directory under `services/`. Use a local PostgreSQL administrator with permission to create and drop disposable databases, configured through libpq variables such as `PGUSER`, `PGPASSWORD`, and `PGPORT`. The test runner creates and removes a unique database for every run.
+
+```sh
+make clean install build package test
+```
+
+The archives are written under each service's `target/` directory. They contain service code and its runtime imports. Apply repository migrations before running a package against PostgreSQL. For full-suite coverage, run this from the repository root.
+
+```sh
+.venv/bin/python -m scripts.run_tests \
+  --cov=services.threat_intelligence --cov=services.audit_logging --cov=services.security_reports \
+  --cov-config=scripts/tamer_sprint2/coverage.ini --cov-report=term-missing
+```
+
+## Docker and HTTP
+
+Set `TAMER_DB_PASSWORD`, `TAMER_JWT_SECRET`, and `TAMER_SERVICE_SECRET` in an ignored, private env file. Use URL-safe random values, such as hexadecimal values from `openssl rand -hex 32`. The runtime captures used a 3-second cache TTL, a 2-failure breaker threshold, and a 4-second cooldown via `REPORT_CACHE_TTL`, `REPORT_BREAKER_FAILURES`, and `REPORT_BREAKER_COOLDOWN`.
+
+```sh
+docker compose --env-file .env.sprint2-tamer -f compose.sprint2-tamer.yaml up -d --build
+.venv/bin/python -m scripts.tamer_sprint2.verify_runtime \
+  --env-file .env.sprint2-tamer --postman-env /tmp/tamer-sprint2-postman.json
+```
+
+The runtime script creates synthetic logins and an indicator, restarts test services, and writes a private Postman environment. Import the collection in `postman/Tamer-Sprint-II.postman_collection.json`. Its environment uses Docker service names for Newman inside the Compose network. For Postman on the host, use mapped localhost addresses for the normal and database-outage folders. The controlled 500 folder uses a separate fixture on the Compose network and the real service exception handlers. Run the database outage folder only with the isolated Compose PostgreSQL service stopped, then start it again.
+
+## Profiling
+
+Use a throwaway database whose name begins with `tamer_sprint2_profile_`. Set `DATABASE_URL`, `JWT_SECRET`, and `SERVICE_SECRET` for that database. Run the baseline migrations in a checkout of `sprint1-final`, then point `PYTHONPATH` to that checkout while executing `scripts/tamer_sprint2/profile_services.py` from the Sprint II branch. Run the script with `--seed` once and capture the baseline with `--output`. Upgrade the same database with Sprint II migrations and repeat with `PYTHONPATH` set to the Sprint II checkout.
+
+The workload uses 60,000 threats, 60,000 audit rows, and a 15,000-row report input. It records cProfile, line profiler and memory profiler output, median uninstrumented timings, PostgreSQL's execution plan for the threat query, and returned IDs. The synthetic data distribution, process memory, and concurrent activity can affect measurements.

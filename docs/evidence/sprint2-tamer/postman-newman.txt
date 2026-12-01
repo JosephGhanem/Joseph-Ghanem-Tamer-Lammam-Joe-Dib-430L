@@ -1,0 +1,49 @@
+Newman folder: Normal
+Admin login: POST http://users:8001/Joseph-Ghanem/users/login -> 200
+Employee login: POST http://users:8001/Joseph-Ghanem/users/login -> 200
+400 invalid request: GET http://threats:8004/Tamer-Lammam/threats/search?limit=0 -> 400
+{"status":"error","message":"Request validation failed","errors":[{"field":"query.limit","message":"Input should be greater than or equal to 1"}]}
+401 missing authentication: GET http://threats:8004/Tamer-Lammam/threats -> 401
+{"status":"error","message":"Bearer authentication required"}
+403 employee access denied: GET http://threats:8004/Tamer-Lammam/threats -> 403
+{"status":"error","message":"Permission denied"}
+404 unknown resource: GET http://threats:8004/Tamer-Lammam/threats/2147483647 -> 404
+{"status":"error","message":"Threat not found"}
+400 invalid request: GET http://audit:8005/Tamer-Lammam/logs/search?date=invalid -> 400
+{"status":"error","message":"Request validation failed","errors":[{"field":"query.date","message":"Input should be a valid date or datetime, input is too short"}]}
+401 missing authentication: GET http://audit:8005/Tamer-Lammam/logs -> 401
+{"status":"error","message":"Bearer authentication required"}
+403 employee access denied: GET http://audit:8005/Tamer-Lammam/logs -> 403
+{"status":"error","message":"Permission denied"}
+404 unknown resource: GET http://audit:8005/Tamer-Lammam/logs/2147483647 -> 404
+{"status":"error","message":"Log not found"}
+400 invalid request: GET http://reports:8006/Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-02&end=2026-12-01 -> 400
+{"status":"error","message":"End must be 1 to 366 days after start"}
+401 missing authentication: GET http://reports:8006/Tamer-Lammam/reports/summary -> 401
+{"status":"error","message":"Bearer authentication required"}
+403 employee access denied: GET http://reports:8006/Tamer-Lammam/reports/summary -> 403
+{"status":"error","message":"Permission denied"}
+404 unknown resource: GET http://reports:8006/Tamer-Lammam/reports/does-not-exist -> 404
+{"status":"error","message":"Not Found"}
+26 assertions, 0 failed
+Newman folder: Controlled 500
+Admin login: POST http://users:8001/Joseph-Ghanem/users/login -> 200
+Threat Intelligence 500 controlled unexpected error: GET http://tamer-sprint2-faults:8080/threats/Tamer-Lammam/threats -> 500
+{"status":"error","message":"Internal server error"}
+Security Audit Logging 500 controlled unexpected error: GET http://tamer-sprint2-faults:8080/audit/Tamer-Lammam/logs -> 500
+{"status":"error","message":"Internal server error"}
+Security Reports 500 controlled unexpected error: GET http://tamer-sprint2-faults:8080/reports/Tamer-Lammam/reports/summary -> 500
+{"status":"error","message":"Internal server error"}
+10 assertions, 0 failed
+ Container tamer-sprint2-postgres-1  Stopping
+ Container tamer-sprint2-postgres-1  Stopped
+Newman folder: Database outage
+Threat Intelligence 503 database outage: GET http://threats:8004/Tamer-Lammam/health -> 503
+{"status":"error","message":"Database is unavailable"}
+Security Audit Logging 503 database outage: GET http://audit:8005/Tamer-Lammam/health -> 503
+{"status":"error","message":"Database is unavailable"}
+Security Reports 503 database outage: GET http://reports:8006/Tamer-Lammam/health -> 503
+{"status":"error","message":"Database is unavailable"}
+6 assertions, 0 failed
+ Container tamer-sprint2-postgres-1  Starting
+ Container tamer-sprint2-postgres-1  Started

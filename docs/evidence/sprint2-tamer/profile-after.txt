@@ -1,40 +1,40 @@
 Threat search execution plan
-Limit  (cost=0.29..69.63 rows=50 width=68) (actual time=0.054..0.098 rows=50 loops=1)
+Limit  (cost=0.29..68.22 rows=50 width=68) (actual time=0.057..0.099 rows=50 loops=1)
   Buffers: shared hit=50 read=2
-  ->  Index Scan using ix_threats_severity_id on threats  (cost=0.29..754.68 rows=544 width=68) (actual time=0.053..0.094 rows=50 loops=1)
+  ->  Index Scan using ix_threats_severity_id on threats  (cost=0.29..785.58 rows=578 width=68) (actual time=0.056..0.095 rows=50 loops=1)
         Index Cond: ((severity)::text = 'Critical'::text)
         Buffers: shared hit=50 read=2
 Planning:
   Buffers: shared hit=3
-Planning Time: 0.072 ms
-Execution Time: 0.104 ms
+Planning Time: 0.135 ms
+Execution Time: 0.114 ms
 
 Threat Intelligence / search / 40 calls
-Median wall time: 1.120 ms
+Median wall time: 0.543 ms
 Returned 50 records, IDs [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800, 4900, 5000]
-         32040 function calls (31840 primitive calls) in 0.033 seconds
+         32040 function calls (31840 primitive calls) in 0.031 seconds
 
    Ordered by: cumulative time
    List reduced from 234 to 12 due to restriction <12>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-       40    0.000    0.000    0.033    0.001 main.py:49(search)
-       40    0.000    0.000    0.023    0.001 session.py:2565(scalars)
-       40    0.000    0.000    0.023    0.001 session.py:2201(_execute_internal)
+       40    0.000    0.000    0.031    0.001 main.py:49(search)
+       40    0.000    0.000    0.022    0.001 session.py:2565(scalars)
+       40    0.000    0.000    0.022    0.001 session.py:2201(_execute_internal)
        40    0.000    0.000    0.022    0.001 context.py:306(orm_execute_statement)
        40    0.000    0.000    0.021    0.001 base.py:1407(execute)
        40    0.000    0.000    0.021    0.001 elements.py:524(_execute_on_connection)
        40    0.000    0.000    0.021    0.001 base.py:1621(_execute_clauseelement)
-       40    0.000    0.000    0.020    0.000 base.py:1770(_execute_context)
+       40    0.000    0.000    0.019    0.000 base.py:1770(_execute_context)
        40    0.000    0.000    0.019    0.000 base.py:1829(_exec_single_context)
-       40    0.000    0.000    0.018    0.000 default.py:1191(do_execute)
-       40    0.000    0.000    0.018    0.000 cursor.py:100(execute)
-       40    0.015    0.000    0.018    0.000 connection.py:479(wait)
+       40    0.000    0.000    0.017    0.000 default.py:1191(do_execute)
+       40    0.000    0.000    0.017    0.000 cursor.py:100(execute)
+       40    0.015    0.000    0.017    0.000 connection.py:479(wait)
 
 
 Timer unit: 1e-09 s
 
-Total time: 0.070121 s
+Total time: 0.047069 s
 File: /Users/tamer/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/threat_intelligence/main.py
 Function: search at line 49
 
@@ -45,117 +45,117 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
     51                                                      severity: Criticality | None = None, source: str | None = Query(None, min_length=1, max_length=255),
     52                                                      limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
     53                                                      actor=Depends(require(Role.ADMIN, Role.ANALYST)), db=Depends(get_db)):
-    54        40    1303000.0  32575.0      1.9      query = select(Threat)
-    55        40      24000.0    600.0      0.0      if threat_type:
+    54        40     789000.0  19725.0      1.7      query = select(Threat)
+    55        40       5000.0    125.0      0.0      if threat_type:
     56                                                   query = query.where(Threat.threat_type == threat_type.value)
-    57        40       7000.0    175.0      0.0      if threat_value is not None:
+    57        40       8000.0    200.0      0.0      if threat_value is not None:
     58                                                   try:
     59                                                       value = canonical_value(threat_type, threat_value) if threat_type else threat_value.strip()
     60                                                   except ValueError as error:
     61                                                       raise HTTPException(400, str(error))
     62                                                   query = query.where(Threat.threat_value == value)
-    63        40      13000.0    325.0      0.0      if severity:
-    64        40    4360000.0 109000.0      6.2          query = query.where(Threat.severity == severity.value)
-    65        40      12000.0    300.0      0.0      if source:
+    63        40      14000.0    350.0      0.0      if severity:
+    64        40    2786000.0  69650.0      5.9          query = query.where(Threat.severity == severity.value)
+    65        40       6000.0    150.0      0.0      if source:
     66                                                   query = query.where(Threat.source.contains(source, autoescape=True))
-    67        40   64402000.0 1.61e+06     91.8      return db.scalars(query.order_by(Threat.id).limit(limit).offset(offset)).all()
+    67        40   43461000.0 1.09e+06     92.3      return db.scalars(query.order_by(Threat.id).limit(limit).offset(offset)).all()
 
 Filename: /Users/tamer/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/threat_intelligence/main.py
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-    49    142.6 MiB    142.6 MiB           1   @app.get(BASE + '/search', response_model=list[ThreatView], tags=['Threats'], summary='Search threats using combined filters')
+    49    160.0 MiB    160.0 MiB           1   @app.get(BASE + '/search', response_model=list[ThreatView], tags=['Threats'], summary='Search threats using combined filters')
     50                                         def search(threat_type: ThreatType | None = None, threat_value: str | None = Query(None, min_length=1, max_length=512),
     51                                                    severity: Criticality | None = None, source: str | None = Query(None, min_length=1, max_length=255),
     52                                                    limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
     53                                                    actor=Depends(require(Role.ADMIN, Role.ANALYST)), db=Depends(get_db)):
-    54    142.6 MiB      0.0 MiB           1       query = select(Threat)
-    55    142.6 MiB      0.0 MiB           1       if threat_type:
+    54    160.0 MiB      0.0 MiB           1       query = select(Threat)
+    55    160.0 MiB      0.0 MiB           1       if threat_type:
     56                                                 query = query.where(Threat.threat_type == threat_type.value)
-    57    142.6 MiB      0.0 MiB           1       if threat_value is not None:
+    57    160.0 MiB      0.0 MiB           1       if threat_value is not None:
     58                                                 try:
     59                                                     value = canonical_value(threat_type, threat_value) if threat_type else threat_value.strip()
     60                                                 except ValueError as error:
     61                                                     raise HTTPException(400, str(error))
     62                                                 query = query.where(Threat.threat_value == value)
-    63    142.6 MiB      0.0 MiB           1       if severity:
-    64    142.6 MiB      0.0 MiB           1           query = query.where(Threat.severity == severity.value)
-    65    142.6 MiB      0.0 MiB           1       if source:
+    63    160.0 MiB      0.0 MiB           1       if severity:
+    64    160.0 MiB      0.0 MiB           1           query = query.where(Threat.severity == severity.value)
+    65    160.0 MiB      0.0 MiB           1       if source:
     66                                                 query = query.where(Threat.source.contains(source, autoescape=True))
-    67    142.7 MiB      0.0 MiB           1       return db.scalars(query.order_by(Threat.id).limit(limit).offset(offset)).all()
+    67    160.0 MiB      0.0 MiB           1       return db.scalars(query.order_by(Threat.id).limit(limit).offset(offset)).all()
 
 
 
 Audit Logging / by_user / 40 calls
-Median wall time: 1.155 ms
+Median wall time: 1.002 ms
 Returned 50 records, IDs [16, 116, 216, 316, 416, 516, 616, 716, 816, 916, 1016, 1116, 1216, 1316, 1416, 1516, 1616, 1716, 1816, 1916, 2016, 2116, 2216, 2316, 2416, 2516, 2616, 2716, 2816, 2916, 3016, 3116, 3216, 3316, 3416, 3516, 3616, 3716, 3816, 3916, 4016, 4116, 4216, 4316, 4416, 4516, 4616, 4716, 4816, 4916]
-         36920 function calls (36480 primitive calls) in 0.047 seconds
+         36920 function calls (36480 primitive calls) in 0.052 seconds
 
    Ordered by: cumulative time
    List reduced from 243 to 12 due to restriction <12>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-       40    0.000    0.000    0.047    0.001 main.py:121(by_user)
-       40    0.000    0.000    0.036    0.001 session.py:2565(scalars)
-       40    0.000    0.000    0.036    0.001 session.py:2201(_execute_internal)
-       40    0.000    0.000    0.035    0.001 context.py:306(orm_execute_statement)
-       40    0.000    0.000    0.034    0.001 base.py:1407(execute)
-       40    0.000    0.000    0.034    0.001 elements.py:524(_execute_on_connection)
-       40    0.000    0.000    0.034    0.001 base.py:1621(_execute_clauseelement)
-       40    0.000    0.000    0.033    0.001 base.py:1770(_execute_context)
-       40    0.000    0.000    0.032    0.001 base.py:1829(_exec_single_context)
-       40    0.000    0.000    0.030    0.001 default.py:1191(do_execute)
-       40    0.000    0.000    0.030    0.001 cursor.py:100(execute)
-       40    0.028    0.001    0.030    0.001 connection.py:479(wait)
+       40    0.000    0.000    0.051    0.001 main.py:123(by_user)
+       40    0.000    0.000    0.040    0.001 session.py:2565(scalars)
+       40    0.000    0.000    0.040    0.001 session.py:2201(_execute_internal)
+       40    0.000    0.000    0.039    0.001 context.py:306(orm_execute_statement)
+       40    0.000    0.000    0.038    0.001 base.py:1407(execute)
+       40    0.000    0.000    0.038    0.001 elements.py:524(_execute_on_connection)
+       40    0.000    0.000    0.038    0.001 base.py:1621(_execute_clauseelement)
+       40    0.000    0.000    0.036    0.001 base.py:1770(_execute_context)
+       40    0.000    0.000    0.036    0.001 base.py:1829(_exec_single_context)
+       40    0.000    0.000    0.034    0.001 default.py:1191(do_execute)
+       40    0.000    0.000    0.034    0.001 cursor.py:100(execute)
+       40    0.032    0.001    0.034    0.001 connection.py:479(wait)
 
 
 Timer unit: 1e-09 s
 
-Total time: 0.072724 s
+Total time: 0.091322 s
 File: /Users/tamer/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/audit_logging/main.py
-Function: by_user at line 121
+Function: by_user at line 123
 
 Line #      Hits         Time  Per Hit   % Time  Line Contents
 ==============================================================
-   121                                           @app.get(BASE + '/user/{user_id}', response_model=list[LogView], tags=['Logs'], summary='Retrieve one existing user’s audit records')
-   122                                           def by_user(user_id: int = Path(gt=0), limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
-   123                                                       actor=Depends(require(Role.ADMIN, Role.AUDITOR)), db=Depends(get_db)):
-   124        40    7181000.0 179525.0      9.9      query = select(AuditLog).where((AuditLog.user_id == user_id) | (AuditLog.original_user_id == user_id))
-   125        40   65526000.0 1.64e+06     90.1      rows = db.scalars(query.order_by(AuditLog.id).limit(limit).offset(offset)).all()
-   126        40       8000.0    200.0      0.0      if not rows and (not offset or db.scalar(query.with_only_columns(AuditLog.id).limit(1)) is None):
-   127                                                   lookup_user(user_id)
-   128        40       9000.0    225.0      0.0      return rows
+   123                                           @app.get(BASE + '/user/{user_id}', response_model=list[LogView], tags=['Logs'], summary='Retrieve one existing user’s audit records')
+   124                                           def by_user(user_id: int = Path(gt=0), limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+   125                                                       actor=Depends(require(Role.ADMIN, Role.AUDITOR)), db=Depends(get_db)):
+   126        40    9292000.0 232300.0     10.2      query = select(AuditLog).where((AuditLog.user_id == user_id) | (AuditLog.original_user_id == user_id))
+   127        40   82009000.0 2.05e+06     89.8      rows = db.scalars(query.order_by(AuditLog.id).limit(limit).offset(offset)).all()
+   128        40      12000.0    300.0      0.0      if not rows and (not offset or db.scalar(query.with_only_columns(AuditLog.id).limit(1)) is None):
+   129                                                   lookup_user(user_id)
+   130        40       9000.0    225.0      0.0      return rows
 
 Filename: /Users/tamer/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/audit_logging/main.py
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-   121    143.0 MiB    143.0 MiB           1   @app.get(BASE + '/user/{user_id}', response_model=list[LogView], tags=['Logs'], summary='Retrieve one existing user’s audit records')
-   122                                         def by_user(user_id: int = Path(gt=0), limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
-   123                                                     actor=Depends(require(Role.ADMIN, Role.AUDITOR)), db=Depends(get_db)):
-   124    143.0 MiB      0.0 MiB           1       query = select(AuditLog).where((AuditLog.user_id == user_id) | (AuditLog.original_user_id == user_id))
-   125    143.0 MiB      0.0 MiB           1       rows = db.scalars(query.order_by(AuditLog.id).limit(limit).offset(offset)).all()
-   126    143.0 MiB      0.0 MiB           1       if not rows and (not offset or db.scalar(query.with_only_columns(AuditLog.id).limit(1)) is None):
-   127                                                 lookup_user(user_id)
-   128    143.0 MiB      0.0 MiB           1       return rows
+   123    136.7 MiB    136.7 MiB           1   @app.get(BASE + '/user/{user_id}', response_model=list[LogView], tags=['Logs'], summary='Retrieve one existing user’s audit records')
+   124                                         def by_user(user_id: int = Path(gt=0), limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+   125                                                     actor=Depends(require(Role.ADMIN, Role.AUDITOR)), db=Depends(get_db)):
+   126    136.7 MiB      0.0 MiB           1       query = select(AuditLog).where((AuditLog.user_id == user_id) | (AuditLog.original_user_id == user_id))
+   127    136.7 MiB      0.0 MiB           1       rows = db.scalars(query.order_by(AuditLog.id).limit(limit).offset(offset)).all()
+   128    136.7 MiB      0.0 MiB           1       if not rows and (not offset or db.scalar(query.with_only_columns(AuditLog.id).limit(1)) is None):
+   129                                                 lookup_user(user_id)
+   130    136.7 MiB      0.0 MiB           1       return rows
 
 
 
 Security Reports / recent / 6 calls
-Median wall time: 18.074 ms
+Median wall time: 18.043 ms
 Returned 10 records, IDs [15000, 14999, 14998, 14997, 14996, 14995, 14994, 14993, 14992, 14991]
-         539988 function calls in 0.181 seconds
+         539988 function calls in 0.172 seconds
 
    Ordered by: cumulative time
    List reduced from 13 to 12 due to restriction <12>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        6    0.000    0.000    0.181    0.030 main.py:30(recent)
-        6    0.038    0.006    0.180    0.030 heapq.py:523(nlargest)
-    90006    0.022    0.000    0.109    0.000 main.py:38(<genexpr>)
-    90000    0.018    0.000    0.087    0.000 main.py:746(model_validate)
-    90000    0.069    0.000    0.069    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
-    90000    0.013    0.000    0.018    0.000 main.py:31(sort_key)
+        6    0.000    0.000    0.172    0.029 main.py:30(recent)
+        6    0.037    0.006    0.172    0.029 heapq.py:523(nlargest)
+    90006    0.021    0.000    0.103    0.000 main.py:38(<genexpr>)
+    90000    0.017    0.000    0.082    0.000 main.py:746(model_validate)
+    90000    0.065    0.000    0.065    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+    90000    0.012    0.000    0.017    0.000 main.py:31(sort_key)
     89940    0.015    0.000    0.015    0.000 {built-in method _heapq.heapreplace}
     90000    0.005    0.000    0.005    0.000 {built-in method builtins.getattr}
         6    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
@@ -166,7 +166,7 @@ Returned 10 records, IDs [15000, 14999, 14998, 14997, 14996, 14995, 14994, 14993
 
 Timer unit: 1e-09 s
 
-Total time: 0.426911 s
+Total time: 0.429317 s
 File: /Users/tamer/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/security_reports/main.py
 Function: recent at line 30
 
@@ -179,8 +179,8 @@ Line #      Hits         Time  Per Hit   % Time  Line Contents
     34                                                       raise ValueError('Source timestamps must include a timezone')
     35                                                   return stamp, row.id
     36
-    37         6       2000.0    333.3      0.0      try:
-    38         6  426903000.0 7.12e+07    100.0          return nlargest(10, (schema.model_validate(row) for row in rows), key=sort_key)
+    37         6          0.0      0.0      0.0      try:
+    38         6  429311000.0 7.16e+07    100.0          return nlargest(10, (schema.model_validate(row) for row in rows), key=sort_key)
     39                                               except (ValidationError, ValueError, TypeError):
     40                                                   raise HTTPException(503, 'Report source returned invalid records or timestamps')
 
@@ -188,14 +188,14 @@ Filename: /Users/tamer/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/
 
 Line #    Mem usage    Increment  Occurrences   Line Contents
 =============================================================
-    30     90.6 MiB     90.6 MiB           1   def recent(rows, schema, field):
-    31     90.6 MiB -20488.8 MiB       15001       def sort_key(row):
-    32     90.6 MiB -20489.0 MiB       15000           stamp = getattr(row, field)
-    33     90.6 MiB -20489.1 MiB       15000           if stamp.tzinfo is None:
+    30     84.5 MiB     84.5 MiB           1   def recent(rows, schema, field):
+    31     84.5 MiB      0.0 MiB       15001       def sort_key(row):
+    32     84.5 MiB      0.0 MiB       15000           stamp = getattr(row, field)
+    33     84.5 MiB      0.0 MiB       15000           if stamp.tzinfo is None:
     34                                                     raise ValueError('Source timestamps must include a timezone')
-    35     90.6 MiB -20489.5 MiB       15000           return stamp, row.id
+    35     84.5 MiB      0.0 MiB       15000           return stamp, row.id
     36
-    37     90.6 MiB      0.0 MiB           1       try:
-    38     90.6 MiB -40981.8 MiB       30003           return nlargest(10, (schema.model_validate(row) for row in rows), key=sort_key)
+    37     84.5 MiB      0.0 MiB           1       try:
+    38     84.5 MiB      0.0 MiB       30003           return nlargest(10, (schema.model_validate(row) for row in rows), key=sort_key)
     39                                             except (ValidationError, ValueError, TypeError):
     40                                                 raise HTTPException(503, 'Report source returned invalid records or timestamps')

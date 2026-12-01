@@ -94,18 +94,19 @@ def run(env_file, postman_env):
                        201, 'Create synthetic indicator').json()
         indicator = '/threats/' + str(threat['id'])
 
-        def cached(expected):
-            response = check(get('reports', report_path, headers=headers), 200, f'Cache {expected}')
+        def cached(expected, reason=''):
+            label = f'Cache {expected}' + (f' {reason}' if reason else '')
+            response = check(get('reports', report_path, headers=headers), 200, label)
             assert response.headers.get('X-Report-Cache') == expected
             return response
 
-        cached('MISS')
-        cached('HIT')
+        cached('MISS', 'on first request')
+        cached('HIT', 'on repeat request')
         sleep(ttl + 0.2)
-        cached('MISS')
+        cached('MISS', 'after TTL expired')
         check(client.put(hosts['threats'] + PREFIX + indicator, headers=headers, json={'severity': 'Critical'}),
               200, 'Update indicator severity')
-        assert cached('MISS').json()['by_severity']['Critical'] >= 1
+        assert cached('MISS', 'after committed update').json()['by_severity']['Critical'] >= 1
         current = datetime.now(timezone.utc).date()
         dates = {'start': current.isoformat(), 'end': (current + timedelta(days=1)).isoformat()}
         direct = check(get('threats', '/threats/analytics/severity-trend', headers=headers, params=dates),
@@ -128,19 +129,25 @@ def run(env_file, postman_env):
         breaker_path = '/reports/analytics/threat-severity-trend'
         check(get('reports', breaker_path, headers=headers, params=dates), 200, 'Circuit closed')
         try:
-            docker('stop', 'threats')
-            labels = [f'Source down failure {index + 1}' for index in range(threshold)]
-            for label in [*labels, 'Circuit open']:
+            docker('pause', 'threats')
+            for index in range(threshold):
+                label = f'Source timeout {index + 1}'
                 response = check(get('reports', breaker_path, headers=headers, params=dates), 503, label)
+                assert response.json()['message'] == 'Threats report source could not be reached'
                 print(f'  {response.json()}', flush=True)
+            response = check(get('reports', breaker_path, headers=headers, params=dates), 503, 'Circuit open')
             assert response.headers['Retry-After'] == str(cooldown)
         finally:
-            docker('start', 'threats')
+            docker('unpause', 'threats')
             health('threats')
         sleep(cooldown + 0.2)
         check(get('reports', breaker_path, headers=headers, params=dates), 200, 'Half-open probe and recovery')
         check(get('reports', breaker_path, headers=headers, params=dates), 200, 'Circuit closed after recovery')
-        docker('restart', 'audit', 'postgres')
+        transitions = docker('logs', '--tail', '30', 'reports', capture=True)
+        for line in (transitions.stdout + transitions.stderr).splitlines():
+            if 'Report source circuit ' in line:
+                print(line, flush=True)
+        docker('restart', 'threats', 'audit', 'postgres')
         for service in ('threats', 'audit', 'reports'):
             health(service)
             check(get(service, '/health'), 200, f'{service} healthy after restarts')

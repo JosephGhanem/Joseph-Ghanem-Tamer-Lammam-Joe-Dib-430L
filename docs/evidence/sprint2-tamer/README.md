@@ -41,3 +41,13 @@ The workload uses 60,000 threats, 60,000 audit rows, and a 15,000-row report inp
 The [Postman manifest](postman/manifest.json) indexes all 18 desktop captures, with six HTTP responses for each service. Each capture shows the request URL, returned status and response body. The normal cases ran against the Compose services. The 500 cases used the temporary exception fixture, and the 503 cases ran while the isolated PostgreSQL container was stopped. PostgreSQL was restarted afterward. The Word report presents the same captures with unused editor space cropped out for readability.
 
 The [Sprint I baseline capture](github/sprint1-github-history.png) and [Sprint II branch capture](github/sprint2-github-history.png) show authenticated GitHub Commits API responses for `sprint1-final` and `sprint2-tamer`. Those requests returned the verified baseline `fe7466f` and the implementation and report commits `26a4eee` and `4897ce1` before the screenshot evidence was committed.
+
+## Live terminal screenshots and artifacts
+
+The [terminal screenshots](terminal/) were captured from a browser terminal emulator receiving a live pseudoterminal stream. They show the Make and PyBuilder package builds, per-service pytest runs, combined test coverage, Docker image and container checks, persistence after restarts, and all three before-and-after profiles. Each professional enhancement also has live screenshots. The breaker capture shows two HTTPX timeouts with the Threat Intelligence container paused, followed by an open circuit, a half-open probe, and recovery.
+
+The [generated packages](packages/) contain the actual PyBuilder archives. The profiling text files contain the full CPU, line and memory outputs from the same before-and-after run shown in the screenshots.
+
+The Alembic merge revision joins the team and Tamer migration heads. The [upgrade transcript](migration-upgrade.txt) shows a database upgraded from the team revision to the combined head. Alembic found no schema differences and PostgreSQL listed both the team and Tamer indexes.
+
+After integration, the combined suite passed 160 pytest tests and 10 subtests. Line coverage across the three assigned services was 97%. The [nine-service HTTP verification](team-http-integration.json) passed all 68 checks, and the Postman collection passed all 42 assertions again.

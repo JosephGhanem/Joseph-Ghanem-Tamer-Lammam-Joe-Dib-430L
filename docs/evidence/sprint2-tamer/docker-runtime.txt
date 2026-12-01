@@ -1,94 +1,221 @@
-NAME                              IMAGE                   COMMAND                  SERVICE           CREATED          STATUS                    PORTS
-tamer-sprint2-assets-1            tamer-sprint2-reports   "python -m uvicorn s…"   assets            15 seconds ago   Up 1 second               8006/tcp
-tamer-sprint2-audit-1             tamer-sprint2-audit     "python -m uvicorn s…"   audit             15 seconds ago   Up 1 second               127.0.0.1:8005->8005/tcp
-tamer-sprint2-audit-worker-1      tamer-sprint2-reports   "python -m scripts.t…"   audit-worker      15 seconds ago   Up 1 second               8006/tcp
-tamer-sprint2-incidents-1         tamer-sprint2-reports   "python -m uvicorn s…"   incidents         15 seconds ago   Up 1 second               8006/tcp
-tamer-sprint2-migrate-1           tamer-sprint2-reports   "python -m alembic u…"   migrate           16 seconds ago   Exited (0) 1 second ago
-tamer-sprint2-postgres-1          postgres:17             "docker-entrypoint.s…"   postgres          4 minutes ago    Up 59 seconds (healthy)   5432/tcp
-tamer-sprint2-reports-1           tamer-sprint2-reports   "python -m uvicorn s…"   reports           15 seconds ago   Up 1 second               127.0.0.1:8006->8006/tcp
-tamer-sprint2-threats-1           tamer-sprint2-threats   "python -m uvicorn s…"   threats           15 seconds ago   Up 1 second               127.0.0.1:8004->8004/tcp
-tamer-sprint2-users-1             tamer-sprint2-reports   "python -m uvicorn s…"   users             15 seconds ago   Up 1 second               127.0.0.1:8001->8001/tcp
-tamer-sprint2-vulnerabilities-1   tamer-sprint2-reports   "python -m uvicorn s…"   vulnerabilities   15 seconds ago   Up 1 second               8006/tcp
+Docker Compose images rebuilt and migrated successfully
+NAME                              IMAGE                   COMMAND                  SERVICE           CREATED          STATUS                     PORTS
+tamer-sprint2-assets-1            tamer-sprint2-reports   "python -m uvicorn s…"   assets            17 seconds ago   Up 2 seconds               8006/tcp
+tamer-sprint2-audit-1             tamer-sprint2-audit     "python -m uvicorn s…"   audit             17 seconds ago   Up 2 seconds               127.0.0.1:8005->8005/tcp
+tamer-sprint2-audit-worker-1      tamer-sprint2-reports   "python -m scripts.t…"   audit-worker      17 seconds ago   Up 2 seconds               8006/tcp
+tamer-sprint2-incidents-1         tamer-sprint2-reports   "python -m uvicorn s…"   incidents         17 seconds ago   Up 2 seconds               8006/tcp
+tamer-sprint2-migrate-1           tamer-sprint2-reports   "python -m alembic u…"   migrate           18 seconds ago   Exited (0) 2 seconds ago
+tamer-sprint2-postgres-1          postgres:17             "docker-entrypoint.s…"   postgres          19 seconds ago   Up 7 seconds (healthy)     5432/tcp
+tamer-sprint2-reports-1           tamer-sprint2-reports   "python -m uvicorn s…"   reports           17 seconds ago   Up 2 seconds               127.0.0.1:8006->8006/tcp
+tamer-sprint2-threats-1           tamer-sprint2-threats   "python -m uvicorn s…"   threats           17 seconds ago   Up 2 seconds               127.0.0.1:8004->8004/tcp
+tamer-sprint2-users-1             tamer-sprint2-reports   "python -m uvicorn s…"   users             17 seconds ago   Up 2 seconds               127.0.0.1:8001->8001/tcp
+tamer-sprint2-vulnerabilities-1   tamer-sprint2-reports   "python -m uvicorn s…"   vulnerabilities   17 seconds ago   Up 2 seconds               8006/tcp
 CONTAINER                 REPOSITORY              TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
-tamer-sprint2-audit-1     tamer-sprint2-audit     latest              linux/arm64         67a863427c36        83.7MB              17 seconds ago
-tamer-sprint2-reports-1   tamer-sprint2-reports   latest              linux/arm64         3d7542b31e48        83.7MB              17 seconds ago
-tamer-sprint2-threats-1   tamer-sprint2-threats   latest              linux/arm64         0b619bcda86e        83.7MB              17 seconds ago
-threats healthy | GET /Tamer-Lammam/health | 200 | 2.37 ms
-audit healthy | GET /Tamer-Lammam/health | 200 | 6.12 ms
-reports healthy | GET /Tamer-Lammam/health | 200 | 3.47 ms
-Create synthetic indicator | POST /Tamer-Lammam/threats | 201 | 294.18 ms
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 254.39 ms
-Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 20.51 ms
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 96.62 ms
-Update indicator severity | PUT /Tamer-Lammam/threats/2 | 200 | 23.29 ms
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 22.89 ms
-PostgreSQL severity trend | GET /Tamer-Lammam/threats/analytics/severity-trend | 200 | 12.57 ms
-Report severity trend over internal network | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 20.42 ms
-Analytics response: {"start": "2026-12-01", "end": "2026-12-02", "total": 2, "counts": [{"day": "2026-12-01", "severity": "Critical", "count": 2}]}
- Container tamer-sprint2-reports-1  Restarting
- Container tamer-sprint2-reports-1  Started
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 96.24 ms
-Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 9.60 ms
- Container tamer-sprint2-reports-1  Restarting
- Container tamer-sprint2-reports-1  Started
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 54.62 ms
-Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 17.37 ms
- Container tamer-sprint2-reports-1  Restarting
- Container tamer-sprint2-reports-1  Started
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 77.35 ms
-Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 8.18 ms
- Container tamer-sprint2-reports-1  Restarting
- Container tamer-sprint2-reports-1  Started
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 97.60 ms
-Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 9.62 ms
- Container tamer-sprint2-reports-1  Restarting
- Container tamer-sprint2-reports-1  Started
-Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 90.59 ms
-Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 8.88 ms
-Cache latency | five paired requests | median cold 90.59 ms | median warm 9.60 ms
-Circuit closed | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 19.93 ms
- Container tamer-sprint2-threats-1  Stopping
- Container tamer-sprint2-threats-1  Stopped
-Source down failure 1 | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 503 | 93.31 ms
+tamer-sprint2-audit-1     tamer-sprint2-audit     latest              linux/arm64         464caf5822bf        83.7MB              23 seconds ago
+tamer-sprint2-reports-1   tamer-sprint2-reports   latest              linux/arm64         2dfa91b19080        83.7MB              23 seconds ago
+tamer-sprint2-threats-1   tamer-sprint2-threats   latest              linux/arm64         4b196515abbf        83.7MB              23 seconds ago
+threats healthy | GET /Tamer-Lammam/health | 200 | 34.16 ms
+audit healthy | GET /Tamer-Lammam/health | 200 | 10.16 ms
+reports healthy | GET /Tamer-Lammam/health | 200 | 7.56 ms
+Create synthetic indicator | POST /Tamer-Lammam/threats | 201 | 258.19 ms
+Cache MISS on first request | GET /Tamer-Lammam/reports/threats | 200 | 214.50 ms
+Cache HIT on repeat request | GET /Tamer-Lammam/reports/threats | 200 | 29.18 ms
+Cache MISS after TTL expired | GET /Tamer-Lammam/reports/threats | 200 | 276.64 ms
+Update indicator severity | PUT /Tamer-Lammam/threats/4 | 200 | 49.18 ms
+Cache MISS after committed update | GET /Tamer-Lammam/reports/threats | 200 | 64.90 ms
+PostgreSQL severity trend | GET /Tamer-Lammam/threats/analytics/severity-trend | 200 | 42.40 ms
+Report severity trend over internal network | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 61.55 ms
+Analytics response: {"start": "2026-12-01", "end": "2026-12-02", "total": 4, "counts": [{"day": "2026-12-01", "severity": "Critical", "count": 4}]}
+[+] Restarting 0/1
+ ⠋ Container tamer-sprint2-reports-1  Restarting0.0s
+[+] Restarting 0/1
+ ⠙ Container tamer-sprint2-reports-1  Restarting0.1s
+[+] Restarting 0/1
+ ⠹ Container tamer-sprint2-reports-1  Restarting0.2s
+[+] Restarting 0/1
+ ⠸ Container tamer-sprint2-reports-1  Restarting0.3s
+[+] Restarting 0/1
+ ⠼ Container tamer-sprint2-reports-1  Restarting0.4s
+[+] Restarting 0/1
+ ⠴ Container tamer-sprint2-reports-1  Restarting0.5s
+[+] Restarting 0/1
+ ⠦ Container tamer-sprint2-reports-1  Restarting0.6s
+[+] Restarting 0/1
+ ⠧ Container tamer-sprint2-reports-1  Restarting0.7s
+[+] Restarting 0/1
+ ⠇ Container tamer-sprint2-reports-1  Restarting0.8s
+[+] Restarting 0/1
+ ⠏ Container tamer-sprint2-reports-1  Restarting0.9s
+[+] Restarting 1/1
+ ✔ Container tamer-sprint2-reports-1  Started1.0s
+Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 112.49 ms
+Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 13.54 ms
+[+] Restarting 0/1
+ ⠋ Container tamer-sprint2-reports-1  Restarting0.0s
+[+] Restarting 0/1
+ ⠙ Container tamer-sprint2-reports-1  Restarting0.1s
+[+] Restarting 0/1
+ ⠹ Container tamer-sprint2-reports-1  Restarting0.2s
+[+] Restarting 0/1
+ ⠸ Container tamer-sprint2-reports-1  Restarting0.3s
+[+] Restarting 0/1
+ ⠼ Container tamer-sprint2-reports-1  Restarting0.4s
+[+] Restarting 0/1
+ ⠴ Container tamer-sprint2-reports-1  Restarting0.5s
+[+] Restarting 0/1
+ ⠦ Container tamer-sprint2-reports-1  Restarting0.6s
+[+] Restarting 0/1
+ ⠧ Container tamer-sprint2-reports-1  Restarting0.7s
+[+] Restarting 0/1
+ ⠇ Container tamer-sprint2-reports-1  Restarting0.8s
+[+] Restarting 1/1
+ ✔ Container tamer-sprint2-reports-1  Started0.9s
+Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 84.03 ms
+Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 18.59 ms
+[+] Restarting 0/1
+ ⠋ Container tamer-sprint2-reports-1  Restarting0.1s
+[+] Restarting 0/1
+ ⠙ Container tamer-sprint2-reports-1  Restarting0.2s
+[+] Restarting 0/1
+ ⠹ Container tamer-sprint2-reports-1  Restarting0.3s
+[+] Restarting 0/1
+ ⠸ Container tamer-sprint2-reports-1  Restarting0.4s
+[+] Restarting 0/1
+ ⠼ Container tamer-sprint2-reports-1  Restarting0.5s
+[+] Restarting 0/1
+ ⠴ Container tamer-sprint2-reports-1  Restarting0.6s
+[+] Restarting 0/1
+ ⠦ Container tamer-sprint2-reports-1  Restarting0.7s
+[+] Restarting 0/1
+ ⠧ Container tamer-sprint2-reports-1  Restarting0.8s
+[+] Restarting 0/1
+ ⠇ Container tamer-sprint2-reports-1  Restarting0.9s
+[+] Restarting 0/1
+ ⠏ Container tamer-sprint2-reports-1  Restarting1.0s
+[+] Restarting 1/1
+ ✔ Container tamer-sprint2-reports-1  Started1.0s
+Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 84.06 ms
+Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 9.91 ms
+[+] Restarting 0/1
+ ⠋ Container tamer-sprint2-reports-1  Restarting0.1s
+[+] Restarting 0/1
+ ⠙ Container tamer-sprint2-reports-1  Restarting0.2s
+[+] Restarting 0/1
+ ⠹ Container tamer-sprint2-reports-1  Restarting0.3s
+[+] Restarting 0/1
+ ⠸ Container tamer-sprint2-reports-1  Restarting0.4s
+[+] Restarting 0/1
+ ⠼ Container tamer-sprint2-reports-1  Restarting0.5s
+[+] Restarting 0/1
+ ⠴ Container tamer-sprint2-reports-1  Restarting0.6s
+[+] Restarting 0/1
+ ⠦ Container tamer-sprint2-reports-1  Restarting0.7s
+[+] Restarting 1/1
+ ✔ Container tamer-sprint2-reports-1  Started0.7s
+Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 92.02 ms
+Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 9.21 ms
+[+] Restarting 0/1
+ ⠋ Container tamer-sprint2-reports-1  Restarting0.1s
+[+] Restarting 0/1
+ ⠙ Container tamer-sprint2-reports-1  Restarting0.2s
+[+] Restarting 0/1
+ ⠹ Container tamer-sprint2-reports-1  Restarting0.3s
+[+] Restarting 0/1
+ ⠸ Container tamer-sprint2-reports-1  Restarting0.4s
+[+] Restarting 0/1
+ ⠼ Container tamer-sprint2-reports-1  Restarting0.5s
+[+] Restarting 0/1
+ ⠴ Container tamer-sprint2-reports-1  Restarting0.6s
+[+] Restarting 0/1
+ ⠦ Container tamer-sprint2-reports-1  Restarting0.7s
+[+] Restarting 1/1
+ ✔ Container tamer-sprint2-reports-1  Started0.7s
+Cache MISS | GET /Tamer-Lammam/reports/threats | 200 | 89.90 ms
+Cache HIT | GET /Tamer-Lammam/reports/threats | 200 | 9.52 ms
+Cache latency | five paired requests | median cold 89.90 ms | median warm 9.91 ms
+Circuit closed | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 34.02 ms
+[+] Pausing 1/1
+ ✔ Container tamer-sprint2-threats-1  Paused0.0s
+Source timeout 1 | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 503 | 3042.16 ms
   {'status': 'error', 'message': 'Threats report source could not be reached'}
-Source down failure 2 | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 503 | 18.80 ms
+Source timeout 2 | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 503 | 3086.83 ms
   {'status': 'error', 'message': 'Threats report source could not be reached'}
-Circuit open | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 503 | 10.18 ms
-  {'status': 'error', 'message': 'Report source circuit is open'}
- Container tamer-sprint2-postgres-1  Waiting
- Container tamer-sprint2-postgres-1  Healthy
- Container tamer-sprint2-migrate-1  Starting
- Container tamer-sprint2-migrate-1  Started
- Container tamer-sprint2-migrate-1  Waiting
- Container tamer-sprint2-migrate-1  Exited
- Container tamer-sprint2-threats-1  Starting
- Container tamer-sprint2-threats-1  Started
-Half-open probe and recovery | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 130.16 ms
-Circuit closed after recovery | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 22.34 ms
- Container tamer-sprint2-postgres-1  Restarting
- Container tamer-sprint2-audit-1  Restarting
- Container tamer-sprint2-postgres-1  Started
- Container tamer-sprint2-audit-1  Started
-threats healthy after restarts | GET /Tamer-Lammam/health | 200 | 3.35 ms
-audit healthy after restarts | GET /Tamer-Lammam/health | 200 | 2.32 ms
-reports healthy after restarts | GET /Tamer-Lammam/health | 200 | 1.93 ms
-Indicator persists after PostgreSQL restart | GET /Tamer-Lammam/threats/2 | 200 | 103.72 ms
-audit-1    | INFO:     172.25.0.1:63150 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-audit-1    | INFO:     172.25.0.1:63150 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-audit-1    | INFO:     172.25.0.6:44988 - "POST /Tamer-Lammam/logs HTTP/1.1" 201 Created
-audit-1    | INFO:     172.25.0.6:44988 - "POST /Tamer-Lammam/logs HTTP/1.1" 201 Created
-audit-1    | INFO:     172.25.0.6:44994 - "POST /Tamer-Lammam/logs HTTP/1.1" 201 Created
-audit-1    | INFO:     Shutting down
-audit-1    | INFO:     Waiting for application shutdown.
-audit-1    | INFO:     Application shutdown complete.
-audit-1    | INFO:     Finished server process [1]
-audit-1    | INFO:     Started server process [1]
-audit-1    | INFO:     Waiting for application startup.
-audit-1    | INFO:     Application startup complete.
-audit-1    | INFO:     Uvicorn running on http://0.0.0.0:8005 (Press CTRL+C to quit)
-audit-1    | INFO:     172.25.0.1:64992 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-audit-1    | INFO:     172.25.0.1:64992 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-threats-1  | INFO:     172.25.0.4:51264 - "GET /Tamer-Lammam/threats/analytics/severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
+Circuit open | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 503 | 66.68 ms
+[+] Running 1/1
+ ✔ Container tamer-sprint2-threats-1  Unpaused0.0s
+Half-open probe and recovery | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 124.29 ms
+Circuit closed after recovery | GET /Tamer-Lammam/reports/analytics/threat-severity-trend | 200 | 22.54 ms
+reports-1  | WARNING:  Report source circuit opened
+reports-1  | INFO:     Report source circuit half-open
+reports-1  | INFO:     Report source circuit closed
+[+] Restarting 0/3
+ ⠋ Container tamer-sprint2-audit-1     Restarting0.0s
+ ⠋ Container tamer-sprint2-postgres-1  Restarting0.0s
+ ⠋ Container tamer-sprint2-threats-1   Restarting0.0s
+[+] Restarting 0/3
+ ⠙ Container tamer-sprint2-audit-1     Restarting0.1s
+ ⠙ Container tamer-sprint2-postgres-1  Restarting0.1s
+ ⠙ Container tamer-sprint2-threats-1   Restarting0.1s
+[+] Restarting 0/3
+ ⠹ Container tamer-sprint2-audit-1     Restarting0.2s
+ ⠹ Container tamer-sprint2-postgres-1  Restarting0.2s
+ ⠹ Container tamer-sprint2-threats-1   Restarting0.2s
+[+] Restarting 0/3
+ ⠸ Container tamer-sprint2-audit-1     Restarting0.3s
+ ⠸ Container tamer-sprint2-postgres-1  Restarting0.3s
+ ⠸ Container tamer-sprint2-threats-1   Restarting0.3s
+[+] Restarting 0/3
+ ⠼ Container tamer-sprint2-audit-1     Restarting0.4s
+ ⠼ Container tamer-sprint2-postgres-1  Restarting0.4s
+ ⠼ Container tamer-sprint2-threats-1   Restarting0.4s
+[+] Restarting 0/3
+ ⠴ Container tamer-sprint2-audit-1     Restarting0.5s
+ ⠴ Container tamer-sprint2-postgres-1  Restarting0.5s
+ ⠴ Container tamer-sprint2-threats-1   Restarting0.5s
+[+] Restarting 1/3
+ ⠦ Container tamer-sprint2-audit-1     Restarting0.6s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠦ Container tamer-sprint2-threats-1   Restarting0.6s
+[+] Restarting 1/3
+ ⠧ Container tamer-sprint2-audit-1     Restarting0.7s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠧ Container tamer-sprint2-threats-1   Restarting0.7s
+[+] Restarting 1/3
+ ⠇ Container tamer-sprint2-audit-1     Restarting0.8s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠇ Container tamer-sprint2-threats-1   Restarting0.8s
+[+] Restarting 1/3
+ ⠏ Container tamer-sprint2-audit-1     Restarting0.9s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠏ Container tamer-sprint2-threats-1   Restarting0.9s
+[+] Restarting 1/3
+ ⠋ Container tamer-sprint2-audit-1     Restarting1.0s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠋ Container tamer-sprint2-threats-1   Restarting1.0s
+[+] Restarting 1/3
+ ⠙ Container tamer-sprint2-audit-1     Restarting1.1s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠙ Container tamer-sprint2-threats-1   Restarting1.1s
+[+] Restarting 1/3
+ ⠹ Container tamer-sprint2-audit-1     Restarting1.2s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠹ Container tamer-sprint2-threats-1   Restarting1.2s
+[+] Restarting 2/3
+ ✔ Container tamer-sprint2-audit-1     Started1.3s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ⠸ Container tamer-sprint2-threats-1   Restarting1.3s
+[+] Restarting 3/3
+ ✔ Container tamer-sprint2-audit-1     Started1.3s
+ ✔ Container tamer-sprint2-postgres-1  Started0.6s
+ ✔ Container tamer-sprint2-threats-1   Started1.4s
+threats healthy after restarts | GET /Tamer-Lammam/health | 200 | 4.71 ms
+audit healthy after restarts | GET /Tamer-Lammam/health | 200 | 2.90 ms
+reports healthy after restarts | GET /Tamer-Lammam/health | 200 | 3.91 ms
+Indicator persists after PostgreSQL restart | GET /Tamer-Lammam/threats/4 | 200 | 105.29 ms
+threats-1  | INFO:     172.25.0.9:44040 - "GET /Tamer-Lammam/threats/analytics/severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
+threats-1  | INFO:     172.25.0.1:64532 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+threats-1  | INFO:     172.25.0.9:58008 - "GET /Tamer-Lammam/threats/analytics/severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
+threats-1  | INFO:     172.25.0.9:58020 - "GET /Tamer-Lammam/threats/analytics/severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
 threats-1  | INFO:     Shutting down
 threats-1  | INFO:     Waiting for application shutdown.
 threats-1  | INFO:     Application shutdown complete.
@@ -97,24 +224,36 @@ threats-1  | INFO:     Started server process [1]
 threats-1  | INFO:     Waiting for application startup.
 threats-1  | INFO:     Application startup complete.
 threats-1  | INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
-threats-1  | INFO:     172.25.0.1:61960 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-threats-1  | INFO:     172.25.0.4:35776 - "GET /Tamer-Lammam/threats/analytics/severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
-threats-1  | INFO:     172.25.0.4:35778 - "GET /Tamer-Lammam/threats/analytics/severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
-threats-1  | INFO:     172.25.0.1:61970 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-threats-1  | INFO:     172.25.0.1:61970 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-threats-1  | INFO:     172.25.0.1:61970 - "GET /Tamer-Lammam/threats/2 HTTP/1.1" 200 OK
+threats-1  | INFO:     172.25.0.1:59318 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+threats-1  | INFO:     172.25.0.1:59318 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+threats-1  | INFO:     172.25.0.1:59318 - "GET /Tamer-Lammam/threats/4 HTTP/1.1" 200 OK
+audit-1    | INFO:     172.25.0.1:60226 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+audit-1    | INFO:     172.25.0.1:60226 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+audit-1    | INFO:     172.25.0.3:48212 - "POST /Tamer-Lammam/logs HTTP/1.1" 201 Created
+audit-1    | INFO:     172.25.0.3:48224 - "POST /Tamer-Lammam/logs HTTP/1.1" 201 Created
+audit-1    | INFO:     172.25.0.3:45344 - "POST /Tamer-Lammam/logs HTTP/1.1" 201 Created
+audit-1    | INFO:     Shutting down
+audit-1    | INFO:     Waiting for application shutdown.
+audit-1    | INFO:     Application shutdown complete.
+audit-1    | INFO:     Finished server process [1]
+audit-1    | INFO:     Started server process [1]
+audit-1    | INFO:     Waiting for application startup.
+audit-1    | INFO:     Application startup complete.
+audit-1    | INFO:     Uvicorn running on http://0.0.0.0:8005 (Press CTRL+C to quit)
+audit-1    | INFO:     172.25.0.1:60330 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+audit-1    | INFO:     172.25.0.1:60330 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
 reports-1  | INFO:     Uvicorn running on http://0.0.0.0:8006 (Press CTRL+C to quit)
-reports-1  | INFO:     172.25.0.1:58172 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-reports-1  | INFO:     172.25.0.1:58172 - "GET /Tamer-Lammam/reports/threats HTTP/1.1" 200 OK
-reports-1  | INFO:     172.25.0.1:58172 - "GET /Tamer-Lammam/reports/threats HTTP/1.1" 200 OK
-reports-1  | INFO:     172.25.0.1:58172 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
-reports-1  | INFO:     172.25.0.1:58172 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 503 Service Unavailable
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/threats HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/threats HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 503 Service Unavailable
 reports-1  | WARNING:  Report source circuit opened
-reports-1  | INFO:     172.25.0.1:58172 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 503 Service Unavailable
-reports-1  | INFO:     172.25.0.1:58172 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 503 Service Unavailable
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 503 Service Unavailable
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 503 Service Unavailable
 reports-1  | INFO:     Report source circuit half-open
 reports-1  | INFO:     Report source circuit closed
-reports-1  | INFO:     172.25.0.1:57254 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
-reports-1  | INFO:     172.25.0.1:57254 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
-reports-1  | INFO:     172.25.0.1:57254 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
-reports-1  | INFO:     172.25.0.1:57254 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-01&end=2026-12-02 HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK
+reports-1  | INFO:     172.25.0.1:64912 - "GET /Tamer-Lammam/health HTTP/1.1" 200 OK

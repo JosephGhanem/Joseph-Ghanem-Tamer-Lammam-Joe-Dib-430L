@@ -2,12 +2,12 @@
 #1 reading from stdin 1.66kB done
 #1 DONE 0.0s
 
-#2 [threats internal] load build definition from Dockerfile
-#2 transferring dockerfile: 821B done
+#2 [audit internal] load build definition from Dockerfile
+#2 transferring dockerfile: 815B done
 #2 DONE 0.0s
 
-#3 [audit internal] load build definition from Dockerfile
-#3 transferring dockerfile: 815B done
+#3 [threats internal] load build definition from Dockerfile
+#3 transferring dockerfile: 821B done
 #3 DONE 0.0s
 
 #4 [reports internal] load build definition from Dockerfile
@@ -15,102 +15,105 @@
 #4 DONE 0.0s
 
 #5 [audit internal] load metadata for docker.io/library/python:3.13-slim
-#5 DONE 2.0s
+#5 DONE 1.2s
 
 #6 [threats 1/9] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 #6 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
 #6 DONE 0.0s
 
-#7 [audit internal] load build context
-#7 transferring context: 271.40kB 0.1s done
+#7 [threats internal] load build context
+#7 transferring context: 276.44kB 0.1s done
 #7 DONE 0.1s
 
-#8 [audit 2/9] WORKDIR /app
+#8 [reports 6/9] COPY migrations migrations
 #8 CACHED
 
-#9 [audit 3/9] COPY requirements.lock.txt .
+#9 [reports 7/9] COPY shared shared
 #9 CACHED
 
-#10 [audit 4/9] RUN pip install --no-cache-dir -r requirements.lock.txt && useradd --uid 10001 --create-home service
+#10 [reports 4/9] RUN pip install --no-cache-dir -r requirements.lock.txt && useradd --uid 10001 --create-home service
 #10 CACHED
 
-#11 [audit 5/9] COPY alembic.ini .
+#11 [reports 3/9] COPY requirements.lock.txt .
 #11 CACHED
 
-#12 [audit 6/9] COPY migrations migrations
+#12 [reports 2/9] WORKDIR /app
 #12 CACHED
 
-#13 [audit 7/9] COPY shared shared
+#13 [reports 5/9] COPY alembic.ini .
 #13 CACHED
 
-#14 [audit 8/9] COPY services services
-#14 DONE 0.3s
+#14 [reports 8/9] COPY services services
+#14 CACHED
 
-#15 [threats 9/9] COPY scripts scripts
-#15 DONE 0.0s
+#15 [audit 9/9] COPY scripts scripts
+#15 DONE 0.1s
 
 #16 [threats] exporting to image
-#16 exporting layers
-#16 exporting layers 0.6s done
-#16 exporting manifest sha256:1644398f4bf07e4803fc35adec1ebbb04f4b4d7deaf2c30b2b7fef27ffce4895 0.0s done
-#16 exporting config sha256:ed74c27d2a3a3a2605fa5d16298de92fb9bb03ee4e7bd6a4f31f941b16e185ec 0.0s done
-#16 exporting attestation manifest sha256:acaa6a02cc0c0ab77d3151db6090c1b29415368fae20432589b0c2f0b8586c47 0.0s done
-#16 exporting manifest list sha256:0b619bcda86e0104903efbea66a65ea777463ebebea980a53de2500db5021d1e done
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:45660aec9865c65f64d09292f9bc6acef9757872bc428c10f9cc3424582e0f98
+#16 exporting manifest sha256:45660aec9865c65f64d09292f9bc6acef9757872bc428c10f9cc3424582e0f98 0.1s done
+#16 exporting config sha256:5a9c634c9e58038e24da8fba8643637e37f45bfae761f22988d8b6b156f4b6d4 0.1s done
+#16 exporting attestation manifest sha256:aaff3b1b4a49a86c824cf29e7a8e48ac54c0386e163e9fa38b0ab8ecee85ffdd 0.0s done
+#16 exporting manifest list sha256:4b196515abbf68563fa3846d26d26fdb39ed5b08a1135104db67c3bfaf04d9c1
+#16 exporting manifest list sha256:4b196515abbf68563fa3846d26d26fdb39ed5b08a1135104db67c3bfaf04d9c1 0.0s done
 #16 naming to docker.io/library/tamer-sprint2-threats:latest done
-#16 unpacking to docker.io/library/tamer-sprint2-threats:latest
-#16 unpacking to docker.io/library/tamer-sprint2-threats:latest 0.5s done
-#16 DONE 1.2s
+#16 unpacking to docker.io/library/tamer-sprint2-threats:latest 0.0s done
+#16 DONE 0.5s
 
 #17 [audit] exporting to image
-#17 exporting layers 0.6s done
-#17 exporting manifest sha256:20613b98a2bf774da92d58a0fedd04e0334627f50a1e290f9c325f62cda2ac58 0.0s done
-#17 exporting config sha256:c1b42a2395d6dc05c54710f1a3dc5d64ff829a41ea065949c77258be779ada44 0.0s done
-#17 exporting attestation manifest sha256:b1763df75af89e9a91f7974a3b9afdb6c83dee64226c0d305c0866f9df5d498b 0.0s done
-#17 exporting manifest list sha256:67a863427c369180905177fd7aece70e22275cc83e90886c5cea123d3eed4ca1 done
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:a3075ad1be7d2f9e613bb595e42d00341ff7936dd9fa8e704991dea0b2ca06be 0.1s done
+#17 exporting config sha256:dc19a4e77703d6610b0b16855d53edf2cd8c5f4d93ede5d04155811162d597ae 0.1s done
+#17 exporting attestation manifest sha256:e5322cd6a85c8b397bb95e27f89fc22b764f5691427fbc4ab0d4241edec9fc49 0.0s done
+#17 exporting manifest list sha256:464caf5822bf2c70a28746fac10b034984b947cfeaf70c0f20da044b46daa922 0.0s done
 #17 naming to docker.io/library/tamer-sprint2-audit:latest done
-#17 unpacking to docker.io/library/tamer-sprint2-audit:latest 0.5s done
-#17 DONE 1.2s
+#17 unpacking to docker.io/library/tamer-sprint2-audit:latest 0.0s done
+#17 DONE 0.5s
 
 #18 [reports] exporting to image
-#18 exporting layers 0.6s done
-#18 exporting manifest sha256:f10421bcedb2f9136bf500d42d507ab23135139cb4377d4b8f2ff5d46cfb2de4 0.0s done
-#18 exporting config sha256:d6f589f5b94dc6f16939dd3e81b180402a2774a8aa5bb1f38a564a6e6696f3bf 0.0s done
-#18 exporting attestation manifest sha256:b72830d12a5cbb47f55497c8a100b38408fa983882120187628db60225e8ad18 0.0s done
-#18 exporting manifest list sha256:3d7542b31e48a7c36ba35eb0d4e18937d5ff5b0dd14c04dac9ed40339908589c done
+#18 exporting layers 0.1s done
+#18 exporting manifest sha256:6cf9647c1a59ca055f8cfc79536fcc0bcb3e69cefc2c2d759d4257f8228a1572 0.1s done
+#18 exporting config sha256:a70fe97ad98462808080e89f08e885b96bf573e77d93886ae60e7a34a6bf8688 0.1s done
+#18 exporting attestation manifest sha256:186b1f14390303a2d89dd649e9aa4adbb323dd3f5ec7eaeb71966c9249684e11 0.0s done
+#18 exporting manifest list sha256:2dfa91b19080450723127331b03f231e00b5bb5a10486cc19c88c6fb2dff4219 0.0s done
 #18 naming to docker.io/library/tamer-sprint2-reports:latest done
-#18 unpacking to docker.io/library/tamer-sprint2-reports:latest 0.5s done
-#18 DONE 1.2s
+#18 unpacking to docker.io/library/tamer-sprint2-reports:latest 0.0s done
+#18 DONE 0.5s
 
 #19 [threats] resolving provenance for metadata file
 #19 DONE 0.0s
 
-#20 [audit] resolving provenance for metadata file
+#20 [reports] resolving provenance for metadata file
 #20 DONE 0.0s
 
-#21 [reports] resolving provenance for metadata file
+#21 [audit] resolving provenance for metadata file
 #21 DONE 0.0s
- tamer-sprint2-threats  Built
  tamer-sprint2-reports  Built
  tamer-sprint2-audit  Built
- Container tamer-sprint2-postgres-1  Running
+ tamer-sprint2-threats  Built
+ Container tamer-sprint2-postgres-1  Recreate
+ Container tamer-sprint2-postgres-1  Recreated
  Container tamer-sprint2-migrate-1  Recreate
  Container tamer-sprint2-migrate-1  Recreated
- Container tamer-sprint2-users-1  Recreate
- Container tamer-sprint2-audit-worker-1  Recreate
- Container tamer-sprint2-incidents-1  Recreate
- Container tamer-sprint2-threats-1  Recreate
- Container tamer-sprint2-audit-1  Recreate
- Container tamer-sprint2-reports-1  Recreate
- Container tamer-sprint2-assets-1  Recreate
  Container tamer-sprint2-vulnerabilities-1  Recreate
- Container tamer-sprint2-threats-1  Recreated
- Container tamer-sprint2-assets-1  Recreated
- Container tamer-sprint2-vulnerabilities-1  Recreated
+ Container tamer-sprint2-assets-1  Recreate
+ Container tamer-sprint2-audit-worker-1  Recreate
+ Container tamer-sprint2-threats-1  Recreate
+ Container tamer-sprint2-incidents-1  Recreate
+ Container tamer-sprint2-reports-1  Recreate
+ Container tamer-sprint2-audit-1  Recreate
+ Container tamer-sprint2-users-1  Recreate
  Container tamer-sprint2-users-1  Recreated
+ Container tamer-sprint2-incidents-1  Recreated
+ Container tamer-sprint2-vulnerabilities-1  Recreated
+ Container tamer-sprint2-assets-1  Recreated
+ Container tamer-sprint2-threats-1  Recreated
  Container tamer-sprint2-audit-1  Recreated
  Container tamer-sprint2-reports-1  Recreated
- Container tamer-sprint2-incidents-1  Recreated
  Container tamer-sprint2-audit-worker-1  Recreated
+ Container tamer-sprint2-postgres-1  Starting
+ Container tamer-sprint2-postgres-1  Started
  Container tamer-sprint2-postgres-1  Waiting
  Container tamer-sprint2-postgres-1  Healthy
  Container tamer-sprint2-migrate-1  Starting
@@ -124,26 +127,26 @@
  Container tamer-sprint2-migrate-1  Waiting
  Container tamer-sprint2-migrate-1  Waiting
  Container tamer-sprint2-migrate-1  Exited
- Container tamer-sprint2-migrate-1  Exited
- Container tamer-sprint2-vulnerabilities-1  Starting
  Container tamer-sprint2-audit-worker-1  Starting
- Container tamer-sprint2-migrate-1  Exited
- Container tamer-sprint2-users-1  Starting
  Container tamer-sprint2-migrate-1  Exited
  Container tamer-sprint2-incidents-1  Starting
  Container tamer-sprint2-migrate-1  Exited
- Container tamer-sprint2-reports-1  Starting
- Container tamer-sprint2-migrate-1  Exited
- Container tamer-sprint2-assets-1  Starting
  Container tamer-sprint2-migrate-1  Exited
  Container tamer-sprint2-threats-1  Starting
- Container tamer-sprint2-migrate-1  Exited
  Container tamer-sprint2-audit-1  Starting
- Container tamer-sprint2-users-1  Started
- Container tamer-sprint2-reports-1  Started
- Container tamer-sprint2-audit-1  Started
+ Container tamer-sprint2-migrate-1  Exited
+ Container tamer-sprint2-reports-1  Starting
+ Container tamer-sprint2-migrate-1  Exited
+ Container tamer-sprint2-vulnerabilities-1  Starting
+ Container tamer-sprint2-migrate-1  Exited
+ Container tamer-sprint2-migrate-1  Exited
+ Container tamer-sprint2-assets-1  Starting
+ Container tamer-sprint2-users-1  Starting
  Container tamer-sprint2-audit-worker-1  Started
+ Container tamer-sprint2-vulnerabilities-1  Started
  Container tamer-sprint2-threats-1  Started
  Container tamer-sprint2-incidents-1  Started
- Container tamer-sprint2-vulnerabilities-1  Started
+ Container tamer-sprint2-users-1  Started
+ Container tamer-sprint2-audit-1  Started
+ Container tamer-sprint2-reports-1  Started
  Container tamer-sprint2-assets-1  Started

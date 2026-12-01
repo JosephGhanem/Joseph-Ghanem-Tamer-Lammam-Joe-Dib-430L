@@ -1,9 +1,9 @@
 name: Backend checks
 on:
   push:
-    branches: [main, joseph-services, tamer-services, joe-services, 'fix/**']
+    branches: [main, sprint2, sprint2-tamer, joseph-services, tamer-services, joe-services, 'fix/**']
   pull_request:
-    branches: [main, tamer-services]
+    branches: [main, sprint2, tamer-services]
 permissions:
   contents: read
 jobs:

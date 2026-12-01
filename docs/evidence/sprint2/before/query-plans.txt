@@ -1,0 +1,25 @@
+SELECT * FROM asset_history WHERE asset_id = 2 ORDER BY id LIMIT 100 OFFSET 5000
+Limit  (cost=1776.55..1812.07 rows=100 width=31) (actual time=3.897..3.977 rows=100.00 loops=1)
+  Buffers: shared hit=517
+  ->  Index Scan using asset_history_pkey on asset_history  (cost=0.42..5387.42 rows=15165 width=31) (actual time=0.016..3.839 rows=5100.00 loops=1)
+        Filter: (asset_id = 2)
+        Rows Removed by Filter: 45891
+        Index Searches: 1
+        Buffers: shared hit=517
+Planning Time: 0.082 ms
+Execution Time: 3.991 ms
+SELECT DISTINCT asset_id FROM incidents WHERE assigned_analyst_id = 1
+HashAggregate  (cost=3308.66..3313.66 rows=500 width=4) (actual time=11.853..11.883 rows=500.00 loops=1)
+  Group Key: asset_id
+  Batches: 1  Memory Usage: 57kB
+  Buffers: shared hit=2041
+  ->  Bitmap Heap Scan on incidents  (cost=575.23..3186.42 rows=48895 width=4) (actual time=1.178..6.363 rows=50000.00 loops=1)
+        Recheck Cond: (assigned_analyst_id = 1)
+        Heap Blocks: exact=2000
+        Buffers: shared hit=2041
+        ->  Bitmap Index Scan on ix_incidents_assigned_analyst_id  (cost=0.00..563.01 rows=48895 width=0) (actual time=0.948..0.948 rows=50000.00 loops=1)
+              Index Cond: (assigned_analyst_id = 1)
+              Index Searches: 1
+              Buffers: shared hit=41
+Planning Time: 0.087 ms
+Execution Time: 11.924 ms

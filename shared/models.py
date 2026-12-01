@@ -98,6 +98,7 @@ class AssetHistory(Base):
     __tablename__ = 'asset_history'
     id: Mapped[int] = mapped_column(primary_key=True)
     # Keep history after removal without preventing asset deletion.
+    __table_args__ = (Index('ix_asset_history_asset_id_id', 'asset_id', 'id'),)
     asset_id: Mapped[int] = mapped_column(index=True)
     actor_id: Mapped[Optional[int]] = mapped_column(ForeignKey('users.id', ondelete='SET NULL'))
     action: Mapped[str] = mapped_column(String(20))
@@ -110,6 +111,7 @@ class Incident(Base):
     __table_args__ = (
         CheckConstraint("severity IN ('Low','Medium','High','Critical')", name='incident_severity'),
         CheckConstraint("status IN ('Open','Under Investigation','Mitigated','Resolved','Closed')", name='incident_status'),
+        Index('ix_incidents_analyst_asset', 'assigned_analyst_id', 'asset_id'),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(String(200))

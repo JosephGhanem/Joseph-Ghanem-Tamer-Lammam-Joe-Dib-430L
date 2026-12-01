@@ -1,0 +1,226 @@
+No authorization data found. Please use the `postman login` command.
+Refer:https://learning.postman.com/docs/postman-cli/postman-cli-options/#postman-login
+
+Running your collection...
+postman
+
+Joseph Ghanem — Sprint II HTTP and rate limits
+
+Root Lab setup: admin logs in
+
+  POST http://127.0.0.1:8301/Joseph-Ghanem/users/login [200 OK, 405 B, 115 ms]
+  Pass  HTTP 200
+
+Root Lab setup: employee logs in
+
+  POST http://127.0.0.1:8301/Joseph-Ghanem/users/login [200 OK, 405 B, 61 ms]
+  Pass  HTTP 200
+
+Root Users and Identity | 400 malformed JSON
+
+  POST http://127.0.0.1:8301/Joseph-Ghanem/users/register [400 Bad Request, 187 B, 4 ms]
+  Pass  HTTP 400
+  -
+  | '{"status":"error","message":"Malformed JSON request"}
+  | '
+  -
+  Pass  Safe JSON error
+
+Root Users and Identity | 401 no credentials
+
+  GET http://127.0.0.1:8301/Joseph-Ghanem/users [401 Unauthorized, 222 B, 6 ms]
+  Pass  HTTP 401
+  -
+  | '{"status":"error","message":"Bearer authentication re
+  | quired"}'
+  -
+  Pass  Safe JSON error
+
+Root Users and Identity | 403 insufficient role
+
+  GET http://127.0.0.1:8301/Joseph-Ghanem/users [403 Forbidden, 180 B, 8 ms]
+  Pass  HTTP 403
+  -
+  | '{"status":"error","message":"Permission denied"}'
+  -
+  Pass  Safe JSON error
+
+Root Users and Identity | 404 missing record
+
+  GET http://127.0.0.1:8301/Joseph-Ghanem/users/missing-user [404 Not Found, 177 B, 14 ms]
+  Pass  HTTP 404
+  -
+  | '{"status":"error","message":"User not found"}'
+  -
+  Pass  Safe JSON error
+
+Root Users and Identity | 500 controlled exception
+
+  GET http://127.0.0.1:8301/Joseph-Ghanem/users [500 Internal Server Error, 196 B, 4 ms]
+  Pass  HTTP 500
+  -
+  | '{"status":"error","message":"Internal server error"}'
+  -
+  Pass  Safe JSON error
+
+Root Users and Identity | 503 controlled database failure
+
+  GET http://127.0.0.1:8301/Joseph-Ghanem/users [503 Service Unavailable, 206 B, 4 ms]
+  Pass  HTTP 503
+  -
+  | '{"status":"error","message":"Database operation is un
+  | available"}'
+  -
+  Pass  Safe JSON error
+
+Root Asset Management | 400 malformed JSON
+
+  POST http://127.0.0.1:8302/Joseph-Ghanem/assets [400 Bad Request, 187 B, 6 ms]
+  Pass  HTTP 400
+  -
+  | '{"status":"error","message":"Malformed JSON request"}
+  | '
+  -
+  Pass  Safe JSON error
+
+Root Asset Management | 401 no credentials
+
+  GET http://127.0.0.1:8302/Joseph-Ghanem/assets [401 Unauthorized, 222 B, 6 ms]
+  Pass  HTTP 401
+  -
+  | '{"status":"error","message":"Bearer authentication re
+  | quired"}'
+  -
+  Pass  Safe JSON error
+
+Root Asset Management | 403 insufficient role
+
+  GET http://127.0.0.1:8302/Joseph-Ghanem/assets [403 Forbidden, 180 B, 58 ms]
+  Pass  HTTP 403
+  -
+  | '{"status":"error","message":"Permission denied"}'
+  -
+  Pass  Safe JSON error
+
+Root Asset Management | 404 missing record
+
+  GET http://127.0.0.1:8302/Joseph-Ghanem/assets/999999 [404 Not Found, 178 B, 19 ms]
+  Pass  HTTP 404
+  -
+  | '{"status":"error","message":"Asset not found"}'
+  -
+  Pass  Safe JSON error
+
+Root Asset Management | 500 controlled exception
+
+  GET http://127.0.0.1:8302/Joseph-Ghanem/assets [500 Internal Server Error, 196 B, 4 ms]
+  Pass  HTTP 500
+  -
+  | '{"status":"error","message":"Internal server error"}'
+  -
+  Pass  Safe JSON error
+
+Root Asset Management | 503 controlled database failure
+
+  GET http://127.0.0.1:8302/Joseph-Ghanem/assets [503 Service Unavailable, 206 B, 3 ms]
+  Pass  HTTP 503
+  -
+  | '{"status":"error","message":"Database operation is un
+  | available"}'
+  -
+  Pass  Safe JSON error
+
+Root Incident Management | 400 malformed JSON
+
+  POST http://127.0.0.1:8303/Joseph-Ghanem/incidents [400 Bad Request, 187 B, 4 ms]
+  Pass  HTTP 400
+  -
+  | '{"status":"error","message":"Malformed JSON request"}
+  | '
+  -
+  Pass  Safe JSON error
+
+Root Incident Management | 401 no credentials
+
+  GET http://127.0.0.1:8303/Joseph-Ghanem/incidents [401 Unauthorized, 222 B, 8 ms]
+  Pass  HTTP 401
+  -
+  | '{"status":"error","message":"Bearer authentication re
+  | quired"}'
+  -
+  Pass  Safe JSON error
+
+Root Incident Management | 403 insufficient role
+
+  PUT http://127.0.0.1:8303/Joseph-Ghanem/incidents/999999/assign [403 Forbidden, 180 B, 22 ms]
+  Pass  HTTP 403
+  -
+  | '{"status":"error","message":"Permission denied"}'
+  -
+  Pass  Safe JSON error
+
+Root Incident Management | 404 missing record
+
+  GET http://127.0.0.1:8303/Joseph-Ghanem/incidents/999999 [404 Not Found, 181 B, 19 ms]
+  Pass  HTTP 404
+  -
+  | '{"status":"error","message":"Incident not found"}'
+  -
+  Pass  Safe JSON error
+
+Root Incident Management | 500 controlled exception
+
+  GET http://127.0.0.1:8303/Joseph-Ghanem/incidents [500 Internal Server Error, 196 B, 3 ms]
+  Pass  HTTP 500
+  -
+  | '{"status":"error","message":"Internal server error"}'
+  -
+  Pass  Safe JSON error
+
+Root Incident Management | 503 controlled database failure
+
+  GET http://127.0.0.1:8303/Joseph-Ghanem/incidents [503 Service Unavailable, 206 B, 4 ms]
+  Pass  HTTP 503
+  -
+  | '{"status":"error","message":"Database operation is un
+  | available"}'
+  -
+  Pass  Safe JSON error
+
+Root Users and Identity | 200 configured login rate
+
+  POST http://127.0.0.1:8301/Joseph-Ghanem/users/login [200 OK, 405 B, 62 ms]
+  Pass  HTTP 200
+
+Root Users and Identity | 429 configured login rate
+
+  POST http://127.0.0.1:8301/Joseph-Ghanem/users/login [429 Too Many Requests, 222 B, 14 ms]
+  Pass  HTTP 429
+  -
+  | '{"status":"error","message":"Authentication rate limi
+  | t exceeded"}'
+  -
+  Pass  Safe JSON error
+  Pass  Retry-After supplied
+
+----------------------------------------------------------------------
+|                         |            executed |             failed |
+--------------------------+---------------------+---------------------
+|              iterations |                   1 |                  0 |
+--------------------------+---------------------+---------------------
+|                requests |                  22 |                  0 |
+--------------------------+---------------------+---------------------
+|            test-scripts |                  22 |                  0 |
+--------------------------+---------------------+---------------------
+|      prerequest-scripts |                   0 |                  0 |
+--------------------------+---------------------+---------------------
+|              assertions |                  42 |                  0 |
+----------------------------------------------------------------------
+| total run duration: 759 ms                                         |
+----------------------------------------------------------------------
+| total data received: 1.83 KB (approx)                              |
+----------------------------------------------------------------------
+| average response time: 20 ms [min: 3 ms, max: 115 ms, s.d.: 27 ms] |
+----------------------------------------------------------------------
+Postman credentials are required for publishing run details to Postman cloud.
+Please specify it by using the `postman login` command

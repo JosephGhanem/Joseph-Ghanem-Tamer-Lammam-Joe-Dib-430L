@@ -6,10 +6,10 @@ from shared.db import SessionLocal
 from shared.errors import install_errors
 
 
-def application(service, title, prefix=PREFIX, *, validation_status=422):
+def application(service, title, prefix=PREFIX, *, sprint2=False, validation_status=422):
     app = FastAPI(title=title, version='1.0.0', docs_url=prefix+'/docs', redoc_url=None, openapi_url=prefix+'/openapi.json')
     app.state.service = service
-    install_errors(app, validation_status=validation_status)
+    install_errors(app, sprint2=sprint2, validation_status=validation_status)
 
     @app.get(prefix+'/health', tags=['Operations'])
     def health():
@@ -30,12 +30,21 @@ def application(service, title, prefix=PREFIX, *, validation_status=422):
         for path, methods in schema['paths'].items():
             for operation in methods.values():
                 if isinstance(operation, dict):
-                    errors = [('401','Authentication required or invalid'),('403','Permission denied'),('404','Record not found'),('409','Conflict or invalid transition'),(str(validation_status),'Input validation failed'),('503','Dependency unavailable')]
-                    if validation_status == 400:
-                        operation['responses'].pop('422', None)
-                        errors.append(('500', 'Unexpected server error'))
-                    for code, description in errors:
+                    for code, description in [('401','Authentication required or invalid'),('403','Permission denied'),('404','Record not found'),('409','Conflict or invalid transition'),('422','Input validation failed'),('503','Dependency unavailable')]:
                         operation['responses'][code] = {'description':description, 'content':{'application/json': {'schema':{'$ref':'#/components/schemas/APIError'}}}}
+                    if validation_status != 422:
+                        operation['responses'][str(validation_status)] = operation['responses'].pop('422')
+                    if sprint2 or validation_status != 422:
+                        codes = {500: 'Internal server error'}
+                        if sprint2:
+                            codes[400] = 'Malformed request'
+                        if sprint2 and path.endswith(('/users/login', '/users/register')):
+                            codes[429] = 'Too many authentication requests'
+                        for code, description in codes.items():
+                            operation['responses'].setdefault(str(code), {
+                                'description': description,
+                                'content': {'application/json': {'schema': {'$ref': '#/components/schemas/APIError'}}},
+                            })
                     if not path.endswith(('/health', '/users/login', '/users/register')):
                         operation['security'] = [{'BearerAuth': []}]
         app.openapi_schema = schema

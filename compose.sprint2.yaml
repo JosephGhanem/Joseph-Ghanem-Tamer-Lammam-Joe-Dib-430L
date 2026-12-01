@@ -1,0 +1,65 @@
+name: joseph-sprint2
+x-service: &service
+  restart: unless-stopped
+  secrets: [database_url, jwt_secret, service_secret]
+  environment:
+    USERS_URL: http://users:8001
+    ASSETS_URL: http://assets:8002
+    INCIDENTS_URL: http://incidents:8003
+    AUTH_RATE_LIMIT: ${AUTH_RATE_LIMIT:-30}
+    AUTH_RATE_WINDOW_SECONDS: ${AUTH_RATE_WINDOW_SECONDS:-60}
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: joseph
+      POSTGRES_DB: joseph_sprint2
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, joseph, -d, joseph_sprint2]
+      interval: 2s
+      timeout: 5s
+      retries: 25
+  migrate:
+    image: joseph-sprint2-users
+    command: [python, -m, alembic, upgrade, head]
+    secrets: [database_url, jwt_secret, service_secret]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  users:
+    <<: *service
+    image: joseph-sprint2-users
+    build:
+      context: .
+      dockerfile: services/users_identity/Dockerfile
+    ports: ['127.0.0.1:8001:8001']
+  assets:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/assets/Dockerfile
+    ports: ['127.0.0.1:8002:8002']
+  incidents:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/incidents/Dockerfile
+    ports: ['127.0.0.1:8003:8003']
+secrets:
+  postgres_password:
+    file: _local/sprint2-secrets/postgres_password
+  database_url:
+    file: _local/sprint2-secrets/database_url
+  jwt_secret:
+    file: _local/sprint2-secrets/jwt_secret
+  service_secret:
+    file: _local/sprint2-secrets/service_secret
+volumes:
+  pgdata:

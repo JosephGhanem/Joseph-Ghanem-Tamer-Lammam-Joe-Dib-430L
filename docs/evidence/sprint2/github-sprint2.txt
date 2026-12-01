@@ -1,0 +1,6 @@
+https://github.com/JosephGhanem/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/commits/sprint2
+GitHub REST API | HTTP 200
+164e2e9fea  2026-11-30  Verify mounted JWT key replacement against the Docker stack
+e7d8f458d7  2026-11-30  Record Sprint II execution evidence and Word report
+893cdc8224  2026-11-30  Make Docker verification use policy-compliant test credentials
+12646800f3  2026-11-30  Implement Sprint II engineering for Joseph's services

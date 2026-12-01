@@ -1,0 +1,107 @@
+ Container joseph-sprint2-postgres-1  Running
+ Container joseph-sprint2-users-1  Running
+ Container joseph-sprint2-incidents-1  Running
+ Container joseph-sprint2-assets-1  Running
+ Container joseph-sprint2-postgres-1  Waiting
+ Container joseph-sprint2-postgres-1  Healthy
+ Container joseph-sprint2-migrate-1  Starting
+ Container joseph-sprint2-migrate-1  Started
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-migrate-1  Exited
+NAME                         IMAGE                      COMMAND                  SERVICE     CREATED              STATUS                              PORTS
+joseph-sprint2-assets-1      joseph-sprint2-assets      "python -m uvicorn s…"   assets      About a minute ago   Up About a minute                   127.0.0.1:8002->8002/tcp
+joseph-sprint2-incidents-1   joseph-sprint2-incidents   "python -m uvicorn s…"   incidents   About a minute ago   Up About a minute                   127.0.0.1:8003->8003/tcp
+joseph-sprint2-migrate-1     joseph-sprint2-users       "python -m alembic u…"   migrate     About a minute ago   Exited (0) Less than a second ago
+joseph-sprint2-postgres-1    postgres:17                "docker-entrypoint.s…"   postgres    About an hour ago    Up About an hour (healthy)          5432/tcp
+joseph-sprint2-users-1       joseph-sprint2-users       "python -m uvicorn s…"   users       About a minute ago   Up About a minute                   127.0.0.1:8001->8001/tcp
+joseph-sprint2-incidents-1
+joseph-sprint2-postgres-1
+joseph-sprint2-assets-1
+joseph-sprint2-users-1
+
+joseph-sprint2_pgdata local
+{"status":"ok","service":"users"}
+{"status":"ok","service":"assets"}
+{"status":"ok","service":"incidents"}
+Docker cross-service authentication users: HTTP 200
+Docker cross-service authentication incidents: HTTP 200
+Docker persistent test user ID: 2
+ Container joseph-sprint2-users-1  Stopping
+ Container joseph-sprint2-users-1  Stopped
+NAME                     IMAGE                  COMMAND                  SERVICE   CREATED              STATUS                              PORTS
+joseph-sprint2-users-1   joseph-sprint2-users   "python -m uvicorn s…"   users     About a minute ago   Exited (0) Less than a second ago
+ Container joseph-sprint2-postgres-1  Waiting
+ Container joseph-sprint2-postgres-1  Healthy
+ Container joseph-sprint2-migrate-1  Starting
+ Container joseph-sprint2-migrate-1  Started
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-users-1  Starting
+ Container joseph-sprint2-users-1  Started
+ Container joseph-sprint2-assets-1  Stopping
+ Container joseph-sprint2-assets-1  Stopped
+NAME                      IMAGE                   COMMAND                  SERVICE   CREATED              STATUS                              PORTS
+joseph-sprint2-assets-1   joseph-sprint2-assets   "python -m uvicorn s…"   assets    About a minute ago   Exited (0) Less than a second ago
+ Container joseph-sprint2-postgres-1  Waiting
+ Container joseph-sprint2-postgres-1  Healthy
+ Container joseph-sprint2-migrate-1  Starting
+ Container joseph-sprint2-migrate-1  Started
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-assets-1  Starting
+ Container joseph-sprint2-assets-1  Started
+ Container joseph-sprint2-incidents-1  Stopping
+ Container joseph-sprint2-incidents-1  Stopped
+NAME                         IMAGE                      COMMAND                  SERVICE     CREATED              STATUS                              PORTS
+joseph-sprint2-incidents-1   joseph-sprint2-incidents   "python -m uvicorn s…"   incidents   About a minute ago   Exited (0) Less than a second ago
+ Container joseph-sprint2-postgres-1  Waiting
+ Container joseph-sprint2-postgres-1  Healthy
+ Container joseph-sprint2-migrate-1  Starting
+ Container joseph-sprint2-migrate-1  Started
+ Container joseph-sprint2-migrate-1  Waiting
+ Container joseph-sprint2-migrate-1  Exited
+ Container joseph-sprint2-incidents-1  Starting
+ Container joseph-sprint2-incidents-1  Started
+{"status":"ok","service":"users"}
+{"status":"ok","service":"assets"}
+{"status":"ok","service":"incidents"}
+ Container joseph-sprint2-postgres-1  Restarting
+ Container joseph-sprint2-postgres-1  Started
+{"status":"ok","service":"users"}
+{"status":"ok","service":"assets"}
+{"status":"ok","service":"incidents"}
+2
+assets-1  | INFO:     Shutting down
+assets-1  | INFO:     Waiting for application shutdown.
+assets-1  | INFO:     Application shutdown complete.
+assets-1  | INFO:     Finished server process [1]
+assets-1  | INFO:     Started server process [1]
+assets-1  | INFO:     Waiting for application startup.
+assets-1  | INFO:     Application startup complete.
+assets-1  | INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+assets-1  | INFO:     172.24.0.1:58016 - "GET /Joseph-Ghanem/health HTTP/1.1" 200 OK
+assets-1  | INFO:     172.24.0.1:58022 - "GET /Joseph-Ghanem/health HTTP/1.1" 200 OK
+incidents-1  | INFO:     Shutting down
+incidents-1  | INFO:     Waiting for application shutdown.
+incidents-1  | INFO:     Application shutdown complete.
+incidents-1  | INFO:     Finished server process [1]
+incidents-1  | INFO:     Started server process [1]
+incidents-1  | INFO:     Waiting for application startup.
+incidents-1  | INFO:     Application startup complete.
+incidents-1  | INFO:     Uvicorn running on http://0.0.0.0:8003 (Press CTRL+C to quit)
+incidents-1  | INFO:     172.24.0.1:60736 - "GET /Joseph-Ghanem/health HTTP/1.1" 200 OK
+incidents-1  | INFO:     172.24.0.1:60748 - "GET /Joseph-Ghanem/health HTTP/1.1" 200 OK
+users-1      | INFO:     Waiting for application shutdown.
+users-1      | INFO:     Application shutdown complete.
+users-1      | INFO:     Finished server process [1]
+users-1      | INFO:     Started server process [1]
+users-1      | INFO:     Waiting for application startup.
+users-1      | INFO:     Application startup complete.
+users-1      | INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+users-1      | INFO:     172.24.0.1:55500 - "GET /Joseph-Ghanem/health HTTP/1.1" 200 OK
+users-1      | INFO:     172.24.0.1:55504 - "GET /Joseph-Ghanem/health HTTP/1.1" 503 Service Unavailable
+users-1      | INFO:     172.24.0.1:55516 - "GET /Joseph-Ghanem/health HTTP/1.1" 200 OK

@@ -12,7 +12,7 @@ from shared.models import Asset, AssetHistory, AssetType, Criticality, Role
 from shared.schemas import AssetCreate, AssetUpdate, AssetView, HistoryView
 from shared.security import service_auth
 
-app = application('assets', 'Joseph Ghanem — Asset Management')
+app = application('assets', 'Joseph Ghanem — Asset Management', sprint2=True)
 BASE = PREFIX+'/assets'
 
 

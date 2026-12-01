@@ -13,6 +13,7 @@ from sqlalchemy import URL
 
 def main():
     name = 'joseph_435_test_' + uuid4().hex[:12]
+    database_port = int(os.environ.get('PGPORT', '5432'))
     database_timezone = os.environ.get('TEST_DATABASE_TIMEZONE', 'Asia/Beirut')
     root = Path(__file__).resolve().parents[1]
     with psycopg.connect(host='127.0.0.1', dbname='postgres', autocommit=True) as admin:
@@ -20,7 +21,7 @@ def main():
             raise SystemExit('TEST_DATABASE_TIMEZONE must name a PostgreSQL timezone')
         admin.execute(sql.SQL('CREATE DATABASE {}').format(sql.Identifier(name)))
         user = admin.execute('SELECT current_user').fetchone()[0]
-    env = {**os.environ, 'DATABASE_URL': URL.create('postgresql+psycopg', username=user, host='127.0.0.1', database=name).render_as_string(hide_password=False), 'JWT_SECRET': secrets.token_urlsafe(48), 'SERVICE_SECRET': secrets.token_urlsafe(48), 'TEST_DATABASE': name}
+    env = {**os.environ, 'DATABASE_URL': URL.create('postgresql+psycopg', username=user, host='127.0.0.1', port=database_port, database=name).render_as_string(hide_password=False), 'JWT_SECRET': secrets.token_urlsafe(48), 'SERVICE_SECRET': secrets.token_urlsafe(48), 'TEST_DATABASE': name}
     result = 1
     try:
         # Change this disposable database only. This reproduces the non-UTC

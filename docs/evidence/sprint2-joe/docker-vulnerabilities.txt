@@ -1,0 +1,17 @@
+CONTAINER                       REPOSITORY                    TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+joe-sprint2-vulnerabilities-1   joe-sprint2-vulnerabilities   latest              linux/arm64         31b3034ae033        78.7MB              3 minutes ago
+NAME                            IMAGE                         COMMAND                  SERVICE           CREATED         STATUS         PORTS
+joe-sprint2-vulnerabilities-1   joe-sprint2-vulnerabilities   "python -m uvicorn s…"   vulnerabilities   3 minutes ago   Up 4 seconds   127.0.0.1:8207->8007/tcp
+
+GET /Joe-Dib/health
+{"status":"ok","service":"vulnerabilities"}
+
+Live container logs
+vulnerabilities-1  | INFO:     Finished server process [1]
+vulnerabilities-1  | INFO:     Started server process [1]
+vulnerabilities-1  | INFO:     Waiting for application startup.
+vulnerabilities-1  | INFO:     Application startup complete.
+vulnerabilities-1  | INFO:     Uvicorn running on http://0.0.0.0:8007 (Press CTRL+C to quit)
+vulnerabilities-1  | INFO:     172.26.0.1:61112 - "GET /Joe-Dib/health HTTP/1.1" 200 OK
+vulnerabilities-1  | INFO:     172.26.0.1:61112 - "GET /Joe-Dib/vulnerabilities/1 HTTP/1.1" 200 OK
+vulnerabilities-1  | INFO:     172.26.0.1:61118 - "GET /Joe-Dib/health HTTP/1.1" 200 OK

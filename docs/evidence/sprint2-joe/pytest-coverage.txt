@@ -1,0 +1,33 @@
+joe02 (head)
+Testing against database timezone: Asia/Beirut
+No new upgrade operations detected.
+............................................................................................................ [ 65%]
+........................................................                                           [100%]
+================================================= warnings summary =================================================
+../../tamer-sprint2/venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================================== tests coverage ==================================================
+_________________________________ coverage: platform darwin, python 3.13.7-final-0 _________________________________
+
+Name                                   Stmts   Miss  Cover
+----------------------------------------------------------
+services/joe_readiness.py                 28      2    93%
+services/notifications/__init__.py         0      0   100%
+services/notifications/main.py           103      2    98%
+services/notifications/models.py          34      0   100%
+services/notifications/overdue.py         27      2    93%
+services/notifications/schemas.py         22      0   100%
+services/playbooks/__init__.py             0      0   100%
+services/playbooks/main.py               112      5    96%
+services/playbooks/models.py              42      0   100%
+services/playbooks/schemas.py             51      0   100%
+services/vulnerabilities/__init__.py       0      0   100%
+services/vulnerabilities/main.py          65      1    98%
+services/vulnerabilities/models.py        26      0   100%
+services/vulnerabilities/schemas.py       39      0   100%
+----------------------------------------------------------
+TOTAL                                    549     12    98%
+164 passed, 1 warning, 10 subtests passed in 16.03s

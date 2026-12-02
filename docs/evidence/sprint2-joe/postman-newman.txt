@@ -1,0 +1,45 @@
+Newman folder: Normal
+Admin login: POST http://users:8001/Joseph-Ghanem/users/login -> 200
+Employee login: POST http://users:8001/Joseph-Ghanem/users/login -> 200
+400 invalid limit: GET http://vulnerabilities:8007/Joe-Dib/vulnerabilities?limit=0 -> 400
+{"status":"error","message":"Request validation failed","errors":[{"field":"query.limit","message":"Input should be greater than or equal to 1"}]}
+401 missing credentials: GET http://vulnerabilities:8007/Joe-Dib/vulnerabilities -> 401
+{"status":"error","message":"Bearer authentication required"}
+403 employee cannot list: GET http://vulnerabilities:8007/Joe-Dib/vulnerabilities -> 403
+{"status":"error","message":"Permission denied"}
+404 record missing: GET http://vulnerabilities:8007/Joe-Dib/vulnerabilities/2147483647 -> 404
+{"status":"error","message":"Vulnerability not found"}
+400 invalid limit: GET http://notifications:8008/Joe-Dib/notifications/search?limit=0 -> 400
+{"status":"error","message":"Request validation failed","errors":[{"field":"query.limit","message":"Input should be greater than or equal to 1"}]}
+401 missing credentials: GET http://notifications:8008/Joe-Dib/notifications/search -> 401
+{"status":"error","message":"Bearer authentication required"}
+403 employee cannot list: GET http://notifications:8008/Joe-Dib/notifications/search -> 403
+{"status":"error","message":"Permission denied"}
+404 record missing: GET http://notifications:8008/Joe-Dib/notifications/2147483647 -> 404
+{"status":"error","message":"Notification not found"}
+400 invalid limit: GET http://playbooks:8009/Joe-Dib/playbooks?limit=0 -> 400
+{"status":"error","message":"Request validation failed","errors":[{"field":"query.limit","message":"Input should be greater than or equal to 1"}]}
+401 missing credentials: GET http://playbooks:8009/Joe-Dib/playbooks -> 401
+{"status":"error","message":"Bearer authentication required"}
+403 employee cannot list: GET http://playbooks:8009/Joe-Dib/playbooks -> 403
+{"status":"error","message":"Permission denied"}
+404 record missing: GET http://playbooks:8009/Joe-Dib/playbooks/2147483647 -> 404
+{"status":"error","message":"Playbook not found"}
+26 assertions, 0 failed
+Newman folder: Controlled 500
+Admin login: POST http://users:8001/Joseph-Ghanem/users/login -> 200
+vulnerabilities 500 controlled exception: GET http://joe-sprint2-faults:8080/vulnerabilities/Joe-Dib/vulnerabilities -> 500
+{"status":"error","message":"Internal server error"}
+notifications 500 controlled exception: GET http://joe-sprint2-faults:8080/notifications/Joe-Dib/notifications/search -> 500
+{"status":"error","message":"Internal server error"}
+playbooks 500 controlled exception: GET http://joe-sprint2-faults:8080/playbooks/Joe-Dib/playbooks -> 500
+{"status":"error","message":"Internal server error"}
+10 assertions, 0 failed
+Newman folder: Database outage
+vulnerabilities 503 database outage: GET http://vulnerabilities:8007/Joe-Dib/health -> 503
+{"status":"error","message":"Database is unavailable"}
+notifications 503 database outage: GET http://notifications:8008/Joe-Dib/health -> 503
+{"status":"error","message":"Database is unavailable"}
+playbooks 503 database outage: GET http://playbooks:8009/Joe-Dib/health -> 503
+{"status":"error","message":"Database is unavailable"}
+6 assertions, 0 failed

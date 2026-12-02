@@ -1,0 +1,109 @@
+Seeded synthetic alert 4 older than the configured threshold
+[+] Running 2/2
+ ✔ Container joe-sprint2-postgres-1        Running0.0s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+[+] Running 1/2
+ ⠙ Container joe-sprint2-postgres-1        Waiting0.2s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+[+] Running 1/2
+ ⠹ Container joe-sprint2-postgres-1        Waiting0.3s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+[+] Running 1/2
+ ⠸ Container joe-sprint2-postgres-1        Waiting0.4s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+[+] Running 1/2
+ ⠼ Container joe-sprint2-postgres-1        Waiting0.5s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+[+] Running 1/2
+ ⠴ Container joe-sprint2-postgres-1        Waiting0.6s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠋ Container joe-sprint2-migrate-1         Starting0.0s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠙ Container joe-sprint2-migrate-1         Starting0.1s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠹ Container joe-sprint2-migrate-1         Starting0.2s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠸ Container joe-sprint2-migrate-1         Starting0.3s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠼ Container joe-sprint2-migrate-1         Waiting0.4s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠴ Container joe-sprint2-migrate-1         Waiting0.5s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠦ Container joe-sprint2-migrate-1         Waiting0.6s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠧ Container joe-sprint2-migrate-1         Waiting0.7s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠇ Container joe-sprint2-migrate-1         Waiting0.8s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠏ Container joe-sprint2-migrate-1         Waiting0.9s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠋ Container joe-sprint2-migrate-1         Waiting1.0s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠙ Container joe-sprint2-migrate-1         Waiting1.1s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠹ Container joe-sprint2-migrate-1         Waiting1.2s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠸ Container joe-sprint2-migrate-1         Waiting1.3s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠼ Container joe-sprint2-migrate-1         Waiting1.4s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠴ Container joe-sprint2-migrate-1         Waiting1.5s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠦ Container joe-sprint2-migrate-1         Waiting1.6s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠧ Container joe-sprint2-migrate-1         Waiting1.7s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Created0.1s
+ ⠇ Container joe-sprint2-migrate-1         Waiting1.8s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ⠙ Container joe-sprint2-overdue-worker-1  Starting2.6s
+ ✔ Container joe-sprint2-migrate-1         Exited1.9s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ⠹ Container joe-sprint2-overdue-worker-1  Starting2.7s
+ ✔ Container joe-sprint2-migrate-1         Exited1.9s
+[+] Running 3/3
+ ✔ Container joe-sprint2-postgres-1        Healthy0.7s
+ ✔ Container joe-sprint2-overdue-worker-1  Started2.8s
+ ✔ Container joe-sprint2-migrate-1         Exited1.9s
+Periodic worker committed one receipt for source 4
+overdue-worker-1  | INFO:root:Created 1 overdue alert reminders

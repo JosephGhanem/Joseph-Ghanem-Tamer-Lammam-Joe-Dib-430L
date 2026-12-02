@@ -1,6 +1,7 @@
 from fastapi import Depends, HTTPException, Path, Query, Response
 from sqlalchemy import select
 from services.joe_common import PREFIX, application, found
+from services.joe_readiness import add_readiness
 from services.vulnerabilities.models import Vulnerability, VulnerabilityStatus
 from services.vulnerabilities.schemas import VulnerabilityCreate, VulnerabilityUpdate, VulnerabilityView
 from shared.auth import require
@@ -10,6 +11,7 @@ from shared.events import audit, alert
 from shared.models import Criticality, Role, now
 
 app = application('vulnerabilities', 'Vulnerability Management')
+add_readiness(app, 'users', 'assets')
 BASE = PREFIX + '/vulnerabilities'
 READ = (Role.ADMIN, Role.ANALYST, Role.AUDITOR)
 
@@ -62,11 +64,11 @@ def update(body: VulnerabilityUpdate, vulnerability_id: int = Path(gt=0),
         if index == len(steps) - 1 or body.status != steps[index + 1]:
             raise HTTPException(409, 'Allowed lifecycle: Open → Under Investigation → In Progress → Resolved → Closed')
     if body.resolved_at is not None and body.status != VulnerabilityStatus.RESOLVED:
-        raise HTTPException(422, 'Resolution date can only be set when entering Resolved')
+        raise HTTPException(400, 'Resolution date can only be set when entering Resolved')
     if body.status == VulnerabilityStatus.RESOLVED:
         timestamp = body.resolved_at or now()
         if timestamp < record.created_at or timestamp > now():
-            raise HTTPException(422, 'Resolution date must be between creation time and now')
+            raise HTTPException(400, 'Resolution date must be between creation time and now')
         record.resolved_at = timestamp
     for key, value in values.items():
         setattr(record, key, value)

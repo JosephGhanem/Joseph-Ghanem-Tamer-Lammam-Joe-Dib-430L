@@ -1,0 +1,17 @@
+Installed locked dependencies
+rm -rf target
+PyBuilder version 0.13.25
+[INFO]  Building joe-notifications version 2.0.0
+[INFO]  Compiled joe-notifications sources
+BUILD SUCCESSFUL
+PyBuilder version 0.13.25
+[INFO]  Building joe-notifications version 2.0.0
+[INFO]  Compiled joe-notifications sources
+[INFO]  Wrote /private/tmp/joe-sprint2/work/services/notifications/target/joe-notifications-2.0.0.tar.gz
+BUILD SUCCESSFUL
+services/notifications/__init__.py
+services/notifications/main.py
+services/notifications/models.py
+services/notifications/overdue.py
+services/notifications/schemas.py
+requirements.lock.txt

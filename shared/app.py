@@ -45,7 +45,7 @@ def application(service, title, prefix=PREFIX, *, sprint2=False, validation_stat
                                 'description': description,
                                 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/APIError'}}},
                             })
-                    if not path.endswith(('/health', '/users/login', '/users/register')):
+                    if not path.endswith(('/health', '/ready', '/users/login', '/users/register')):
                         operation['security'] = [{'BearerAuth': []}]
         app.openapi_schema = schema
         return schema

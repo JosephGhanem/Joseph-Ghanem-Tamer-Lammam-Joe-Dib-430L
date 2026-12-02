@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import Enum
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, String, Text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from decimal import Decimal
 from shared.models import Base, now
@@ -17,6 +17,7 @@ class VulnerabilityStatus(str, Enum):
 class Vulnerability(Base):
     __tablename__ = 'vulnerabilities'
     __table_args__ = (
+        Index('ix_vulnerabilities_severity_id', 'severity', 'id'),
         CheckConstraint('cvss_score >= 0 AND cvss_score <= 10', name='vulnerability_cvss'),
         CheckConstraint("severity IN ('Low','Medium','High','Critical')", name='vulnerability_severity'),
         CheckConstraint("status IN ('Open','Under Investigation','In Progress','Resolved','Closed')", name='vulnerability_status'),

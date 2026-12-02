@@ -19,9 +19,12 @@ def dependencies(project):
 
 def sources(project):
     service = Path(project.basedir).name
+    common = ['tamer_common.py']
+    if service in ('vulnerabilities', 'notifications', 'playbooks'):
+        common = ['joe_common.py', 'joe_readiness.py']
     files = [
         ROOT / 'services/__init__.py',
-        ROOT / 'services/tamer_common.py',
+        *(ROOT / 'services' / module for module in common),
         *sorted((ROOT / 'shared').glob('*.py')),
         *(path for path in sorted((ROOT / 'services' / service).glob('*.py'))
           if path.name != 'build.py' and not path.name.startswith('test_')),

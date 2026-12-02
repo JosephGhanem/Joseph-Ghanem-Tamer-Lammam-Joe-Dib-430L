@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import Enum
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from shared.models import Base, now
 
@@ -21,6 +21,7 @@ class NotificationStatus(str, Enum):
 class Notification(Base):
     __tablename__ = 'notifications'
     __table_args__ = (
+        Index('ix_notifications_user_id_id', 'user_id', 'id'),
         CheckConstraint("notification_type IN ('Incident Assignment','Security Alert','System Notification','Threat Alert','Vulnerability Alert')", name='notification_type'),
         CheckConstraint("severity IN ('Low','Medium','High','Critical')", name='notification_severity'),
         CheckConstraint("status IN ('Unread','Read')", name='notification_status'),
@@ -42,3 +43,8 @@ class NotificationReceipt(Base):
     key: Mapped[str] = mapped_column(String(200), primary_key=True)
     payload_hash: Mapped[str] = mapped_column(String(64))
     notification_id: Mapped[int] = mapped_column()
+
+
+class WorkflowReminder(Base):
+    __tablename__ = 'workflow_reminders'
+    source_id: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)

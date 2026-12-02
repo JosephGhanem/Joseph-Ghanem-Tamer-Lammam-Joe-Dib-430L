@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import Enum
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from shared.models import Base, now
 
@@ -42,6 +42,7 @@ class ResponseAction(Base):
 
 class ActionHistory(Base):
     __tablename__ = 'action_history'
+    __table_args__ = (Index('ix_action_history_playbook_id_id', 'playbook_id', 'id'),)
     id: Mapped[int] = mapped_column(primary_key=True)
     # Snapshot IDs deliberately survive deletion of the playbook and its actions.
     action_id: Mapped[int] = mapped_column(index=True)

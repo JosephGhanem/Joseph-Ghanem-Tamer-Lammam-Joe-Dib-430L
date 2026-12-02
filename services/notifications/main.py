@@ -4,6 +4,8 @@ from fastapi import Depends, Header, HTTPException, Path, Query, Request, Respon
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from services.joe_common import PREFIX, application, found
+from services.joe_readiness import add_readiness
+from services.notifications.overdue import issue_reminders
 from services.notifications.models import Notification, NotificationReceipt, NotificationStatus, NotificationType
 from services.notifications.schemas import DeletedReplay, NotificationCreate, NotificationView
 from shared.auth import current_user, deny, require
@@ -14,6 +16,7 @@ from shared.models import Criticality, Role, now
 from shared.security import service_auth
 
 app = application('notifications', 'Notification and Alert Management')
+add_readiness(app, 'users')
 BASE = PREFIX + '/notifications'
 
 
@@ -47,7 +50,7 @@ def replay(db, key, digest, response):
 def create(body: NotificationCreate, response: Response, actor=Depends(writer), db=Depends(get_db),
            idempotency_key: str | None = Header(None, min_length=1, max_length=200)):
     if actor['service'] and not idempotency_key:
-        raise HTTPException(422, 'Service notification delivery requires Idempotency-Key')
+        raise HTTPException(400, 'Service notification delivery requires Idempotency-Key')
     digest = hashlib.sha256(json.dumps(body.model_dump(mode='json'), sort_keys=True).encode()).hexdigest()
     if idempotency_key:
         result = replay(db, idempotency_key, digest, response)
@@ -95,6 +98,12 @@ def by_user(user_id: int = Path(gt=0), limit: int = Query(50, ge=1, le=200), off
     scope(db, actor, user_id)
     lookup_user(user_id)
     return db.scalars(select(Notification).where(Notification.user_id == user_id).order_by(Notification.id).limit(limit).offset(offset)).all()
+
+
+@app.post(BASE + '/workflow-alerts/scan', tags=['Notifications'],
+          summary='Create reminders for overdue critical alerts')
+def scan_workflows(actor=Depends(require(Role.ADMIN)), db=Depends(get_db)):
+    return issue_reminders(db)
 
 
 @app.get(BASE + '/{notification_id}', response_model=NotificationView, tags=['Notifications'], summary='Retrieve a notification visible to the caller')

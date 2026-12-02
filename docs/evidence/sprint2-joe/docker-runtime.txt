@@ -1,0 +1,274 @@
+Healthy readiness | GET /Joe-Dib/ready | 200
+{'status': 'ready', 'checks': {'database': 'ready', 'users': 'ready', 'assets': 'ready'}}
+Healthy readiness | GET /Joe-Dib/ready | 200
+{'status': 'ready', 'checks': {'database': 'ready', 'users': 'ready'}}
+[+] Stopping 0/1
+ ⠋ Container joe-sprint2-assets-1  Stopping0.1s
+[+] Stopping 0/1
+ ⠙ Container joe-sprint2-assets-1  Stopping0.2s
+[+] Stopping 0/1
+ ⠹ Container joe-sprint2-assets-1  Stopping0.3s
+[+] Stopping 0/1
+ ⠸ Container joe-sprint2-assets-1  Stopping0.4s
+[+] Stopping 0/1
+ ⠼ Container joe-sprint2-assets-1  Stopping0.5s
+[+] Stopping 1/1
+ ✔ Container joe-sprint2-assets-1  Stopped0.5s
+Asset outage readiness | GET /Joe-Dib/ready | 503
+{'status': 'unavailable', 'checks': {'database': 'ready', 'users': 'ready', 'assets': 'unavailable'}}
+[+] Running 0/1
+ ⠋ Container joe-sprint2-postgres-1  Waiting0.1s
+[+] Running 0/1
+ ⠙ Container joe-sprint2-postgres-1  Waiting0.2s
+[+] Running 0/1
+ ⠹ Container joe-sprint2-postgres-1  Waiting0.3s
+[+] Running 0/1
+ ⠸ Container joe-sprint2-postgres-1  Waiting0.4s
+[+] Running 0/1
+ ⠼ Container joe-sprint2-postgres-1  Waiting0.5s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠋ Container joe-sprint2-migrate-1   Starting0.1s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠙ Container joe-sprint2-migrate-1   Starting0.2s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠹ Container joe-sprint2-migrate-1   Waiting0.3s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠸ Container joe-sprint2-migrate-1   Waiting0.4s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠼ Container joe-sprint2-migrate-1   Waiting0.5s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠴ Container joe-sprint2-migrate-1   Waiting0.6s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠦ Container joe-sprint2-migrate-1   Waiting0.7s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠧ Container joe-sprint2-migrate-1   Waiting0.8s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠇ Container joe-sprint2-migrate-1   Waiting0.9s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠏ Container joe-sprint2-migrate-1   Waiting1.0s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠋ Container joe-sprint2-migrate-1   Waiting1.1s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠙ Container joe-sprint2-migrate-1   Waiting1.2s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠹ Container joe-sprint2-migrate-1   Waiting1.3s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠸ Container joe-sprint2-migrate-1   Waiting1.4s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠼ Container joe-sprint2-migrate-1   Waiting1.5s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠴ Container joe-sprint2-migrate-1   Waiting1.6s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠦ Container joe-sprint2-migrate-1   Waiting1.7s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ✔ Container joe-sprint2-migrate-1   Exited1.7s
+ ⠋ Container joe-sprint2-assets-1    Starting0.1s
+[+] Running 3/3
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ✔ Container joe-sprint2-migrate-1   Exited1.7s
+ ✔ Container joe-sprint2-assets-1    Started0.2s
+[+] Stopping 0/1
+ ⠋ Container joe-sprint2-users-1  Stopping0.1s
+[+] Stopping 0/1
+ ⠙ Container joe-sprint2-users-1  Stopping0.2s
+[+] Stopping 0/1
+ ⠹ Container joe-sprint2-users-1  Stopping0.3s
+[+] Stopping 0/1
+ ⠸ Container joe-sprint2-users-1  Stopping0.4s
+[+] Stopping 0/1
+ ⠼ Container joe-sprint2-users-1  Stopping0.5s
+[+] Stopping 1/1
+ ✔ Container joe-sprint2-users-1  Stopped0.5s
+vulnerabilities identity unavailable | GET /Joe-Dib/ready | 503
+{'status': 'unavailable', 'checks': {'database': 'ready', 'users': 'unavailable', 'assets': 'ready'}}
+vulnerabilities database still healthy | GET /Joe-Dib/health | 200
+notifications identity unavailable | GET /Joe-Dib/ready | 503
+{'status': 'unavailable', 'checks': {'database': 'ready', 'users': 'unavailable'}}
+notifications database still healthy | GET /Joe-Dib/health | 200
+[+] Running 0/1
+ ⠋ Container joe-sprint2-postgres-1  Waiting0.1s
+[+] Running 0/1
+ ⠙ Container joe-sprint2-postgres-1  Waiting0.2s
+[+] Running 0/1
+ ⠹ Container joe-sprint2-postgres-1  Waiting0.3s
+[+] Running 0/1
+ ⠸ Container joe-sprint2-postgres-1  Waiting0.4s
+[+] Running 0/1
+ ⠼ Container joe-sprint2-postgres-1  Waiting0.5s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠋ Container joe-sprint2-migrate-1   Starting0.1s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠙ Container joe-sprint2-migrate-1   Starting0.2s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠹ Container joe-sprint2-migrate-1   Waiting0.3s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠸ Container joe-sprint2-migrate-1   Waiting0.4s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠼ Container joe-sprint2-migrate-1   Waiting0.5s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠴ Container joe-sprint2-migrate-1   Waiting0.6s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠦ Container joe-sprint2-migrate-1   Waiting0.7s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠧ Container joe-sprint2-migrate-1   Waiting0.8s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠇ Container joe-sprint2-migrate-1   Waiting0.9s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠏ Container joe-sprint2-migrate-1   Waiting1.0s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠋ Container joe-sprint2-migrate-1   Waiting1.1s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠙ Container joe-sprint2-migrate-1   Waiting1.2s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠹ Container joe-sprint2-migrate-1   Waiting1.3s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠸ Container joe-sprint2-migrate-1   Waiting1.4s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠼ Container joe-sprint2-migrate-1   Waiting1.5s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠴ Container joe-sprint2-migrate-1   Waiting1.6s
+[+] Running 1/2
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ⠦ Container joe-sprint2-migrate-1   Waiting1.7s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ✔ Container joe-sprint2-migrate-1   Exited1.7s
+ ⠋ Container joe-sprint2-users-1     Starting0.1s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ✔ Container joe-sprint2-migrate-1   Exited1.7s
+ ⠙ Container joe-sprint2-users-1     Starting0.2s
+[+] Running 2/3
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ✔ Container joe-sprint2-migrate-1   Exited1.7s
+ ⠹ Container joe-sprint2-users-1     Starting0.3s
+[+] Running 3/3
+ ✔ Container joe-sprint2-postgres-1  Healthy0.5s
+ ✔ Container joe-sprint2-migrate-1   Exited1.7s
+ ✔ Container joe-sprint2-users-1     Started0.3s
+vulnerabilities readiness restored | GET /Joe-Dib/ready | 200
+{'status': 'ready', 'checks': {'database': 'ready', 'users': 'ready', 'assets': 'ready'}}
+notifications readiness restored | GET /Joe-Dib/ready | 200
+{'status': 'ready', 'checks': {'database': 'ready', 'users': 'ready'}}
+assets | POST /Joseph-Ghanem/assets | 201
+vulnerabilities | POST /Joe-Dib/vulnerabilities | 201
+Synthetic overdue alert 1 and a fresh alert seeded for the same recipient
+Scan denied to regular user | POST /Joe-Dib/notifications/workflow-alerts/scan | 403
+First overdue scan | POST /Joe-Dib/notifications/workflow-alerts/scan | 200
+Repeat overdue scan | POST /Joe-Dib/notifications/workflow-alerts/scan | 200
+First scan {'created': 1, 'threshold_minutes': 5}. Repeat scan {'created': 0, 'threshold_minutes': 5}.
+notifications | GET /Joe-Dib/notifications/user/2 | 200
+Reminder denied to another user | GET /Joe-Dib/notifications/3 | 403
+Reminder visible to its owner | GET /Joe-Dib/notifications/3 | 200
+playbooks | POST /Joe-Dib/playbooks | 201
+playbooks | GET /Joe-Dib/playbooks/recommendations?category=Synthetic exercise 56a2a5&severity=High | 200
+playbooks | GET /Joe-Dib/playbooks/recommendations?category=Synthetic exercise 56a2a5&severity=Low | 200
+Matching recommendation: Review exercise (#1). Other severity: [].
+[+] Restarting 0/4
+ ⠋ Container joe-sprint2-postgres-1         Restarting0.1s
+ ⠋ Container joe-sprint2-playbooks-1        Restarting0.1s
+ ⠋ Container joe-sprint2-vulnerabilities-1  Restarting0.1s
+ ⠋ Container joe-sprint2-notifications-1    Restarting0.1s
+[+] Restarting 0/4
+ ⠙ Container joe-sprint2-postgres-1         Restarting0.2s
+ ⠙ Container joe-sprint2-playbooks-1        Restarting0.2s
+ ⠙ Container joe-sprint2-vulnerabilities-1  Restarting0.2s
+ ⠙ Container joe-sprint2-notifications-1    Restarting0.2s
+[+] Restarting 0/4
+ ⠹ Container joe-sprint2-postgres-1         Restarting0.3s
+ ⠹ Container joe-sprint2-playbooks-1        Restarting0.3s
+ ⠹ Container joe-sprint2-vulnerabilities-1  Restarting0.3s
+ ⠹ Container joe-sprint2-notifications-1    Restarting0.3s
+[+] Restarting 0/4
+ ⠸ Container joe-sprint2-postgres-1         Restarting0.4s
+ ⠸ Container joe-sprint2-playbooks-1        Restarting0.4s
+ ⠸ Container joe-sprint2-vulnerabilities-1  Restarting0.4s
+ ⠸ Container joe-sprint2-notifications-1    Restarting0.4s
+[+] Restarting 0/4
+ ⠼ Container joe-sprint2-postgres-1         Restarting0.5s
+ ⠼ Container joe-sprint2-playbooks-1        Restarting0.5s
+ ⠼ Container joe-sprint2-vulnerabilities-1  Restarting0.5s
+ ⠼ Container joe-sprint2-notifications-1    Restarting0.5s
+[+] Restarting 0/4
+ ⠴ Container joe-sprint2-postgres-1         Restarting0.6s
+ ⠴ Container joe-sprint2-playbooks-1        Restarting0.6s
+ ⠴ Container joe-sprint2-vulnerabilities-1  Restarting0.6s
+ ⠴ Container joe-sprint2-notifications-1    Restarting0.6s
+[+] Restarting 1/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ⠦ Container joe-sprint2-playbooks-1        Restarting0.7s
+ ⠦ Container joe-sprint2-vulnerabilities-1  Restarting0.7s
+ ⠦ Container joe-sprint2-notifications-1    Restarting0.7s
+[+] Restarting 1/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ⠧ Container joe-sprint2-playbooks-1        Restarting0.8s
+ ⠧ Container joe-sprint2-vulnerabilities-1  Restarting0.8s
+ ⠧ Container joe-sprint2-notifications-1    Restarting0.8s
+[+] Restarting 1/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ⠇ Container joe-sprint2-playbooks-1        Restarting0.9s
+ ⠇ Container joe-sprint2-vulnerabilities-1  Restarting0.9s
+ ⠇ Container joe-sprint2-notifications-1    Restarting0.9s
+[+] Restarting 1/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ⠏ Container joe-sprint2-playbooks-1        Restarting1.0s
+ ⠏ Container joe-sprint2-vulnerabilities-1  Restarting1.0s
+ ⠏ Container joe-sprint2-notifications-1    Restarting1.0s
+[+] Restarting 1/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ⠋ Container joe-sprint2-playbooks-1        Restarting1.1s
+ ⠋ Container joe-sprint2-vulnerabilities-1  Restarting1.1s
+ ⠋ Container joe-sprint2-notifications-1    Restarting1.1s
+[+] Restarting 1/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ⠙ Container joe-sprint2-playbooks-1        Restarting1.2s
+ ⠙ Container joe-sprint2-vulnerabilities-1  Restarting1.2s
+ ⠙ Container joe-sprint2-notifications-1    Restarting1.2s
+[+] Restarting 3/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ✔ Container joe-sprint2-playbooks-1        Started1.2s
+ ⠹ Container joe-sprint2-vulnerabilities-1  Restarting1.3s
+ ✔ Container joe-sprint2-notifications-1    Started1.2s
+[+] Restarting 4/4
+ ✔ Container joe-sprint2-postgres-1         Started0.6s
+ ✔ Container joe-sprint2-playbooks-1        Started1.2s
+ ✔ Container joe-sprint2-vulnerabilities-1  Started1.3s
+ ✔ Container joe-sprint2-notifications-1    Started1.2s
+vulnerabilities record persisted after restart | GET /Joe-Dib/vulnerabilities/1 | 200
+notifications record persisted after restart | GET /Joe-Dib/notifications/3 | 200
+playbooks record persisted after restart | GET /Joe-Dib/playbooks/1 | 200
+All three records persisted after database and service restarts

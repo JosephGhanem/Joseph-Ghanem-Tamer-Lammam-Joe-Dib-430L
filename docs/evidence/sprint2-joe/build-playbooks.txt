@@ -1,0 +1,16 @@
+Installed locked dependencies
+rm -rf target
+PyBuilder version 0.13.25
+[INFO]  Building joe-playbooks version 2.0.0
+[INFO]  Compiled joe-playbooks sources
+BUILD SUCCESSFUL
+PyBuilder version 0.13.25
+[INFO]  Building joe-playbooks version 2.0.0
+[INFO]  Compiled joe-playbooks sources
+[INFO]  Wrote /private/tmp/joe-sprint2/work/services/playbooks/target/joe-playbooks-2.0.0.tar.gz
+BUILD SUCCESSFUL
+services/playbooks/__init__.py
+services/playbooks/main.py
+services/playbooks/models.py
+services/playbooks/schemas.py
+requirements.lock.txt

@@ -1,0 +1,223 @@
+Vulnerabilities / search
+Median wall time: 0.648 ms
+         9390 function calls (9340 primitive calls) in 0.017 seconds
+
+   Ordered by: cumulative time
+   List reduced from 233 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       10    0.000    0.000    0.017    0.002 /tmp/joe-sprint2/baseline/services/vulnerabilities/main.py:36(search)
+       10    0.000    0.000    0.012    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2565(scalars)
+       10    0.000    0.000    0.012    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2201(_execute_internal)
+       10    0.000    0.000    0.012    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/context.py:306(orm_execute_statement)
+       10    0.000    0.000    0.011    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1407(execute)
+       10    0.000    0.000    0.011    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py:524(_execute_on_connection)
+       10    0.000    0.000    0.011    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1621(_execute_clauseelement)
+       10    0.000    0.000    0.011    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1770(_execute_context)
+       10    0.000    0.000    0.010    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1829(_exec_single_context)
+       10    0.000    0.000    0.009    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1191(do_execute)
+       10    0.000    0.000    0.009    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/psycopg/cursor.py:100(execute)
+       10    0.008    0.001    0.009    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/psycopg/connection.py:479(wait)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.024565 s
+File: /tmp/joe-sprint2/baseline/services/vulnerabilities/main.py
+Function: search at line 36
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    36                                           @app.get(BASE + '/search', response_model=list[VulnerabilityView], tags=['Vulnerabilities'], summary='Search by CVE, severity, asset, and remediation status')
+    37                                           def search(cve_identifier: str | None = Query(None, min_length=1, max_length=40), severity: Criticality | None = None,
+    38                                                      asset_id: int | None = Query(None, gt=0), status: VulnerabilityStatus | None = None,
+    39                                                      limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+    40                                                      actor=Depends(require(*READ)), db=Depends(get_db)):
+    41        10     345000.0  34500.0      1.4      query = select(Vulnerability)
+    42        60      38000.0    633.3      0.2      for column, value in [(Vulnerability.cve_identifier, cve_identifier.strip().upper() if cve_identifier else None),
+    43        10      20000.0   2000.0      0.1                            (Vulnerability.severity, severity), (Vulnerability.asset_id, asset_id), (Vulnerability.status, status)]:
+    44        40      11000.0    275.0      0.0          if value is not None:
+    45        10    1229000.0 122900.0      5.0              query = query.where(column == value)
+    46        10   22922000.0 2.29e+06     93.3      return db.scalars(query.order_by(Vulnerability.id).limit(limit).offset(offset)).all()
+
+Filename: /tmp/joe-sprint2/baseline/services/vulnerabilities/main.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    36    133.9 MiB    133.9 MiB           1   @app.get(BASE + '/search', response_model=list[VulnerabilityView], tags=['Vulnerabilities'], summary='Search by CVE, severity, asset, and remediation status')
+    37                                         def search(cve_identifier: str | None = Query(None, min_length=1, max_length=40), severity: Criticality | None = None,
+    38                                                    asset_id: int | None = Query(None, gt=0), status: VulnerabilityStatus | None = None,
+    39                                                    limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+    40                                                    actor=Depends(require(*READ)), db=Depends(get_db)):
+    41    133.9 MiB      0.0 MiB           1       query = select(Vulnerability)
+    42    133.9 MiB      0.0 MiB           6       for column, value in [(Vulnerability.cve_identifier, cve_identifier.strip().upper() if cve_identifier else None),
+    43    133.9 MiB      0.0 MiB           1                             (Vulnerability.severity, severity), (Vulnerability.asset_id, asset_id), (Vulnerability.status, status)]:
+    44    133.9 MiB      0.0 MiB           4           if value is not None:
+    45    133.9 MiB      0.0 MiB           1               query = query.where(column == value)
+    46    134.0 MiB      0.1 MiB           1       return db.scalars(query.order_by(Vulnerability.id).limit(limit).offset(offset)).all()
+
+
+Limit  (cost=62.33..62.46 rows=50 width=78) (actual time=0.073..0.077 rows=50 loops=1)
+  Buffers: shared hit=302
+  ->  Sort  (cost=62.33..63.08 rows=300 width=78) (actual time=0.073..0.075 rows=50 loops=1)
+        Sort Key: id
+        Sort Method: top-N heapsort  Memory: 31kB
+        Buffers: shared hit=302
+        ->  Index Scan using ix_vulnerabilities_severity on vulnerabilities  (cost=0.29..52.37 rows=300 width=78) (actual time=0.003..0.057 rows=300 loops=1)
+              Index Cond: ((severity)::text = 'Critical'::text)
+              Buffers: shared hit=302
+Planning Time: 0.020 ms
+Execution Time: 0.087 ms
+
+Notifications / search
+Median wall time: 0.892 ms
+         9120 function calls (9070 primitive calls) in 0.014 seconds
+
+   Ordered by: cumulative time
+   List reduced from 232 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       10    0.000    0.000    0.013    0.001 /tmp/joe-sprint2/baseline/services/notifications/main.py:75(search)
+       10    0.000    0.000    0.010    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2565(scalars)
+       10    0.000    0.000    0.010    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2201(_execute_internal)
+       10    0.000    0.000    0.009    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/context.py:306(orm_execute_statement)
+       10    0.000    0.000    0.009    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1407(execute)
+       10    0.000    0.000    0.009    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py:524(_execute_on_connection)
+       10    0.000    0.000    0.009    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1621(_execute_clauseelement)
+       10    0.000    0.000    0.008    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1770(_execute_context)
+       10    0.000    0.000    0.008    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1829(_exec_single_context)
+       10    0.000    0.000    0.007    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1191(do_execute)
+       10    0.000    0.000    0.007    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/psycopg/cursor.py:100(execute)
+       10    0.006    0.001    0.007    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/psycopg/connection.py:479(wait)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.021385 s
+File: /tmp/joe-sprint2/baseline/services/notifications/main.py
+Function: search at line 75
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    75                                           @app.get(BASE + '/search', response_model=list[NotificationView], tags=['Notifications'], summary='Search alerts; analysts are restricted to their own')
+    76                                           def search(user_id: int | None = Query(None, gt=0), notification_type: NotificationType | None = None,
+    77                                                      severity: Criticality | None = None, status: NotificationStatus | None = None,
+    78                                                      limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+    79                                                      actor=Depends(require(Role.ADMIN, Role.ANALYST, Role.AUDITOR)), db=Depends(get_db)):
+    80        10       6000.0    600.0      0.0      if actor['role'] == Role.ANALYST:
+    81                                                   if user_id is not None:
+    82                                                       scope(db, actor, user_id)
+    83                                                   user_id = actor['id']
+    84        10     283000.0  28300.0      1.3      query = select(Notification)
+    85        60      37000.0    616.7      0.2      for column, value in [(Notification.user_id, user_id), (Notification.notification_type, notification_type),
+    86        10      12000.0   1200.0      0.1                            (Notification.severity, severity), (Notification.status, status)]:
+    87        40      10000.0    250.0      0.0          if value is not None:
+    88        10     986000.0  98600.0      4.6              query = query.where(column == value)
+    89        10   20051000.0 2.01e+06     93.8      return db.scalars(query.order_by(Notification.id).limit(limit).offset(offset)).all()
+
+Filename: /tmp/joe-sprint2/baseline/services/notifications/main.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    75    134.1 MiB    134.1 MiB           1   @app.get(BASE + '/search', response_model=list[NotificationView], tags=['Notifications'], summary='Search alerts; analysts are restricted to their own')
+    76                                         def search(user_id: int | None = Query(None, gt=0), notification_type: NotificationType | None = None,
+    77                                                    severity: Criticality | None = None, status: NotificationStatus | None = None,
+    78                                                    limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
+    79                                                    actor=Depends(require(Role.ADMIN, Role.ANALYST, Role.AUDITOR)), db=Depends(get_db)):
+    80    134.1 MiB      0.0 MiB           1       if actor['role'] == Role.ANALYST:
+    81                                                 if user_id is not None:
+    82                                                     scope(db, actor, user_id)
+    83                                                 user_id = actor['id']
+    84    134.1 MiB      0.0 MiB           1       query = select(Notification)
+    85    134.1 MiB      0.0 MiB           6       for column, value in [(Notification.user_id, user_id), (Notification.notification_type, notification_type),
+    86    134.1 MiB      0.0 MiB           1                             (Notification.severity, severity), (Notification.status, status)]:
+    87    134.1 MiB      0.0 MiB           4           if value is not None:
+    88    134.1 MiB      0.0 MiB           1               query = query.where(column == value)
+    89    134.1 MiB      0.0 MiB           1       return db.scalars(query.order_by(Notification.id).limit(limit).offset(offset)).all()
+
+
+Limit  (cost=0.29..206.12 rows=50 width=67) (actual time=0.005..0.281 rows=50 loops=1)
+  Buffers: shared hit=76
+  ->  Index Scan using notifications_pkey on notifications  (cost=0.29..1235.29 rows=300 width=67) (actual time=0.005..0.279 rows=50 loops=1)
+        Filter: (user_id = 22)
+        Rows Removed by Filter: 4871
+        Buffers: shared hit=76
+Planning Time: 0.013 ms
+Execution Time: 0.294 ms
+
+Playbooks / retrieve
+Median wall time: 3.515 ms
+         87534 function calls (87384 primitive calls) in 0.059 seconds
+
+   Ordered by: cumulative time
+   List reduced from 244 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       10    0.002    0.000    0.059    0.006 /tmp/joe-sprint2/baseline/services/playbooks/main.py:38(retrieve)
+       30    0.000    0.000    0.030    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2201(_execute_internal)
+       30    0.000    0.000    0.029    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/context.py:306(orm_execute_statement)
+       30    0.000    0.000    0.028    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1407(execute)
+       30    0.000    0.000    0.028    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py:524(_execute_on_connection)
+       30    0.000    0.000    0.028    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1621(_execute_clauseelement)
+       30    0.000    0.000    0.027    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1770(_execute_context)
+       30    0.000    0.000    0.026    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py:1829(_exec_single_context)
+       30    0.000    0.000    0.025    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:1191(do_execute)
+       30    0.000    0.000    0.025    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/psycopg/cursor.py:100(execute)
+       30    0.022    0.001    0.025    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/psycopg/connection.py:479(wait)
+       20    0.000    0.000    0.021    0.001 /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/sqlalchemy/orm/session.py:2565(scalars)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.131805 s
+File: /tmp/joe-sprint2/baseline/services/playbooks/main.py
+Function: retrieve at line 38
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    38                                           @app.get(BASE + '/{playbook_id}', response_model=PlaybookDetail, tags=['Playbooks'], summary='Retrieve ordered actions, execution history, and completion totals')
+    39                                           def retrieve(playbook_id: int = Path(gt=0), actor=Depends(require(*READ)), db=Depends(get_db)):
+    40        10    9483000.0 948300.0      7.2      record = found(db, Playbook, playbook_id)
+    41        10   18799000.0 1.88e+06     14.3      actions = db.scalars(select(ResponseAction).where(ResponseAction.playbook_id == playbook_id).order_by(ResponseAction.step_number)).all()
+    42        10   87218000.0 8.72e+06     66.2      records = db.scalars(select(ActionHistory).where(ActionHistory.playbook_id == playbook_id).order_by(ActionHistory.id)).all()
+    43        10          0.0      0.0      0.0      grouped = {}
+    44      4510     639000.0    141.7      0.5      for entry in records:
+    45      4500    4644000.0   1032.0      3.5          grouped.setdefault(entry.action_id, []).append(entry)
+    46        10   10079000.0 1.01e+06      7.6      details = [{**ActionView.model_validate(action).model_dump(), 'history': grouped.get(action.id, [])} for action in actions]
+    47        10     769000.0  76900.0      0.6      complete = sum(action.status == 'Completed' for action in actions)
+    48        20     158000.0   7900.0      0.1      return {**PlaybookView.model_validate(record).model_dump(), 'actions': details,
+    49        10       1000.0    100.0      0.0              'total_actions': len(actions), 'completed_actions': complete,
+    50        10      15000.0   1500.0      0.0              'completion_percent': round(complete * 100 / len(actions), 2) if actions else 0.0}
+
+Filename: /tmp/joe-sprint2/baseline/services/playbooks/main.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    38    101.7 MiB    101.7 MiB           1   @app.get(BASE + '/{playbook_id}', response_model=PlaybookDetail, tags=['Playbooks'], summary='Retrieve ordered actions, execution history, and completion totals')
+    39                                         def retrieve(playbook_id: int = Path(gt=0), actor=Depends(require(*READ)), db=Depends(get_db)):
+    40    101.7 MiB      0.0 MiB           1       record = found(db, Playbook, playbook_id)
+    41    101.7 MiB      0.0 MiB           1       actions = db.scalars(select(ResponseAction).where(ResponseAction.playbook_id == playbook_id).order_by(ResponseAction.step_number)).all()
+    42    101.7 MiB      0.0 MiB           1       records = db.scalars(select(ActionHistory).where(ActionHistory.playbook_id == playbook_id).order_by(ActionHistory.id)).all()
+    43    101.7 MiB      0.0 MiB           1       grouped = {}
+    44    101.7 MiB      0.0 MiB         451       for entry in records:
+    45    101.7 MiB      0.0 MiB         450           grouped.setdefault(entry.action_id, []).append(entry)
+    46    101.7 MiB      0.0 MiB          76       details = [{**ActionView.model_validate(action).model_dump(), 'history': grouped.get(action.id, [])} for action in actions]
+    47    101.7 MiB      0.0 MiB         153       complete = sum(action.status == 'Completed' for action in actions)
+    48    101.7 MiB      0.0 MiB           2       return {**PlaybookView.model_validate(record).model_dump(), 'actions': details,
+    49    101.7 MiB      0.0 MiB           1               'total_actions': len(actions), 'completed_actions': complete,
+    50    101.7 MiB      0.0 MiB           1               'completion_percent': round(complete * 100 / len(actions), 2) if actions else 0.0}
+
+
+Sort  (cost=468.77..469.85 rows=432 width=96) (actual time=1.410..1.476 rows=450 loops=1)
+  Sort Key: id
+  Sort Method: quicksort  Memory: 53kB
+  Buffers: shared hit=422
+  ->  Bitmap Heap Scan on action_history  (cost=7.64..449.86 rows=432 width=96) (actual time=0.287..1.267 rows=450 loops=1)
+        Recheck Cond: (playbook_id = 22)
+        Heap Blocks: exact=420
+        Buffers: shared hit=422
+        ->  Bitmap Index Scan on ix_action_history_playbook_id  (cost=0.00..7.53 rows=432 width=0) (actual time=0.146..0.150 rows=450 loops=1)
+              Index Cond: (playbook_id = 22)
+              Buffers: shared hit=2
+Planning Time: 0.203 ms
+Execution Time: 1.569 ms

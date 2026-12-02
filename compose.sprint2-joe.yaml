@@ -1,0 +1,86 @@
+name: joe-sprint2
+
+x-runtime: &runtime
+  DATABASE_URL: postgresql+psycopg://joe:${JOE_DB_PASSWORD:?Set JOE_DB_PASSWORD}@postgres/joe_sprint2
+  JWT_SECRET: ${JOE_JWT_SECRET:?Set JOE_JWT_SECRET}
+  SERVICE_SECRET: ${JOE_SERVICE_SECRET:?Set JOE_SERVICE_SECRET}
+  USERS_URL: http://users:8001
+  ASSETS_URL: http://assets:8002
+  INCIDENTS_URL: http://incidents:8003
+  JOE_OVERDUE_MINUTES: ${JOE_OVERDUE_MINUTES:-60}
+
+x-app: &app
+  environment: *runtime
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+
+x-dependency: &dependency
+  <<: *app
+  image: joe-sprint2-vulnerabilities
+  pull_policy: never
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: joe
+      POSTGRES_DB: joe_sprint2
+      POSTGRES_PASSWORD: ${JOE_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, joe, -d, joe_sprint2]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+  migrate:
+    environment: *runtime
+    image: joe-sprint2-vulnerabilities
+    pull_policy: never
+    command: [python, -m, alembic, upgrade, head]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  users:
+    <<: *dependency
+    command: [python, -m, uvicorn, services.users_identity.main:app, --host, 0.0.0.0, --port, '8001']
+    ports: ['127.0.0.1:8201:8001']
+  assets:
+    <<: *dependency
+    command: [python, -m, uvicorn, services.assets.main:app, --host, 0.0.0.0, --port, '8002']
+    ports: ['127.0.0.1:8202:8002']
+  incidents:
+    <<: *dependency
+    command: [python, -m, uvicorn, services.incidents.main:app, --host, 0.0.0.0, --port, '8003']
+  vulnerabilities:
+    <<: *app
+    image: joe-sprint2-vulnerabilities
+    build:
+      context: .
+      dockerfile: services/vulnerabilities/Dockerfile
+    ports: ['127.0.0.1:8207:8007']
+  notifications:
+    <<: *app
+    image: joe-sprint2-notifications
+    build:
+      context: .
+      dockerfile: services/notifications/Dockerfile
+    ports: ['127.0.0.1:8208:8008']
+  playbooks:
+    <<: *app
+    image: joe-sprint2-playbooks
+    build:
+      context: .
+      dockerfile: services/playbooks/Dockerfile
+    ports: ['127.0.0.1:8209:8009']
+  overdue-worker:
+    <<: *app
+    image: joe-sprint2-notifications
+    pull_policy: never
+    profiles: [automation]
+    command: [python, -m, scripts.joe_sprint2.overdue_worker]
+
+volumes:
+  pgdata:

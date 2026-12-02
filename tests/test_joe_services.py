@@ -55,14 +55,14 @@ def test_vulnerability_lifecycle_validation_and_reference(joe):
     s = joe
     for invalid in [vuln(s, cvss_score=10.1), vuln(s, cvss_score=-1), vuln(s, cvss_score=1.23),
                     vuln(s, cve_identifier='invalid'), vuln(s, title=' '), vuln(s, severity='Urgent'), {}, vuln(s, status='Closed')]:
-        request(s, 'v', 'POST', '/vulnerabilities', body=invalid, expected=422)
+        request(s, 'v', 'POST', '/vulnerabilities', body=invalid, expected=400)
     request(s, 'v', 'POST', '/vulnerabilities', body=vuln(s, asset_id=999999), expected=404)
     record = request(s, 'v', 'POST', '/vulnerabilities', body=vuln(s), expected=201)
     path = f'/vulnerabilities/{record["id"]}'
     for invalid in [{}, {'description': None}]:
-        request(s, 'v', 'PUT', path, body=invalid, expected=422)
+        request(s, 'v', 'PUT', path, body=invalid, expected=400)
     request(s, 'v', 'PUT', path, body={'status': 'Closed'}, expected=409)
-    request(s, 'v', 'PUT', path, body={'resolved_at': '2000-01-01T00:00:00Z'}, expected=422)
+    request(s, 'v', 'PUT', path, body={'resolved_at': '2000-01-01T00:00:00Z'}, expected=400)
     for status in ['Under Investigation', 'In Progress', 'Resolved', 'Closed']:
         result = request(s, 'v', 'PUT', path, 'analyst', {'status': status})
         assert (result['resolved_at'] is not None) == (status in ('Resolved', 'Closed'))
@@ -113,7 +113,7 @@ def test_notification_receipt_concurrency_and_deleted_replay(joe):
         assert db.get(NotificationReceipt, 'same-delivery') is not None
     request(s, 'n', 'GET', '/notifications/999999', expected=404)
     request(s, 'n', 'GET', f'/notifications/user/{s["ids"]["otheremployee"]}') == []
-    assert s['n'].post(P + '/notifications', json=notification(s), headers={'X-Service-Key': settings().service_secret}).status_code == 422
+    assert s['n'].post(P + '/notifications', json=notification(s), headers={'X-Service-Key': settings().service_secret}).status_code == 400
     assert s['n'].post(P + '/notifications', json=notification(s), headers={'X-Service-Key': 'wrong'}).status_code == 401
 
 
@@ -133,7 +133,7 @@ def test_playbook_order_assignment_completion_and_history(joe):
     for action in (one, two):
         action_path = f'/actions/{action["id"]}/status'
         request(s, 'p', 'PUT', action_path, 'analyst', {'status': 'In Progress'})
-        request(s, 'p', 'PUT', action_path, 'analyst', {'status': 'Completed', 'completed_at': '2000-01-01T00:00:00Z'}, 422)
+        request(s, 'p', 'PUT', action_path, 'analyst', {'status': 'Completed', 'completed_at': '2000-01-01T00:00:00Z'}, 400)
         complete = request(s, 'p', 'PUT', action_path, 'analyst', {'status':'Completed'})
         assert complete['completed_at'] is not None
         request(s, 'p', 'PUT', action_path, body={'status':'Pending'}, expected=409)
@@ -197,3 +197,72 @@ def test_missing_auth_and_cross_service_delivery(joe, monkeypatch):
         r = reports.get('/Tamer-Lammam/reports/vulnerabilities', headers=s['headers']['auditor'])
         assert r.status_code == 200, r.text
         assert r.json()['total_vulnerabilities'] == 1
+
+
+@pytest.mark.parametrize('key,bases', [('v', ('users', 'assets')), ('n', ('users',))])
+def test_sprint2_readiness(joe, monkeypatch, key, bases):
+    original = httpx.Client
+    config = settings()
+    seen = []
+
+    def health(request):
+        seen.append(str(request.url))
+        return httpx.Response(200, json={'status': 'ok'})
+
+    monkeypatch.setattr(httpx, 'Client',
+                        lambda **kw: original(transport=httpx.MockTransport(health), **kw))
+    client = joe[key]
+    response = client.get(P + '/ready')
+    assert response.status_code == 200
+    assert response.json()['checks'] == dict.fromkeys(('database', *bases), 'ready')
+    assert seen == [getattr(config, name + '_url') + '/Joseph-Ghanem/health' for name in bases]
+
+    def offline(request):
+        raise httpx.ConnectError('fixture', request=request)
+
+    monkeypatch.setattr(httpx, 'Client',
+                        lambda **kw: original(transport=httpx.MockTransport(offline), **kw))
+    response = client.get(P + '/ready')
+    assert response.status_code == 503
+    assert response.json()['checks'] == {'database': 'ready', **dict.fromkeys(bases, 'unavailable')}
+    assert client.get(P + '/health').status_code == 200
+
+
+def test_workflow_alerts_threshold_ownership_and_concurrent_deduplication(joe, monkeypatch):
+    from datetime import timedelta
+    from services.notifications.overdue import WorkflowSettings
+    from shared.models import now
+
+    monkeypatch.setattr('services.notifications.overdue.workflow_settings',
+                        lambda: WorkflowSettings(joe_overdue_minutes=10))
+    older = request(joe, 'n', 'POST', '/notifications', body=notification(joe, severity='Critical'), expected=201)
+    seen = request(joe, 'n', 'POST', '/notifications', body=notification(joe, severity='Critical'), expected=201)
+    request(joe, 'n', 'POST', '/notifications', body=notification(joe, severity='Critical'), expected=201)
+    request(joe, 'n', 'PUT', f'/notifications/{seen["id"]}/read', 'employee')
+    with SessionLocal() as db:
+        for item in (older, seen):
+            db.get(Notification, item['id']).created_at = now() - timedelta(minutes=11)
+        db.commit()
+    url = '/notifications/workflow-alerts/scan'
+    request(joe, 'n', 'POST', url, 'analyst', expected=403)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        scans = list(executor.map(lambda _: request(joe, 'n', 'POST', url), range(2)))
+    assert sorted(scan['created'] for scan in scans) == [0, 1]
+    assert all(scan['threshold_minutes'] == 10 for scan in scans)
+    owned = request(joe, 'n', 'GET', f'/notifications/user/{joe["ids"]["employee"]}', 'employee')
+    reminders = [row for row in owned if row['notification_type'] == 'System Notification']
+    assert len(reminders) == 1 and f'#{older["id"]}' in reminders[0]['message']
+    request(joe, 'n', 'GET', f'/notifications/{reminders[0]["id"]}', 'otheremployee', expected=403)
+    request(joe, 'n', 'DELETE', f'/notifications/{reminders[0]["id"]}', expected=204)
+    assert request(joe, 'n', 'POST', url)['created'] == 0
+
+
+def test_playbook_recommendation_matches_category_and_severity(joe):
+    entry = request(joe, 'p', 'POST', '/playbooks', body=PLAYBOOK, expected=201)
+    request(joe, 'p', 'POST', '/playbooks', body={**PLAYBOOK, 'severity': 'Low'}, expected=201)
+    route = '/playbooks/recommendations'
+    assert [item['id'] for item in request(joe, 'p', 'GET', route + '?category=%20MALWARE%20&severity=High',
+                                           'analyst')] == [entry['id']]
+    assert request(joe, 'p', 'GET', route + '?category=Unknown&severity=High') == []
+    request(joe, 'p', 'GET', route + '?category=%20&severity=High', expected=400)
+    request(joe, 'p', 'GET', route + '?category=Malware&severity=High', 'employee', expected=403)

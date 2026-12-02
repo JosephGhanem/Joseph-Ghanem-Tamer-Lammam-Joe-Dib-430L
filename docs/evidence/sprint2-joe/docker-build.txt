@@ -1,0 +1,145 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+#2 [notifications internal] load build definition from Dockerfile
+#2 transferring dockerfile: 844B 0.0s done
+#2 DONE 0.0s
+
+#3 [vulnerabilities internal] load build definition from Dockerfile
+#3 transferring dockerfile: 846B done
+#3 DONE 0.0s
+
+#4 [playbooks internal] load build definition from Dockerfile
+#4 transferring dockerfile: 840B done
+#4 DONE 0.0s
+
+#5 [vulnerabilities internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 1.5s
+
+#6 [playbooks 1/9] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#6 DONE 0.0s
+
+#7 [vulnerabilities internal] load build context
+#7 transferring context: 433.15kB 0.1s done
+#7 DONE 0.1s
+
+#8 [playbooks 3/9] COPY requirements.lock.txt .
+#8 CACHED
+
+#9 [playbooks 4/9] RUN pip install --no-cache-dir -r requirements.lock.txt && useradd --uid 10001 --create-home service
+#9 CACHED
+
+#10 [playbooks 2/9] WORKDIR /app
+#10 CACHED
+
+#11 [playbooks 5/9] COPY alembic.ini .
+#11 CACHED
+
+#12 [playbooks 6/9] COPY migrations migrations
+#12 DONE 0.1s
+
+#13 [playbooks 7/9] COPY shared shared
+#13 DONE 0.0s
+
+#14 [notifications 8/9] COPY services services
+#14 DONE 0.1s
+
+#15 [vulnerabilities 9/9] COPY scripts scripts
+#15 DONE 0.1s
+
+#16 [vulnerabilities] exporting to image
+#16 exporting layers
+#16 exporting layers 0.2s done
+#16 exporting manifest sha256:024848459ee54e08dc3e005cd6ec81327a041142751da3c1f1bd637c71ea8ed7 0.0s done
+#16 exporting config sha256:8c1baefa489653aaa2de6bcb70013f3b1ec44edc209fbce5ec2305c11b735fb3 0.0s done
+#16 exporting attestation manifest sha256:a6982410e169008331b0fc99dc72e04bb24422524ef4966f062954c029a5df2d 0.0s done
+#16 exporting manifest list sha256:31b3034ae033015c5b8873368e03bbf3ead8d17eb2164a4f660770214cbdf736
+#16 exporting manifest list sha256:31b3034ae033015c5b8873368e03bbf3ead8d17eb2164a4f660770214cbdf736 0.0s done
+#16 naming to docker.io/library/joe-sprint2-vulnerabilities:latest done
+#16 unpacking to docker.io/library/joe-sprint2-vulnerabilities:latest
+#16 unpacking to docker.io/library/joe-sprint2-vulnerabilities:latest 0.2s done
+#16 DONE 0.6s
+
+#17 [playbooks] exporting to image
+#17 exporting layers 0.2s done
+#17 exporting manifest sha256:a40e4b9a595e87c25201b4b2a7007d4dfdf182ceb2f8e2928ac12e7c212cfe25 0.0s done
+#17 exporting config sha256:d0a908df3cddc2898df1a1957b077df008ebd9ccc93c73ef29cca5793fc310d4 0.0s done
+#17 exporting attestation manifest sha256:debcd6ecf9939237808e721620e07e704f2d3dccbb233ecf56540fea0a089654 0.0s done
+#17 exporting manifest list sha256:8f2a2dd119cd1d2bb6a0a7063de25d175277c12efde3ab7113e5eaffa4ef432d 0.0s done
+#17 naming to docker.io/library/joe-sprint2-playbooks:latest done
+#17 unpacking to docker.io/library/joe-sprint2-playbooks:latest 0.2s done
+#17 DONE 0.5s
+
+#18 [notifications] exporting to image
+#18 exporting layers 0.2s done
+#18 exporting manifest sha256:dd357c622e74e9ac84fdca527f4597f29a1aea9b960721c3c499dfce7403478a 0.0s done
+#18 exporting config sha256:73d04cac70b7e72076325d0bf5e947d744ed83a0fc35e50bcf544f3f8fdc4fc4 0.0s done
+#18 exporting attestation manifest sha256:6a0bb61f3425c8048b7c6a91f6e684e71f41a0331dea479dd8d12dda7e47ba6e 0.0s done
+#18 exporting manifest list sha256:98a206b2f5e7e0e4ed4e9e09bec7ec6c39f2849281a2cdc28ec8556980bcf623 0.0s done
+#18 naming to docker.io/library/joe-sprint2-notifications:latest done
+#18 unpacking to docker.io/library/joe-sprint2-notifications:latest 0.2s done
+#18 DONE 0.6s
+
+#19 [playbooks] resolving provenance for metadata file
+#19 DONE 0.1s
+
+#20 [vulnerabilities] resolving provenance for metadata file
+#20 DONE 0.1s
+
+#21 [notifications] resolving provenance for metadata file
+#21 DONE 0.0s
+ joe-sprint2-vulnerabilities  Built
+ joe-sprint2-notifications  Built
+ joe-sprint2-playbooks  Built
+ Network joe-sprint2_default  Creating
+ Network joe-sprint2_default  Created
+ Volume joe-sprint2_pgdata  Creating
+ Volume joe-sprint2_pgdata  Created
+ Container joe-sprint2-postgres-1  Creating
+ Container joe-sprint2-postgres-1  Created
+ Container joe-sprint2-migrate-1  Creating
+ Container joe-sprint2-migrate-1  Created
+ Container joe-sprint2-vulnerabilities-1  Creating
+ Container joe-sprint2-incidents-1  Creating
+ Container joe-sprint2-assets-1  Creating
+ Container joe-sprint2-playbooks-1  Creating
+ Container joe-sprint2-notifications-1  Creating
+ Container joe-sprint2-users-1  Creating
+ Container joe-sprint2-incidents-1  Created
+ Container joe-sprint2-notifications-1  Created
+ Container joe-sprint2-users-1  Created
+ Container joe-sprint2-vulnerabilities-1  Created
+ Container joe-sprint2-assets-1  Created
+ Container joe-sprint2-playbooks-1  Created
+ Container joe-sprint2-postgres-1  Starting
+ Container joe-sprint2-postgres-1  Started
+ Container joe-sprint2-postgres-1  Waiting
+ Container joe-sprint2-postgres-1  Healthy
+ Container joe-sprint2-migrate-1  Starting
+ Container joe-sprint2-migrate-1  Started
+ Container joe-sprint2-migrate-1  Waiting
+ Container joe-sprint2-migrate-1  Waiting
+ Container joe-sprint2-migrate-1  Waiting
+ Container joe-sprint2-migrate-1  Waiting
+ Container joe-sprint2-migrate-1  Waiting
+ Container joe-sprint2-migrate-1  Waiting
+ Container joe-sprint2-migrate-1  Exited
+ Container joe-sprint2-incidents-1  Starting
+ Container joe-sprint2-migrate-1  Exited
+ Container joe-sprint2-vulnerabilities-1  Starting
+ Container joe-sprint2-migrate-1  Exited
+ Container joe-sprint2-assets-1  Starting
+ Container joe-sprint2-migrate-1  Exited
+ Container joe-sprint2-notifications-1  Starting
+ Container joe-sprint2-migrate-1  Exited
+ Container joe-sprint2-playbooks-1  Starting
+ Container joe-sprint2-migrate-1  Exited
+ Container joe-sprint2-users-1  Starting
+ Container joe-sprint2-notifications-1  Started
+ Container joe-sprint2-playbooks-1  Started
+ Container joe-sprint2-assets-1  Started
+ Container joe-sprint2-incidents-1  Started
+ Container joe-sprint2-users-1  Started
+ Container joe-sprint2-vulnerabilities-1  Started

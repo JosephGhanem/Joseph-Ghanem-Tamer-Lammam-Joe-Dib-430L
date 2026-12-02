@@ -15,7 +15,7 @@ def audit_session():
     return SessionLocal()
 
 
-def install_errors(app, *, sprint2=False):
+def install_errors(app, *, sprint2=False, validation_status=422):
     @app.exception_handler(HTTPException)
     async def http_error(request, exc):
         # Login records its own login_failed event, including a known actor.
@@ -41,7 +41,7 @@ def install_errors(app, *, sprint2=False):
         if sprint2 and any(error['type'] == 'json_invalid' for error in exc.errors()):
             return JSONResponse(status_code=400, content={'status': 'error', 'message': 'Malformed JSON request'})
         errors = [{'field': '.'.join(str(p) for p in e['loc']), 'message': e['msg']} for e in exc.errors()]
-        return JSONResponse(status_code=422, content={'status': 'error', 'message': 'Request validation failed', 'errors': errors})
+        return JSONResponse(status_code=validation_status, content={'status': 'error', 'message': 'Request validation failed', 'errors': errors})
 
     @app.exception_handler(IntegrityError)
     async def integrity_error(request, exc):
@@ -59,5 +59,5 @@ def install_errors(app, *, sprint2=False):
         )
         return JSONResponse(status_code=500, content={'status': 'error', 'message': 'Internal server error'})
 
-    if sprint2:
+    if sprint2 or validation_status != 422:
         app.add_exception_handler(Exception, internal_error)

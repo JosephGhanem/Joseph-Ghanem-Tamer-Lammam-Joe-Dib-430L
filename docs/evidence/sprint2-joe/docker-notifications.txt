@@ -1,0 +1,17 @@
+CONTAINER                     REPOSITORY                  TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+joe-sprint2-notifications-1   joe-sprint2-notifications   latest              linux/arm64         98a206b2f5e7        78.7MB              3 minutes ago
+NAME                          IMAGE                       COMMAND                  SERVICE         CREATED         STATUS         PORTS
+joe-sprint2-notifications-1   joe-sprint2-notifications   "python -m uvicorn s…"   notifications   3 minutes ago   Up 5 seconds   127.0.0.1:8208->8008/tcp
+
+GET /Joe-Dib/health
+{"status":"ok","service":"notifications"}
+
+Live container logs
+notifications-1  | INFO:     Finished server process [1]
+notifications-1  | INFO:     Started server process [1]
+notifications-1  | INFO:     Waiting for application startup.
+notifications-1  | INFO:     Application startup complete.
+notifications-1  | INFO:     Uvicorn running on http://0.0.0.0:8008 (Press CTRL+C to quit)
+notifications-1  | INFO:     172.26.0.1:64264 - "GET /Joe-Dib/health HTTP/1.1" 200 OK
+notifications-1  | INFO:     172.26.0.1:64264 - "GET /Joe-Dib/notifications/3 HTTP/1.1" 200 OK
+notifications-1  | INFO:     172.26.0.1:64270 - "GET /Joe-Dib/health HTTP/1.1" 200 OK

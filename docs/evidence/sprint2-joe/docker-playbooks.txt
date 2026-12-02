@@ -1,0 +1,17 @@
+CONTAINER                 REPOSITORY              TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+joe-sprint2-playbooks-1   joe-sprint2-playbooks   latest              linux/arm64         8f2a2dd119cd        78.7MB              3 minutes ago
+NAME                      IMAGE                   COMMAND                  SERVICE     CREATED         STATUS         PORTS
+joe-sprint2-playbooks-1   joe-sprint2-playbooks   "python -m uvicorn s…"   playbooks   3 minutes ago   Up 6 seconds   127.0.0.1:8209->8009/tcp
+
+GET /Joe-Dib/health
+{"status":"ok","service":"playbooks"}
+
+Live container logs
+playbooks-1  | INFO:     Finished server process [1]
+playbooks-1  | INFO:     Started server process [1]
+playbooks-1  | INFO:     Waiting for application startup.
+playbooks-1  | INFO:     Application startup complete.
+playbooks-1  | INFO:     Uvicorn running on http://0.0.0.0:8009 (Press CTRL+C to quit)
+playbooks-1  | INFO:     172.26.0.1:59654 - "GET /Joe-Dib/health HTTP/1.1" 200 OK
+playbooks-1  | INFO:     172.26.0.1:59654 - "GET /Joe-Dib/playbooks/1 HTTP/1.1" 200 OK
+playbooks-1  | INFO:     172.26.0.1:59668 - "GET /Joe-Dib/health HTTP/1.1" 200 OK

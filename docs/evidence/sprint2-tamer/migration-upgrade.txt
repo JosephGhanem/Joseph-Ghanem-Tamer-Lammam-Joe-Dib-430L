@@ -1,0 +1,9 @@
+joseph02_query_indexes
+sprint2_tamer_joseph_merge (head) (mergepoint)
+No new upgrade operations detected.
+          indexname
+------------------------------
+ ix_asset_history_asset_id_id
+ ix_incidents_analyst_asset
+ ix_threats_severity_id
+(3 rows)

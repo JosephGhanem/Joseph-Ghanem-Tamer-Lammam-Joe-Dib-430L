@@ -1,0 +1,275 @@
+{
+  "source": "Unmodified panel screenshots from actual Postman desktop responses. Authorization headers are outside the captured tabs.",
+  "captures": [
+    {
+      "response_top": 439,
+      "service": "Vulnerability Management",
+      "caption": "Joe Dib | Vulnerability Management | HTTP status handling | 400 invalid limit",
+      "method": "GET",
+      "url": "http://127.0.0.1:8207/Joe-Dib/vulnerabilities?limit=0",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "query.limit",
+            "message": "Input should be greater than or equal to 1"
+          }
+        ]
+      },
+      "screenshot": "vulnerabilities-400.png",
+      "captured_at": "2026-12-02T10:34:16.211Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Vulnerability Management",
+      "caption": "Joe Dib | Vulnerability Management | HTTP status handling | 401 missing credentials",
+      "method": "GET",
+      "url": "http://127.0.0.1:8207/Joe-Dib/vulnerabilities",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "screenshot": "vulnerabilities-401.png",
+      "captured_at": "2026-12-02T10:34:17.414Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Vulnerability Management",
+      "caption": "Joe Dib | Vulnerability Management | HTTP status handling | 403 employee cannot list",
+      "method": "GET",
+      "url": "http://127.0.0.1:8207/Joe-Dib/vulnerabilities",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "screenshot": "vulnerabilities-403.png",
+      "captured_at": "2026-12-02T10:34:18.614Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Vulnerability Management",
+      "caption": "Joe Dib | Vulnerability Management | HTTP status handling | 404 record missing",
+      "method": "GET",
+      "url": "http://127.0.0.1:8207/Joe-Dib/vulnerabilities/2147483647",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Vulnerability not found"
+      },
+      "screenshot": "vulnerabilities-404.png",
+      "captured_at": "2026-12-02T10:34:19.815Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Notification and Alert Management",
+      "caption": "Joe Dib | Notification and Alert Management | HTTP status handling | 400 invalid limit",
+      "method": "GET",
+      "url": "http://127.0.0.1:8208/Joe-Dib/notifications/search?limit=0",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "query.limit",
+            "message": "Input should be greater than or equal to 1"
+          }
+        ]
+      },
+      "screenshot": "notifications-400.png",
+      "captured_at": "2026-12-02T10:34:21.014Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Notification and Alert Management",
+      "caption": "Joe Dib | Notification and Alert Management | HTTP status handling | 401 missing credentials",
+      "method": "GET",
+      "url": "http://127.0.0.1:8208/Joe-Dib/notifications/search",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "screenshot": "notifications-401.png",
+      "captured_at": "2026-12-02T10:34:22.232Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Notification and Alert Management",
+      "caption": "Joe Dib | Notification and Alert Management | HTTP status handling | 403 employee cannot list",
+      "method": "GET",
+      "url": "http://127.0.0.1:8208/Joe-Dib/notifications/search",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "screenshot": "notifications-403.png",
+      "captured_at": "2026-12-02T10:34:23.496Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Notification and Alert Management",
+      "caption": "Joe Dib | Notification and Alert Management | HTTP status handling | 404 record missing",
+      "method": "GET",
+      "url": "http://127.0.0.1:8208/Joe-Dib/notifications/2147483647",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Notification not found"
+      },
+      "screenshot": "notifications-404.png",
+      "captured_at": "2026-12-02T10:34:24.781Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Playbook and Response Automation",
+      "caption": "Joe Dib | Security Playbook and Response Automation | HTTP status handling | 400 invalid limit",
+      "method": "GET",
+      "url": "http://127.0.0.1:8209/Joe-Dib/playbooks?limit=0",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "query.limit",
+            "message": "Input should be greater than or equal to 1"
+          }
+        ]
+      },
+      "screenshot": "playbooks-400.png",
+      "captured_at": "2026-12-02T10:34:25.997Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Playbook and Response Automation",
+      "caption": "Joe Dib | Security Playbook and Response Automation | HTTP status handling | 401 missing credentials",
+      "method": "GET",
+      "url": "http://127.0.0.1:8209/Joe-Dib/playbooks",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "screenshot": "playbooks-401.png",
+      "captured_at": "2026-12-02T10:34:27.182Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Playbook and Response Automation",
+      "caption": "Joe Dib | Security Playbook and Response Automation | HTTP status handling | 403 employee cannot list",
+      "method": "GET",
+      "url": "http://127.0.0.1:8209/Joe-Dib/playbooks",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "screenshot": "playbooks-403.png",
+      "captured_at": "2026-12-02T10:34:28.494Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Playbook and Response Automation",
+      "caption": "Joe Dib | Security Playbook and Response Automation | HTTP status handling | 404 record missing",
+      "method": "GET",
+      "url": "http://127.0.0.1:8209/Joe-Dib/playbooks/2147483647",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Playbook not found"
+      },
+      "screenshot": "playbooks-404.png",
+      "captured_at": "2026-12-02T10:34:29.680Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Vulnerability Management",
+      "caption": "Joe Dib | Vulnerability Management | HTTP status handling | 500 controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:8288/vulnerabilities/Joe-Dib/vulnerabilities",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "screenshot": "vulnerabilities-500.png",
+      "captured_at": "2026-12-02T10:34:40.634Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Notification and Alert Management",
+      "caption": "Joe Dib | Notification and Alert Management | HTTP status handling | 500 controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:8288/notifications/Joe-Dib/notifications/search",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "screenshot": "notifications-500.png",
+      "captured_at": "2026-12-02T10:34:41.827Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Playbook and Response Automation",
+      "caption": "Joe Dib | Security Playbook and Response Automation | HTTP status handling | 500 controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:8288/playbooks/Joe-Dib/playbooks",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "screenshot": "playbooks-500.png",
+      "captured_at": "2026-12-02T10:34:42.994Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Vulnerability Management",
+      "caption": "Joe Dib | Vulnerability Management | HTTP status handling | 503 database outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:8207/Joe-Dib/health",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "Database is unavailable"
+      },
+      "screenshot": "vulnerabilities-503.png",
+      "captured_at": "2026-12-02T10:34:52.747Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Notification and Alert Management",
+      "caption": "Joe Dib | Notification and Alert Management | HTTP status handling | 503 database outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:8208/Joe-Dib/health",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "Database is unavailable"
+      },
+      "screenshot": "notifications-503.png",
+      "captured_at": "2026-12-02T10:34:53.950Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Playbook and Response Automation",
+      "caption": "Joe Dib | Security Playbook and Response Automation | HTTP status handling | 503 database outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:8209/Joe-Dib/health",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "Database is unavailable"
+      },
+      "screenshot": "playbooks-503.png",
+      "captured_at": "2026-12-02T10:34:55.147Z"
+    }
+  ]
+}

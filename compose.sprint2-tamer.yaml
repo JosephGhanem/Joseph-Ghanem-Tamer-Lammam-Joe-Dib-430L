@@ -1,0 +1,96 @@
+name: tamer-sprint2
+
+x-runtime: &runtime
+  environment:
+    DATABASE_URL: postgresql+psycopg://tamer:${TAMER_DB_PASSWORD:?Set TAMER_DB_PASSWORD}@postgres/tamer_sprint2
+    JWT_SECRET: ${TAMER_JWT_SECRET:?Set TAMER_JWT_SECRET}
+    SERVICE_SECRET: ${TAMER_SERVICE_SECRET:?Set TAMER_SERVICE_SECRET}
+    USERS_URL: http://users:8001
+    ASSETS_URL: http://assets:8002
+    INCIDENTS_URL: http://incidents:8003
+    THREATS_URL: http://threats:8004
+    LOGS_URL: http://audit:8005
+    AUDIT_URL: http://audit:8005/Tamer-Lammam/logs
+    VULNERABILITIES_URL: http://vulnerabilities:8007
+    REPORT_CACHE_TTL: ${REPORT_CACHE_TTL:-30}
+    REPORT_BREAKER_FAILURES: ${REPORT_BREAKER_FAILURES:-3}
+    REPORT_BREAKER_COOLDOWN: ${REPORT_BREAKER_COOLDOWN:-10}
+
+x-app: &app
+  <<: *runtime
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: tamer
+      POSTGRES_DB: tamer_sprint2
+      POSTGRES_PASSWORD: ${TAMER_DB_PASSWORD:?Set TAMER_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, tamer, -d, tamer_sprint2]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+  migrate:
+    <<: *runtime
+    image: tamer-sprint2-reports
+    pull_policy: never
+    command: [python, -m, alembic, upgrade, head]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  threats:
+    <<: *app
+    build:
+      context: .
+      dockerfile: services/threat_intelligence/Dockerfile
+    ports: ['127.0.0.1:${TAMER_THREATS_PORT:-8004}:8004']
+  audit:
+    <<: *app
+    build:
+      context: .
+      dockerfile: services/audit_logging/Dockerfile
+    ports: ['127.0.0.1:${TAMER_AUDIT_PORT:-8005}:8005']
+  reports:
+    <<: *app
+    image: tamer-sprint2-reports
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: services/security_reports/Dockerfile
+    ports: ['127.0.0.1:${TAMER_REPORTS_PORT:-8006}:8006']
+  users:
+    <<: *app
+    image: tamer-sprint2-reports
+    pull_policy: never
+    command: [python, -m, uvicorn, 'services.users_identity.main:app', --host, 0.0.0.0, --port, '8001']
+    ports: ['127.0.0.1:${TAMER_USERS_PORT:-8001}:8001']
+  assets:
+    <<: *app
+    image: tamer-sprint2-reports
+    pull_policy: never
+    command: [python, -m, uvicorn, 'services.assets.main:app', --host, 0.0.0.0, --port, '8002']
+  incidents:
+    <<: *app
+    image: tamer-sprint2-reports
+    pull_policy: never
+    command: [python, -m, uvicorn, 'services.incidents.main:app', --host, 0.0.0.0, --port, '8003']
+  vulnerabilities:
+    <<: *app
+    image: tamer-sprint2-reports
+    pull_policy: never
+    command: [python, -m, uvicorn, 'services.vulnerabilities.main:app', --host, 0.0.0.0, --port, '8007']
+  audit-worker:
+    <<: *app
+    image: tamer-sprint2-reports
+    pull_policy: never
+    command: [python, -m, scripts.tamer_audit_worker]
+
+volumes:
+  pgdata:

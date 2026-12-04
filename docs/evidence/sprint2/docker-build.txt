@@ -1,0 +1,83 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.66kB done
+#1 DONE 0.0s
+
+#2 [users internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#3 [assets internal] load build definition from Dockerfile
+#3 transferring dockerfile: 488B done
+#3 DONE 0.0s
+
+#4 [incidents internal] load build definition from Dockerfile
+#4 transferring dockerfile: 491B done
+#4 DONE 0.0s
+
+#2 [users internal] load build definition from Dockerfile
+#2 transferring dockerfile: 496B done
+#2 DONE 0.0s
+
+#5 [users internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 1.2s
+
+#6 [incidents internal] load .dockerignore
+#6 transferring context: 195B done
+#6 DONE 0.0s
+
+#7 [incidents 1/8] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#7 DONE 0.0s
+
+#8 [incidents internal] load build context
+#8 transferring context: 16.97MB 0.3s done
+#8 DONE 0.3s
+
+#9 [users 2/8] WORKDIR /app
+#9 CACHED
+
+#10 [users 3/8] COPY requirements.lock.txt .
+#10 CACHED
+
+#11 [users 4/8] RUN pip install --no-cache-dir -r requirements.lock.txt     && useradd --system --uid 10001 service
+#11 CACHED
+
+#12 [users 5/8] COPY services services
+#12 DONE 0.3s
+
+#13 [incidents 6/8] COPY shared shared
+#13 DONE 0.0s
+
+#14 [incidents 7/8] COPY migrations migrations
+#14 DONE 0.0s
+
+#15 [incidents 8/8] COPY alembic.ini .
+#15 DONE 0.0s
+
+#16 [assets] exporting to image
+#16 exporting layers 0.1s done
+#16 writing image sha256:ad78ce246725cc48900b968391b8c08de4ddf0cf66016929661361ed79863ed3 done
+#16 naming to docker.io/library/joseph-sprint2-assets done
+#16 DONE 0.2s
+
+#17 [incidents] exporting to image
+#17 exporting layers 0.1s done
+#17 writing image sha256:cb950a23d0a34edcd3c2f4d7ceca4c3312b1ff87a05f7fba4d0edd4b267f8b14 done
+#17 naming to docker.io/library/joseph-sprint2-incidents done
+#17 DONE 0.2s
+
+#18 [users] exporting to image
+#18 exporting layers 0.1s done
+#18 writing image sha256:0c9986a1fef2a4f43bcfe6ec6ddc2693750a96344934fee605319f0bf33e582a done
+#18 naming to docker.io/library/joseph-sprint2-users done
+#18 DONE 0.2s
+
+#19 [incidents] resolving provenance for metadata file
+#19 DONE 0.0s
+
+#20 [users] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#21 [assets] resolving provenance for metadata file
+#21 DONE 0.0s
+ joseph-sprint2-assets  Built
+ joseph-sprint2-incidents  Built
+ joseph-sprint2-users  Built

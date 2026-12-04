@@ -6,7 +6,7 @@ from services.playbooks.schemas import ActionCreate, ActionDetail, ActionUpdate,
 from shared.auth import deny, require
 from shared.db import get_db
 from shared.events import audit
-from shared.models import Role, now
+from shared.models import Criticality, Role, now
 
 app = application('playbooks', 'Security Playbooks and Response Actions')
 BASE = PREFIX + '/playbooks'
@@ -33,6 +33,21 @@ def create(body: PlaybookCreate, actor=Depends(require(Role.ADMIN)), db=Depends(
 def listing(limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
             actor=Depends(require(*READ)), db=Depends(get_db)):
     return db.scalars(select(Playbook).order_by(Playbook.id).limit(limit).offset(offset)).all()
+
+
+@app.get(BASE + '/recommendations', response_model=list[PlaybookView], tags=['Playbooks'],
+         summary='Recommend playbooks matching incident category and severity')
+def recommendations(category: str = Query(min_length=1, max_length=100),
+                    severity: Criticality = Query(), limit: int = Query(10, ge=1, le=50),
+                    actor=Depends(require(*READ)), db=Depends(get_db)):
+    category = category.strip()
+    if not category:
+        raise HTTPException(400, 'Incident category cannot be blank')
+    query = (select(Playbook)
+             .where(func.lower(func.btrim(Playbook.incident_category)) == func.lower(category),
+                    Playbook.severity == severity.value)
+             .order_by(Playbook.id).limit(limit))
+    return db.scalars(query).all()
 
 
 @app.get(BASE + '/{playbook_id}', response_model=PlaybookDetail, tags=['Playbooks'], summary='Retrieve ordered actions, execution history, and completion totals')
@@ -107,13 +122,13 @@ def update_action(body: ActionUpdate, action_id: int = Path(gt=0),
             raise HTTPException(409, 'Assign an active analyst before starting an action')
         active_analyst(action.assigned_user_id)
     if body.completed_at is not None and body.status != ActionStatus.COMPLETED:
-        raise HTTPException(422, 'Completion date can only be set when entering Completed')
+        raise HTTPException(400, 'Completion date can only be set when entering Completed')
     if body.status == ActionStatus.COMPLETED:
         timestamp = body.completed_at or now()
         started = db.scalar(select(func.max(ActionHistory.changed_at)).where(ActionHistory.action_id == action.id,
                             ActionHistory.status == 'In Progress'))
         if timestamp > now() or (started is not None and timestamp < started):
-            raise HTTPException(422, 'Completion date must be between action start and now')
+            raise HTTPException(400, 'Completion date must be between action start and now')
         action.completed_at = timestamp
     if body.status is not None:
         action.status = body.status.value

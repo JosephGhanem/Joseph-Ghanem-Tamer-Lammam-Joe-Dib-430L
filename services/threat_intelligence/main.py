@@ -1,8 +1,11 @@
+from datetime import date
+
 from fastapi import Depends, HTTPException, Path, Query, Response
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from services.tamer_common import PREFIX, application
+from services.threat_intelligence.analytics import SeverityTrend, severity_trend
 from services.threat_intelligence.models import Threat, ThreatType
 from services.threat_intelligence.schemas import ThreatCreate, ThreatUpdate, ThreatView, canonical_value
 from shared.auth import require
@@ -55,13 +58,18 @@ def search(threat_type: ThreatType | None = None, threat_value: str | None = Que
         try:
             value = canonical_value(threat_type, threat_value) if threat_type else threat_value.strip()
         except ValueError as error:
-            raise HTTPException(422, str(error))
+            raise HTTPException(400, str(error))
         query = query.where(Threat.threat_value == value)
     if severity:
         query = query.where(Threat.severity == severity.value)
     if source:
         query = query.where(Threat.source.contains(source, autoescape=True))
     return db.scalars(query.order_by(Threat.id).limit(limit).offset(offset)).all()
+
+
+@app.get(BASE + '/analytics/severity-trend', response_model=SeverityTrend, tags=['Analytics'])
+def trend(start: date, end: date, actor=Depends(require(Role.ADMIN, Role.ANALYST, Role.AUDITOR)), db=Depends(get_db)):
+    return severity_trend(db, start, end)
 
 
 @app.get(BASE + '/{threat_id}', response_model=ThreatView, tags=['Threats'], summary='Retrieve a threat indicator')

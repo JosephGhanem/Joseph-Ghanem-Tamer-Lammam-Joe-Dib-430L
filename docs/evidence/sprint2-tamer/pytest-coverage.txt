@@ -1,0 +1,33 @@
+sprint2_tamer_joseph_merge (head)
+Testing against database timezone: Asia/Beirut
+No new upgrade operations detected.
+............................................................................................................ [ 67%]
+....................................................                                               [100%]
+================================================= warnings summary =================================================
+../../../../private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /private/tmp/tamer-sprint2/venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================================== tests coverage ==================================================
+_________________________________ coverage: platform darwin, python 3.13.7-final-0 _________________________________
+
+Name                                        Stmts   Miss  Cover
+---------------------------------------------------------------
+services/audit_logging/__init__.py              0      0   100%
+services/audit_logging/main.py                109      3    97%
+services/audit_logging/models.py               26      0   100%
+services/audit_logging/schemas.py              31      0   100%
+services/security_reports/__init__.py           0      0   100%
+services/security_reports/data.py              84      4    95%
+services/security_reports/main.py              82      5    94%
+services/security_reports/resilience.py        62      2    97%
+services/security_reports/schemas.py           41      0   100%
+services/threat_intelligence/__init__.py        0      0   100%
+services/threat_intelligence/analytics.py      27      0   100%
+services/threat_intelligence/main.py           71      2    97%
+services/threat_intelligence/models.py         25      0   100%
+services/threat_intelligence/schemas.py        54      1    98%
+---------------------------------------------------------------
+TOTAL                                         612     17    97%
+160 passed, 1 warning, 10 subtests passed in 15.12s

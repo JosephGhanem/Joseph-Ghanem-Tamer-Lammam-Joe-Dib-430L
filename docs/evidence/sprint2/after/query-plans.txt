@@ -1,0 +1,19 @@
+SELECT * FROM asset_history WHERE asset_id = 2 ORDER BY id LIMIT 100 OFFSET 5000
+Limit  (cost=1591.24..1623.06 rows=100 width=31) (actual time=1.363..1.391 rows=100.00 loops=1)
+  Buffers: shared hit=392
+  ->  Index Scan using ix_asset_history_asset_id_id on asset_history  (cost=0.42..4825.37 rows=15165 width=31) (actual time=0.033..1.253 rows=5100.00 loops=1)
+        Index Cond: (asset_id = 2)
+        Index Searches: 1
+        Buffers: shared hit=392
+Planning Time: 0.095 ms
+Execution Time: 1.406 ms
+SELECT DISTINCT asset_id FROM incidents WHERE assigned_analyst_id = 1
+Unique  (cost=0.29..1146.19 rows=500 width=4) (actual time=0.019..3.740 rows=500.00 loops=1)
+  Buffers: shared hit=44
+  ->  Index Only Scan using ix_incidents_analyst_asset on incidents  (cost=0.29..1023.96 rows=48895 width=4) (actual time=0.018..2.140 rows=50000.00 loops=1)
+        Index Cond: (assigned_analyst_id = 1)
+        Heap Fetches: 0
+        Index Searches: 1
+        Buffers: shared hit=44
+Planning Time: 0.102 ms
+Execution Time: 3.770 ms

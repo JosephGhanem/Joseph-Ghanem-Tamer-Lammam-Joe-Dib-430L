@@ -1,0 +1,548 @@
+{
+  "info": {
+    "name": "Joe Dib Sprint II HTTP Evidence",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Normal",
+      "item": [
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "url": "{{users_base}}/Joseph-Ghanem/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{admin_identifier}}\", \"password\": \"{{admin_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"admin_token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Employee login",
+          "request": {
+            "method": "POST",
+            "url": "{{users_base}}/Joseph-Ghanem/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{employee_identifier}}\", \"password\": \"{{employee_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"employee_token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "vulnerabilities",
+          "item": [
+            {
+              "name": "400 invalid limit",
+              "request": {
+                "method": "GET",
+                "url": "{{vulnerabilities_base}}/Joe-Dib/vulnerabilities?limit=0",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "401 missing credentials",
+              "request": {
+                "method": "GET",
+                "url": "{{vulnerabilities_base}}/Joe-Dib/vulnerabilities",
+                "header": []
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "403 employee cannot list",
+              "request": {
+                "method": "GET",
+                "url": "{{vulnerabilities_base}}/Joe-Dib/vulnerabilities",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{employee_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "404 record missing",
+              "request": {
+                "method": "GET",
+                "url": "{{vulnerabilities_base}}/Joe-Dib/vulnerabilities/2147483647",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "notifications",
+          "item": [
+            {
+              "name": "400 invalid limit",
+              "request": {
+                "method": "GET",
+                "url": "{{notifications_base}}/Joe-Dib/notifications/search?limit=0",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "401 missing credentials",
+              "request": {
+                "method": "GET",
+                "url": "{{notifications_base}}/Joe-Dib/notifications/search",
+                "header": []
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "403 employee cannot list",
+              "request": {
+                "method": "GET",
+                "url": "{{notifications_base}}/Joe-Dib/notifications/search",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{employee_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "404 record missing",
+              "request": {
+                "method": "GET",
+                "url": "{{notifications_base}}/Joe-Dib/notifications/2147483647",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "playbooks",
+          "item": [
+            {
+              "name": "400 invalid limit",
+              "request": {
+                "method": "GET",
+                "url": "{{playbooks_base}}/Joe-Dib/playbooks?limit=0",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "401 missing credentials",
+              "request": {
+                "method": "GET",
+                "url": "{{playbooks_base}}/Joe-Dib/playbooks",
+                "header": []
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "403 employee cannot list",
+              "request": {
+                "method": "GET",
+                "url": "{{playbooks_base}}/Joe-Dib/playbooks",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{employee_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "404 record missing",
+              "request": {
+                "method": "GET",
+                "url": "{{playbooks_base}}/Joe-Dib/playbooks/2147483647",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                      "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Controlled 500",
+      "item": [
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "url": "{{users_base}}/Joseph-Ghanem/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifier\": \"{{admin_identifier}}\", \"password\": \"{{admin_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"admin_token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "vulnerabilities 500 controlled exception",
+          "request": {
+            "method": "GET",
+            "url": "http://joe-sprint2-faults:8080/vulnerabilities/Joe-Dib/vulnerabilities",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Unexpected exception hidden\", () => pm.expect(pm.response.json().message).to.eql(\"Internal server error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "notifications 500 controlled exception",
+          "request": {
+            "method": "GET",
+            "url": "http://joe-sprint2-faults:8080/notifications/Joe-Dib/notifications/search",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Unexpected exception hidden\", () => pm.expect(pm.response.json().message).to.eql(\"Internal server error\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "playbooks 500 controlled exception",
+          "request": {
+            "method": "GET",
+            "url": "http://joe-sprint2-faults:8080/playbooks/Joe-Dib/playbooks",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });",
+                  "pm.test(\"Unexpected exception hidden\", () => pm.expect(pm.response.json().message).to.eql(\"Internal server error\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Database outage",
+      "item": [
+        {
+          "name": "vulnerabilities 503 database outage",
+          "request": {
+            "method": "GET",
+            "url": "{{vulnerabilities_base}}/Joe-Dib/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "notifications 503 database outage",
+          "request": {
+            "method": "GET",
+            "url": "{{notifications_base}}/Joe-Dib/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "playbooks 503 database outage",
+          "request": {
+            "method": "GET",
+            "url": "{{playbooks_base}}/Joe-Dib/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Safe error body\", () => { const body = pm.response.json(); pm.expect(body.status).to.eql(\"error\"); pm.expect(body.message).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

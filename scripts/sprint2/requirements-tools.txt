@@ -1,0 +1,4 @@
+pybuilder==0.13.18
+coverage
+line_profiler
+memory_profiler

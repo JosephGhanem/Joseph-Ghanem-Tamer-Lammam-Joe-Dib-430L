@@ -1,0 +1,16 @@
+Installed locked dependencies
+rm -rf target
+PyBuilder version 0.13.25
+[INFO]  Building joe-vulnerabilities version 2.0.0
+[INFO]  Compiled joe-vulnerabilities sources
+BUILD SUCCESSFUL
+PyBuilder version 0.13.25
+[INFO]  Building joe-vulnerabilities version 2.0.0
+[INFO]  Compiled joe-vulnerabilities sources
+[INFO]  Wrote /private/tmp/joe-sprint2/work/services/vulnerabilities/target/joe-vulnerabilities-2.0.0.tar.gz
+BUILD SUCCESSFUL
+services/vulnerabilities/__init__.py
+services/vulnerabilities/main.py
+services/vulnerabilities/models.py
+services/vulnerabilities/schemas.py
+requirements.lock.txt

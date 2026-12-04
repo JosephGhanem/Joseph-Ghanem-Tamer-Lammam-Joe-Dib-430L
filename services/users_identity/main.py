@@ -2,6 +2,7 @@ from fastapi import Depends, HTTPException, Query, Request, Response
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
+from services.users_identity.rate_limit import limit_authentication
 from shared.app import application
 from shared.auth import current_user, deny, local_identity, require
 from shared.config import PREFIX, settings
@@ -11,7 +12,7 @@ from shared.models import AccountStatus, Role, User, now
 from shared.schemas import Login, ProfileUpdate, Register, RoleUpdate, StateUpdate, UserView, TokenView, PermissionView
 from shared.security import DUMMY_HASH, bearer, make_token, passwords, service_auth
 
-app = application('users', 'Joseph Ghanem — Users and Identity')
+app = application('users', 'Joseph Ghanem — Users and Identity', sprint2=True)
 BASE = PREFIX+'/users'
 
 
@@ -33,7 +34,7 @@ def internal_user(user_id: int, db=Depends(get_db)):
     return {'id': user.id, 'role': user.role, 'account_status': user.account_status}
 
 
-@app.post(BASE+'/register', response_model=UserView, status_code=201, tags=['Users'], summary='Register a user')
+@app.post(BASE+'/register', response_model=UserView, status_code=201, dependencies=[Depends(limit_authentication)], tags=['Users'], summary='Register a user')
 def register(body: Register, request: Request, db=Depends(get_db)):
     token = bearer(request, optional=True)
     actor = local_identity(token, db) if token else None
@@ -51,7 +52,7 @@ def register(body: Register, request: Request, db=Depends(get_db)):
     return user
 
 
-@app.post(BASE+'/login', response_model=TokenView, tags=['Authentication'], summary='Log in with username or email')
+@app.post(BASE+'/login', response_model=TokenView, dependencies=[Depends(limit_authentication)], tags=['Authentication'], summary='Log in with username or email')
 def login(body: Login, db=Depends(get_db)):
     identifier = body.identifier.lower()
     user = db.scalar(select(User).where((User.username == identifier) | (User.email == identifier)))
@@ -68,7 +69,11 @@ def login(body: Login, db=Depends(get_db)):
 
 @app.get(BASE, response_model=list[UserView], tags=['Users'], summary='List users (administrator or auditor)')
 def users(limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), actor=Depends(require(Role.ADMIN, Role.AUDITOR)), db=Depends(get_db)):
-    return db.scalars(select(User).order_by(User.id).limit(limit).offset(offset)).all()
+    query = select(
+        User.id, User.full_name, User.username, User.email, User.department,
+        User.role, User.account_status, User.created_at, User.last_login_at,
+    ).order_by(User.id).limit(limit).offset(offset)
+    return db.execute(query).mappings().all()
 
 
 @app.get(BASE+'/{username}', response_model=UserView, tags=['Users'], summary='Retrieve a user by username')

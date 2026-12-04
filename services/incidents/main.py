@@ -11,7 +11,7 @@ from shared.models import Incident, IncidentStatus, InvestigationNote, Role, now
 from shared.schemas import Assignment, IncidentCreate, IncidentDetail, IncidentView, NoteCreate, NoteView, StatusUpdate
 from shared.security import service_auth
 
-app = application('incidents', 'Joseph Ghanem — Incident Management')
+app = application('incidents', 'Joseph Ghanem — Incident Management', sprint2=True)
 BASE = PREFIX+'/incidents'
 
 

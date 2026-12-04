@@ -1,0 +1,269 @@
+{
+  "source": "Unmodified panel screenshots from actual Postman desktop responses. Authorization headers are outside the captured tabs.",
+  "captures": [
+    {
+      "response_top": 439,
+      "service": "Threat Intelligence",
+      "caption": "Tamer Lammam | Threat Intelligence | HTTP status handling | 400 invalid request",
+      "method": "GET",
+      "url": "http://127.0.0.1:8004/Tamer-Lammam/threats/search?limit=0",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "query.limit",
+            "message": "Input should be greater than or equal to 1"
+          }
+        ]
+      },
+      "screenshot": "threats-400.png",
+      "captured_at": "2026-12-01T12:40:39.539Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Threat Intelligence",
+      "caption": "Tamer Lammam | Threat Intelligence | HTTP status handling | 401 missing authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:8004/Tamer-Lammam/threats",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "screenshot": "threats-401.png",
+      "captured_at": "2026-12-01T12:40:40.700Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Threat Intelligence",
+      "caption": "Tamer Lammam | Threat Intelligence | HTTP status handling | 403 employee access denied",
+      "method": "GET",
+      "url": "http://127.0.0.1:8004/Tamer-Lammam/threats",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "screenshot": "threats-403.png",
+      "captured_at": "2026-12-01T12:40:42.250Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Threat Intelligence",
+      "caption": "Tamer Lammam | Threat Intelligence | HTTP status handling | 404 unknown resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:8004/Tamer-Lammam/threats/2147483647",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Threat not found"
+      },
+      "screenshot": "threats-404.png",
+      "captured_at": "2026-12-01T12:43:34.690Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Audit Logging",
+      "caption": "Tamer Lammam | Security Audit Logging | HTTP status handling | 400 invalid request",
+      "method": "GET",
+      "url": "http://127.0.0.1:8005/Tamer-Lammam/logs/search?date=invalid",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "Request validation failed",
+        "errors": [
+          {
+            "field": "query.date",
+            "message": "Input should be a valid date or datetime, input is too short"
+          }
+        ]
+      },
+      "screenshot": "audit-400.png",
+      "captured_at": "2026-12-01T12:40:44.706Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Audit Logging",
+      "caption": "Tamer Lammam | Security Audit Logging | HTTP status handling | 401 missing authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:8005/Tamer-Lammam/logs",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "screenshot": "audit-401.png",
+      "captured_at": "2026-12-01T12:40:45.884Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Audit Logging",
+      "caption": "Tamer Lammam | Security Audit Logging | HTTP status handling | 403 employee access denied",
+      "method": "GET",
+      "url": "http://127.0.0.1:8005/Tamer-Lammam/logs",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "screenshot": "audit-403.png",
+      "captured_at": "2026-12-01T12:40:47.067Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Audit Logging",
+      "caption": "Tamer Lammam | Security Audit Logging | HTTP status handling | 404 unknown resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:8005/Tamer-Lammam/logs/2147483647",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Log not found"
+      },
+      "screenshot": "audit-404.png",
+      "captured_at": "2026-12-01T12:40:48.266Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Reports",
+      "caption": "Tamer Lammam | Security Reports | HTTP status handling | 400 invalid request",
+      "method": "GET",
+      "url": "http://127.0.0.1:8006/Tamer-Lammam/reports/analytics/threat-severity-trend?start=2026-12-02&end=2026-12-01",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "End must be 1 to 366 days after start"
+      },
+      "screenshot": "reports-400.png",
+      "captured_at": "2026-12-01T12:40:49.450Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Reports",
+      "caption": "Tamer Lammam | Security Reports | HTTP status handling | 401 missing authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:8006/Tamer-Lammam/reports/summary",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Bearer authentication required"
+      },
+      "screenshot": "reports-401.png",
+      "captured_at": "2026-12-01T12:40:50.598Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Reports",
+      "caption": "Tamer Lammam | Security Reports | HTTP status handling | 403 employee access denied",
+      "method": "GET",
+      "url": "http://127.0.0.1:8006/Tamer-Lammam/reports/summary",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "Permission denied"
+      },
+      "screenshot": "reports-403.png",
+      "captured_at": "2026-12-01T12:40:51.762Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Reports",
+      "caption": "Tamer Lammam | Security Reports | HTTP status handling | 404 unknown resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:8006/Tamer-Lammam/reports/does-not-exist",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Not Found"
+      },
+      "screenshot": "reports-404.png",
+      "captured_at": "2026-12-01T12:40:52.950Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Threat Intelligence",
+      "caption": "Tamer Lammam | Threat Intelligence | HTTP status handling | 500 controlled unexpected error",
+      "method": "GET",
+      "url": "http://127.0.0.1:8088/threats/Tamer-Lammam/threats",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "screenshot": "threats-500.png",
+      "captured_at": "2026-12-01T12:41:10.614Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Audit Logging",
+      "caption": "Tamer Lammam | Security Audit Logging | HTTP status handling | 500 controlled unexpected error",
+      "method": "GET",
+      "url": "http://127.0.0.1:8088/audit/Tamer-Lammam/logs",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "screenshot": "audit-500.png",
+      "captured_at": "2026-12-01T12:41:11.807Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Reports",
+      "caption": "Tamer Lammam | Security Reports | HTTP status handling | 500 controlled unexpected error",
+      "method": "GET",
+      "url": "http://127.0.0.1:8088/reports/Tamer-Lammam/reports/summary",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      },
+      "screenshot": "reports-500.png",
+      "captured_at": "2026-12-01T12:41:13.003Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Threat Intelligence",
+      "caption": "Tamer Lammam | Threat Intelligence | HTTP status handling | 503 database outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:8004/Tamer-Lammam/health",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "Database is unavailable"
+      },
+      "screenshot": "threats-503.png",
+      "captured_at": "2026-12-01T12:41:14.950Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Audit Logging",
+      "caption": "Tamer Lammam | Security Audit Logging | HTTP status handling | 503 database outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:8005/Tamer-Lammam/health",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "Database is unavailable"
+      },
+      "screenshot": "audit-503.png",
+      "captured_at": "2026-12-01T12:41:16.202Z"
+    },
+    {
+      "response_top": 439,
+      "service": "Security Reports",
+      "caption": "Tamer Lammam | Security Reports | HTTP status handling | 503 database outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:8006/Tamer-Lammam/health",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "Database is unavailable"
+      },
+      "screenshot": "reports-503.png",
+      "captured_at": "2026-12-01T12:41:17.413Z"
+    }
+  ]
+}

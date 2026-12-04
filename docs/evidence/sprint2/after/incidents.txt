@@ -1,0 +1,42 @@
+Rows: 500. Seconds per 40 requests: [0.14489216596120968, 0.14469437499064952, 0.1397875410038978, 0.14023250003810972, 0.13981637498363853]; median=0.140233
+         12402 function calls (12202 primitive calls) in 0.149 seconds
+
+   Ordered by: cumulative time
+   List reduced from 208 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.149    0.149 profile_services.py:64(workload)
+       40    0.000    0.000    0.149    0.004 profile_services.py:61(<lambda>)
+       40    0.001    0.000    0.149    0.004 main.py:38(related_assets)
+       40    0.000    0.000    0.131    0.003 session.py:2565(scalars)
+       40    0.000    0.000    0.130    0.003 session.py:2201(_execute_internal)
+       40    0.000    0.000    0.129    0.003 context.py:306(orm_execute_statement)
+       40    0.000    0.000    0.127    0.003 base.py:1407(execute)
+       40    0.000    0.000    0.127    0.003 elements.py:524(_execute_on_connection)
+       40    0.000    0.000    0.126    0.003 base.py:1621(_execute_clauseelement)
+       40    0.000    0.000    0.124    0.003 base.py:1770(_execute_context)
+       40    0.000    0.000    0.122    0.003 base.py:1829(_exec_single_context)
+       40    0.000    0.000    0.120    0.003 default.py:1191(do_execute)
+       40    0.000    0.000    0.120    0.003 cursor.py:100(execute)
+       40    0.113    0.003    0.119    0.003 connection.py:479(wait)
+       40    0.004    0.000    0.012    0.000 result.py:1372(all)
+       40    0.000    0.000    0.008    0.000 result.py:1282(_fetchall_impl)
+       40    0.001    0.000    0.008    0.000 result.py:1890(_fetchall_impl)
+       80    0.000    0.000    0.007    0.000 _cursor_base.py:195(_execute_gen)
+       80    0.005    0.000    0.007    0.000 loading.py:214(chunks)
+       80    0.003    0.000    0.005    0.000 _cursor_base.py:275(_maybe_prepare_gen)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.15965 s
+File: /Users/ghanux/Desktop/Joseph-Ghanem-Tamer-Lammam-Joe-Dib-430L/services/incidents/main.py
+Function: related_assets at line 38
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    38                                           @app.get(PREFIX+'/internal/related-assets', dependencies=[Depends(service_auth)], include_in_schema=False)
+    39                                           def related_assets(analyst_id: int, db=Depends(get_db)):
+    40        40  159650000.0 3.99e+06    100.0      return {'asset_ids': list(db.scalars(select(Incident.asset_id).where(Incident.assigned_analyst_id == analyst_id).distinct()).all())}
+
+RSS MiB: first=149.969 peak=149.969

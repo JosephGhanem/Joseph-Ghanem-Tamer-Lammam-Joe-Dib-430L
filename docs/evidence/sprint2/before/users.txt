@@ -1,0 +1,42 @@
+Rows: 200. Seconds per 40 requests: [0.1354037499986589, 0.08948262501507998, 0.09315425000386313, 0.08988758397754282, 0.08852066600229591]; median=0.089888
+         215942 function calls in 0.195 seconds
+
+   Ordered by: cumulative time
+   List reduced from 214 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.195    0.195 profile_services.py:64(workload)
+       40    0.007    0.000    0.193    0.005 profile_services.py:58(<lambda>)
+     8000    0.050    0.000    0.095    0.000 main.py:746(model_validate)
+       40    0.001    0.000    0.085    0.002 main.py:69(users)
+       40    0.000    0.000    0.046    0.001 result.py:1372(all)
+       40    0.000    0.000    0.045    0.001 result.py:1282(_fetchall_impl)
+       40    0.001    0.000    0.045    0.001 result.py:1890(_fetchall_impl)
+     8000    0.027    0.000    0.045    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+       80    0.002    0.000    0.044    0.001 loading.py:214(chunks)
+     8000    0.014    0.000    0.038    0.000 loading.py:1075(_instance)
+       40    0.000    0.000    0.033    0.001 session.py:2565(scalars)
+       40    0.000    0.000    0.032    0.001 session.py:2201(_execute_internal)
+       40    0.000    0.000    0.031    0.001 context.py:306(orm_execute_statement)
+       40    0.000    0.000    0.028    0.001 base.py:1407(execute)
+       40    0.000    0.000    0.028    0.001 elements.py:524(_execute_on_connection)
+       40    0.000    0.000    0.028    0.001 base.py:1621(_execute_clauseelement)
+       40    0.000    0.000    0.024    0.001 base.py:1770(_execute_context)
+       40    0.000    0.000    0.022    0.001 base.py:1829(_exec_single_context)
+       40    0.000    0.000    0.019    0.000 default.py:1191(do_execute)
+       40    0.000    0.000    0.019    0.000 cursor.py:100(execute)
+
+
+Timer unit: 1e-09 s
+
+Total time: 0.25237 s
+File: /private/var/folders/hh/71v44l8d661_7t1clt8z58w00000gn/T/tmp.4uspfKnoE8/services/users_identity/main.py
+Function: users at line 69
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    69                                           @app.get(BASE, response_model=list[UserView], tags=['Users'], summary='List users (administrator or auditor)')
+    70                                           def users(limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0), actor=Depends(require(Role.ADMIN, Role.AUDITOR)), db=Depends(get_db)):
+    71        40  252370000.0 6.31e+06    100.0      return db.scalars(select(User).order_by(User.id).limit(limit).offset(offset)).all()
+
+RSS MiB: first=150.078 peak=150.406
